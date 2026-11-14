@@ -22,7 +22,7 @@ Mỗi người rà bản nháp được giao khi có, đối chiếu từng yêu
 | Mục rà soát | Nguồn đối chiếu | Điều cần kiểm tra |
 | --- | --- | --- |
 | **4. Chỉ số đánh giá** | **Tr. 4–5:** chú thích Bảng 2 và đoạn *Evaluation metric*. Đối chiếu mã tính metric được dẫn trong [task Danh](Danh-task.md#đọc-đúng-đoạn-theo-từng-mục). | Có công thức, phạm vi lấy trung bình, ý nghĩa, lý do phù hợp và hướng tốt hơn của MSE/MAE. |
-| **5. Dữ liệu và thí nghiệm** | **Tr. 4–5:** Bảng 1–2 và *Experimental Settings*. **Tr. 7:** thiết lập của Bảng 8. Đối chiếu [phụ lục và mã tác giả](Danh-task.md#nguồn-bổ-sung-cho-mục-5). | Có nguồn và quy mô của chín bộ dữ liệu, tần suất ETTm kèm ghi chú chênh lệch, tiền xử lý, cách chia và vai trò của train/validation/test, siêu tham số và môi trường. Kiểm tra phạm vi của các cấu hình mặc định, nguồn kết quả theo dấu `*` và việc gắn Titan Xp với phép đo Bảng 8. |
+| **5. Dữ liệu và thí nghiệm** | **Tr. 4–5:** Bảng 1–2 và *Experimental Settings*. **Tr. 7:** thiết lập của Bảng 8. Đối chiếu [phụ lục và mã tác giả](Danh-task.md#nguồn-bổ-sung-cho-mục-5). | Kiểm tra nguồn và quy mô dữ liệu, tần suất ETTm, cách tiền xử lý và chia tập, siêu tham số chính và môi trường. Xác nhận nguồn kết quả theo dấu `*` và phạm vi áp dụng của cấu hình được nêu. |
 | **6. Kết quả và thảo luận** | **Tr. 4–5:** Bảng 2, *Comparison with Transformers* và Hình 3. **Tr. 7:** *Conclusion and Future Work*. | Có kết quả chính, so sánh với baseline, điểm mạnh, giới hạn và vấn đề còn mở. Kiểm tra cùng dataset, horizon và metric. Nếu bản nháp dùng Hình 3 hoặc hàng ILI $T=24$, kiểm tra các chênh lệch đã ghi trong task Danh. Đối chiếu số liệu ablation khi bản nháp có dùng. |
 
 ## Cách ghi góp ý
