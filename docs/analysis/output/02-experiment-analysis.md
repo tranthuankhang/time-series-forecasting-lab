@@ -1,6 +1,6 @@
 # Phân tích thí nghiệm · Mục 4–6
 
-<!-- Viết theo hướng dẫn trong ../02-task-experiments.md. Ghi trang, hình hoặc bảng cạnh số liệu và nhận định quan trọng. -->
+<!-- Viết theo hướng dẫn trong ../Danh-task.md. Ghi trang, hình hoặc bảng cạnh số liệu và nhận định quan trọng. -->
 
 ## 4. Chỉ số đánh giá
 

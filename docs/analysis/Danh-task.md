@@ -1,8 +1,8 @@
-# Giao việc · Bạn 2 · Dữ liệu và thực nghiệm
+# Giao việc · Danh · Dữ liệu và thực nghiệm
 
-| Người phụ trách | Phạm vi | File đầu ra |
-| --- | --- | --- |
-| Bạn 2 · Dữ liệu và thực nghiệm | **Mục 4–6 của §3.2** · MSE/MAE, thiết lập thí nghiệm, kết quả chính và ablation | [output/02-experiment-analysis.md](output/02-experiment-analysis.md) |
+| Người viết | Phạm vi | Người rà soát | File đầu ra |
+| --- | --- | --- | --- |
+| Danh | **Mục 4–6 của §3.2** · MSE/MAE, thiết lập thí nghiệm, kết quả chính và ablation | Khang | [output/02-experiment-analysis.md](output/02-experiment-analysis.md) |
 
 ## Tổng quan
 

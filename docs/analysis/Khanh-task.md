@@ -1,8 +1,8 @@
-# Giao việc · Bạn 1 · Thuật toán
+# Giao việc · Khánh · Thuật toán
 
-| Người phụ trách | Phạm vi | File đầu ra |
-| --- | --- | --- |
-| Bạn 1 · Thuật toán | **Mục 1–3 của §3.2** · Từ câu hỏi nghiên cứu đến cách Linear, DLinear và NLinear dự báo | [output/01-method-analysis.md](output/01-method-analysis.md) |
+| Người viết | Phạm vi | Người rà soát | File đầu ra |
+| --- | --- | --- | --- |
+| Khánh | **Mục 1–3 của §3.2** · Từ câu hỏi nghiên cứu đến cách Linear, DLinear và NLinear dự báo | Nguyên | [output/01-method-analysis.md](output/01-method-analysis.md) |
 
 ## Tổng quan
 

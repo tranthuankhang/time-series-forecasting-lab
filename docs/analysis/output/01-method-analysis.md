@@ -1,6 +1,6 @@
 # Phân tích phương pháp · Mục 1–3
 
-<!-- Viết theo hướng dẫn trong ../01-task-method.md. Ghi trang, hình hoặc bảng cạnh nhận định quan trọng. -->
+<!-- Viết theo hướng dẫn trong ../Khanh-task.md. Ghi trang, hình hoặc bảng cạnh nhận định quan trọng. -->
 
 ## 1. Bài toán và phương pháp đề xuất
 

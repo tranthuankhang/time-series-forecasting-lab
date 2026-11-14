@@ -4,13 +4,13 @@
 
 ## Giai đoạn hiện tại · §3.2 Phân tích bài báo
 
-Nhóm đang đọc paper, giải thích phương pháp và phân tích kết quả tác giả đã công bố. Hai bạn viết bản phân tích, một bạn rà soát cả sáu mục. Phần viết code, tải dữ liệu và chạy thực nghiệm bắt đầu ở §3.3.
+Nhóm đang đọc paper, giải thích phương pháp và phân tích kết quả tác giả đã công bố. Phần viết code, tải dữ liệu và chạy thực nghiệm bắt đầu ở §3.3.
 
-- [Bạn 1 · Mục 1–3 · Bài toán, công trình liên quan và mô hình](docs/analysis/01-task-method.md)
-- [Bạn 2 · Mục 4–6 · Chỉ số, dữ liệu, thí nghiệm và kết quả](docs/analysis/02-task-experiments.md)
-- [Bạn 3 · Review cả sáu mục](docs/analysis/03-task-review.md)
+- [Khánh · Viết mục 1–3](docs/analysis/Khanh-task.md)
+- [Danh · Viết mục 4–6](docs/analysis/Danh-task.md)
+- Nguyên rà mục 1–3 của Khánh. Khang rà mục 4–6 của Danh. [Hướng dẫn rà soát](docs/analysis/Nguyen-Khang-task.md)
 
-Xem [kế hoạch chung](docs/analysis/overall-plan.md) để điền tên người phụ trách và tra thứ tự làm việc. Cả ba lưu bài phân tích hoặc nhận xét vào [thư mục đầu ra](docs/analysis/output/).
+Bảng phân công và thứ tự làm việc nằm trong [kế hoạch chung](docs/analysis/overall-plan.md). Các bản phân tích và góp ý được lưu trong [thư mục đầu ra](docs/analysis/output/).
 
 ## Bắt đầu từ đây
 
