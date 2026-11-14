@@ -17,7 +17,8 @@
 
 ## Quy ước cho đầu ra
 
-- Viết vào đúng file Markdown trong [`output/`](output/). Các file giao việc mô tả phạm vi và chỉ đường đọc PDF.
+- Viết vào đúng file Markdown trong [`output/`](output/). Mỗi mục cần trả lời đầy đủ các ý tương ứng trong §3.2. Các file giao việc chỉ rõ đoạn cần đọc và nội dung cần viết.
 - Ghi trang, bảng hoặc hình ngay cạnh công thức, số liệu và nhận định quan trọng, ví dụ `(PDF tr. 4, Bảng 2)`. Viết công thức bằng `$...$` hoặc `$$...$$` và giải thích ký hiệu khi dùng lần đầu.
 - Phân biệt kết quả tác giả báo cáo với nhận xét của nhóm. Khi so sánh số liệu, ghi rõ dataset, mô hình, số bước dự báo và metric.
-- Nếu PDF dẫn sang phụ lục hoặc thiếu chi tiết, ghi đúng thông tin cần xác minh. Đầu ra §3.2 là hai bản phân tích và một file review. Việc triển khai và chạy thực nghiệm thuộc §3.3.
+- Lấy số liệu kết quả chính từ bài AAAI trong repo. Dẫn phụ lục arXiv v3 hoặc mã tác giả cho các chi tiết tương ứng về mô hình, dữ liệu và thiết lập. Ghi rõ nguồn của từng chi tiết và những điểm còn thiếu hoặc bất nhất sau khi đối chiếu. [Phụ lục B](https://arxiv.org/pdf/2205.13504v3#page=9) · [Mã tác giả](https://github.com/cure-lab/LTSF-Linear)
+- Đầu ra §3.2 là hai bản phân tích và một file review. Việc triển khai và chạy thực nghiệm thuộc §3.3.
