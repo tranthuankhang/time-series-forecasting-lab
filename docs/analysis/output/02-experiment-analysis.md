@@ -1,8 +1,10 @@
 # Phân tích thí nghiệm · Mục 4–6
 
-Bản phân tích phục vụ **Mục 4–6 của §3.2** trong [đề Lab 03](../../lab-03-guidelines.pdf#page=2), thực hiện theo phân công tại [02-task-experiments.md](../02-task-experiments.md). Toàn bộ số liệu, bảng biểu và nhận định được đối chiếu trực tiếp từ bài báo khoa học *Are Transformers Effective for Time Series Forecasting?* (Zeng et al., AAAI 2023, [PDF bài báo](../../zeng-et-al-2023-ltsf-linear.pdf)).
+Bản phân tích phục vụ **Mục 4–6 của §3.2** trong [đề Lab 03](../../lab-03-guidelines.pdf#page=2), thực hiện theo phân công tại [Danh-task.md](../Danh-task.md). Toàn bộ số liệu, bảng biểu và nhận định được đối chiếu trực tiếp từ bài báo khoa học *Are Transformers Effective for Time Series Forecasting?* (Zeng et al., AAAI 2023, [PDF bài báo](../../zeng-et-al-2023-ltsf-linear.pdf)).
 
 ---
+
+<!-- Viết theo hướng dẫn trong ../Danh-task.md. Ghi trang, hình hoặc bảng cạnh số liệu và nhận định quan trọng. -->
 
 ## 4. Chỉ số đánh giá
 
