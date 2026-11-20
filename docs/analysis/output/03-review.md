@@ -2,13 +2,15 @@
 
 Nguyên rà [mục 1–3 của Khánh](01-method-analysis.md). Khang rà [mục 4–6 của Danh](02-experiment-analysis.md). Dùng [hướng dẫn rà soát](../Nguyen-Khang-task.md) để đối chiếu bản nháp với PDF.
 
+Phần 1–3 được đánh giá theo mục đích **tài liệu nội bộ để team đọc hiểu và trích thông tin**; văn phong gần gũi là phù hợp. Điểm dưới đây không phải điểm chấm báo cáo cuối.
+
 ## Checklist sáu mục
 
 | Mục §3.2 | Người rà soát | Trạng thái |
 | --- | --- | --- |
-| 1. Bài toán và phương pháp đề xuất | Nguyên | Chưa rà |
-| 2. Công trình liên quan | Nguyên | Chưa rà |
-| 3. Mô hình và lý thuyết | Nguyên | Chưa rà |
+| 1. Bài toán và phương pháp đề xuất | Nguyên | Đạt |
+| 2. Công trình liên quan | Nguyên | Đạt |
+| 3. Mô hình và lý thuyết | Nguyên | Đạt |
 | 4. Chỉ số đánh giá | Khang | Cần sửa |
 | 5. Dữ liệu và thí nghiệm | Khang | Cần sửa |
 | 6. Kết quả và thảo luận | Khang | Cần sửa |
@@ -68,3 +70,25 @@ Mã test tính lỗi trên thang đã chuẩn hóa theo từng biến. Ở dòng
 - **Thứ tự thời gian, dòng 117 và 126.** Có thể thay hai câu khẳng định về tính bất biến và việc mô hình “mất hoàn toàn” thứ tự bằng chính quan sát của Danh. Trên Traffic ở $T=96$, bỏ positional embedding làm MSE của Informer tăng từ 0.719 lên 1.035. Điều đó cho thấy thông tin vị trí có ích trong thí nghiệm này. [AAAI, Bảng 5–6](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
 - **Chi phí, dòng 132–140.** Giữ số liệu và cấu hình đo ở Bảng 8. Để tránh gộp hai tỷ số tham số thành “gấp ~150 lần”, có thể dùng trực tiếp các số gốc của DLinear (139.7K), FEDformer (20.68M) và Autoformer (14.91M). Giới hạn kết luận về tốc độ ở **suy luận trên Electricity**. Bảng 8 không đo tốc độ huấn luyện hay xác định phần cứng tối thiểu. [AAAI, Bảng 8](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
 - **Giới hạn, dòng 142.** Sửa nhận xét gộp cả chín bộ dữ liệu là trơn hoặc có chu kỳ rõ. Chính bài báo dùng Exchange-Rate làm ví dụ về chuỗi phi chu kỳ. Giữ hai giới hạn về năng lực mô hình và tương quan giữa các biến, cùng câu hỏi mở Danh đã viết. [AAAI, tr. 5](../../zeng-et-al-2023-ltsf-linear.pdf#page=5)
+
+### Nguyên · Kết quả rà lại mục 1–3
+
+| Mục, đoạn | Góp ý khi rà bản nháp | Căn cứ đối chiếu | Kết quả ở bản hiện tại |
+| --- | --- | --- | --- |
+| 1, **Bài toán** và **IMS/DMS** | Bản đầu lặp ý, có lỗi gõ `quá kh ứ` và chưa dẫn người đọc vào câu hỏi nghiên cứu đủ nhanh. Cách nói về ưu thế DMS cũng cần tránh khiến người đọc hiểu là luôn chính xác hơn. | PDF tr. 1–3, đặc biệt *Preliminaries* tr. 2. | **Đã xử lý:** Có tóm tắt đầu bài, bảng IMS/DMS ngắn hơn, nêu cả nguy cơ tích lũy sai số của IMS và giới hạn của DMS. Đã kiểm tra lại. |
+| 2, **Các hướng trước Transformer** và **Bảng 2** | Cần giải thích ngắn ARIMA, GBRT, RNN/CNN; đồng thời phân biệt các mô hình làm bối cảnh với tám phương pháp thực sự có kết quả trong Bảng 2. | PDF tr. 1, 3–5; [phụ lục A bản arXiv v3, tr. 9](https://arxiv.org/pdf/2205.13504v3#page=9). | **Đã xử lý:** Mục 2.1 giải thích các hướng cũ bằng lời ngắn; mục 2.4 tách danh sách đối chứng khỏi các tên chỉ được nhắc tới. Đã kiểm tra lại. |
+| 2, **Bốn Transformer đối chứng** | Bảng cũ dày thuật ngữ, khó thấy mỗi mô hình làm gì. | PDF tr. 2–3, Hình 1; *Compared methods* tr. 5. | **Đã xử lý:** Bảng ba cột tóm tắt kỹ thuật và ý chính của Informer, Autoformer, FEDformer (Fourier), Pyraformer; ghi rõ cả bốn dùng DMS. Đã kiểm tra lại. |
+| 3, **Linear/DLinear/NLinear** | Công thức và chi tiết mã xuất hiện liên tiếp, khiến luồng đầu vào → biến đổi → dự báo khó theo dõi. | PDF tr. 2–5, Hình 2; [mã Linear](https://github.com/cure-lab/LTSF-Linear/blob/main/models/Linear.py), [DLinear](https://github.com/cure-lab/LTSF-Linear/blob/main/models/DLinear.py), [NLinear](https://github.com/cure-lab/LTSF-Linear/blob/main/models/NLinear.py). | **Đã xử lý:** Có bảng so sánh trước phần công thức, ví dụ tính tay cho từng biến thể và ghi chú riêng về bias, `individual`, đệm biên. Đã kiểm tra lại. |
+| 3, **Ví dụ DLinear và NLinear** | Ví dụ DLinear cũ cho kết quả trung bình trượt sai; ví dụ NLinear gọi phép cộng 90 là “tăng gấp 10 lần”. | [Phụ lục B.2, tr. 9](https://arxiv.org/pdf/2205.13504v3#page=9); [mã DLinear](https://github.com/cure-lab/LTSF-Linear/blob/main/models/DLinear.py); PDF tr. 5 về NLinear. | **Đã xử lý:** Ví dụ DLinear dùng 25 điểm và tính đúng trung bình $15{,}2$, phần dư $4{,}8$; ví dụ NLinear ghi rõ dịch chuyển cộng $90$. Đã tính và kiểm tra lại. |
+| 3, **Mục tiêu học và huấn luyện** | Cần giữ rõ loss tính trên $T$ bước tương lai, cách tối ưu và phân biệt ví dụ minh họa với kết quả của bài báo. | [Mã loss và Adam](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L42-L47), [vòng lặp huấn luyện](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L116-L190). | **Đạt:** Có công thức MSE cho lô $B\times T\times C$, ví dụ tính tay và mô tả Adam, validation, dừng sớm. Đã kiểm tra lại. |
+
+## Đánh giá hiện tại của Nguyên · Mục 1–3
+
+Bản hiện tại đáp ứng các ý được giao trong §3.2: bài toán và giả thuyết, phương pháp đối chứng, đầu vào/đầu ra, ba biến thể, trọng số dùng chung, MSE và cách huấn luyện. Các ví dụ số đã được kiểm tra; văn phong gần gũi giúp team nắm cơ chế trước khi trích thông tin. Phần mô hình vẫn dài vì giữ cả công thức lẫn ví dụ, nên người đọc có thể xem bảng tổng quan trước rồi mới đọc phần tính toán.
+
+| Tiêu chí | Điểm tham khảo /10 | Căn cứ chấm |
+| --- | ---: | --- |
+| Độ đúng và bám nguồn | **9** | Công thức và ví dụ khớp PDF, phụ lục và mã trong phạm vi đã rà; phân biệt giả thuyết với kết luận có điều kiện. |
+| Mức độ bao phủ và chi tiết | **9** | Đủ các ý mục 1–3, có giải thích, ví dụ và nguồn để team trích chọn. |
+| Dễ đọc, trải nghiệm người đọc | **8,5** | Có tóm tắt đầu bài và bảng để đọc lướt; phần công thức vẫn đòi hỏi đọc chậm. |
+| Tổng thể | **8,8** | Đạt mục đích tài liệu nội bộ để học và tra cứu; báo cáo cuối cần chọn lọc và diễn đạt theo văn phong của báo cáo. |
