@@ -2,7 +2,7 @@
 
 **Tác giả:** Ailing Zeng, Muxi Chen, Lei Zhang, Qiang Xu (AAAI 2023)
 **Phạm vi:** Mục 1–3 của §3.2 (Bài toán, Công trình liên quan, Mô hình & Lý thuyết)
-**Tài liệu đối chiếu:** [PDF bài báo AAAI trong repo](../../zeng-et-al-2023-ltsf-linear.pdf) (in số trang 11121 ở chân trang)
+**Tài liệu đối chiếu:** [PDF bài báo AAAI trong repo](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf) (in số trang 11121 ở chân trang)
 
 **Đọc nhanh:** LTSF-Linear nhận $L$ bước quá khứ của $C$ biến và dự báo trực tiếp $T$ bước. Linear chiếu thẳng; DLinear tách xu hướng và phần dư; NLinear lấy giá trị cuối làm mốc. Các ví dụ tính tay bên dưới do nhóm đặt để giải thích cơ chế, không phải kết quả thí nghiệm của bài báo.
 

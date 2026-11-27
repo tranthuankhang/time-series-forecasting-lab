@@ -2,24 +2,64 @@
 
 Đồ án Lab 03 môn Machine Learning về dự báo chuỗi thời gian dài hạn (LTSF), dựa trên bài báo về họ mô hình LTSF-Linear.
 
-## Giai đoạn hiện tại · §3.2 Phân tích bài báo
-
-Nhóm đang đọc paper, giải thích phương pháp và phân tích kết quả tác giả đã công bố. Phần viết code, tải dữ liệu và chạy thực nghiệm bắt đầu ở §3.3.
-
-- [Khánh · Viết mục 1–3](docs/analysis/Khanh-task.md)
-- [Danh · Viết mục 4–6](docs/analysis/Danh-task.md)
-- Nguyên rà mục 1–3 của Khánh. Khang rà mục 4–6 của Danh. [Hướng dẫn rà soát](docs/analysis/Nguyen-Khang-task.md)
-
-Bảng phân công và thứ tự làm việc nằm trong [kế hoạch chung](docs/analysis/overall-plan.md). Các bản phân tích và góp ý được lưu trong [thư mục đầu ra](docs/analysis/output/).
-
 ## Bắt đầu từ đây
 
-1. **[Đề bài Lab 03](docs/lab-03-guidelines.pdf)** là nguồn chính thức cho yêu cầu và cách chấm. Đọc §3.1–3.4 để xác định phạm vi, rồi xem §4–5 để kiểm tra nội dung nộp và rubric.
-2. **[Bài báo LTSF-Linear](docs/zeng-et-al-2023-ltsf-linear.pdf)** là tài liệu tham chiếu cho phương pháp và thí nghiệm. Bài báo so sánh Linear, NLinear và DLinear với các mô hình Transformer được chọn trên chín bộ dữ liệu. Đọc trang 3–5 của PDF để nắm cách dự báo nhiều bước. Xem Bảng 1 cho thông tin dataset và Bảng 2 cho kết quả MSE/MAE theo từng horizon.
+Nếu bạn là thành viên hoặc agent làm việc trong repo này, hãy đọc hai PDF sau trước khi làm task.
+
+1. Đọc trang 3 của đề để nắm năm yêu cầu của §3.3. Xem §4–5 khi kiểm tra nội dung nộp và cách chấm. [Đề bài Lab 03](docs/assignment-and-paper/lab-03-guidelines.pdf#page=3)
+2. Đọc trang 3–5 của bài báo để hiểu LTSF-Linear và DLinear. Dùng Bảng 1 để kiểm tra danh sách dataset và Bảng 2 để đối chiếu MSE/MAE. [Bài báo LTSF-Linear](docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3)
+
+## Kế hoạch và đầu ra
+
+- **§3.2 · Phân tích bài báo** · [Kế hoạch và task](docs/analysis_tasks/overall-plan.md) · [Bản phân tích và góp ý](docs/analysis/)
+- **§3.3 · Triển khai và đánh giá** · [Kế hoạch chung](docs/implementation_tasks/overall-plan.md) · [Khang](docs/implementation_tasks/Khang-task.md) · [Khánh](docs/implementation_tasks/Khanh-task.md) · [Danh](docs/implementation_tasks/Danh-task.md) · [Nguyên](docs/implementation_tasks/Nguyen-task.md) · [Đầu ra](docs/implementation/)
+
+## Cài đặt và chạy §3.3
+
+### Lấy mã nguồn ở đúng commit
+
+Nhóm dùng mã DLinear của tác giả ở commit `0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6`. Từ thư mục gốc repo lab, chạy hai lệnh sau nếu máy chưa có bản clone. Nếu đã clone, dùng `git -C LTSF-Linear rev-parse HEAD` để đối chiếu commit. [Mã nguồn của tác giả](https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6)
+
+```bash
+git clone https://github.com/cure-lab/LTSF-Linear.git LTSF-Linear
+git -C LTSF-Linear checkout --detach 0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6
+```
+
+### Tạo và kích hoạt môi trường ảo
+
+Mở terminal đã nhận lệnh `conda` trên máy của bạn rồi vào thư mục gốc repo lab trong terminal đó. Nếu dùng Conda trong WSL, mở Ubuntu và truy cập repo từ Ubuntu. **Thành viên và agent chạy code §3.3 trong môi trường Conda `LTSF_Linear`.** Tạo môi trường theo cấu hình tác giả và dùng trực tiếp `requirements.txt` của họ. [Hướng dẫn môi trường của tác giả](https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6#environment-requirements)
+
+```bash
+cd LTSF-Linear
+conda create -n LTSF_Linear python=3.6.9
+conda activate LTSF_Linear
+python -m pip install -r requirements.txt
+python -c "import sys, torch; print(sys.executable); print(sys.version); print(torch.__version__)"
+```
+
+Lệnh cuối cho biết Python đang chạy từ đâu và phiên bản PyTorch đã cài. Cấu hình gốc dùng Python 3.6.9 và PyTorch 1.9.0. Những lần sau, vào lại thư mục `LTSF-Linear/` và chạy `conda activate LTSF_Linear` trước khi chạy thí nghiệm.
+
+### Tải ETTh1 và kiểm tra một lượt chạy
+
+Tải `ETTh1.csv` và đặt tại `LTSF-Linear/dataset/ETTh1.csv`. ETTh1 thuộc bộ Electricity Transformer Temperature (ETT). [Nguồn ETT-small](https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small) · [Bản dữ liệu theo README tác giả](https://drive.google.com/drive/folders/1ZOYpTUa82_jCcxIdTmyr0LXQfvaM9vIy)
+
+Trong `LTSF-Linear/` với môi trường đã kích hoạt, chạy DLinear một epoch để kiểm tra setup. Chương trình phải hoàn tất bước test, in MSE/MAE và ghi chúng vào `result.txt`. [Script ETTh1 dùng để lấy cấu hình](https://github.com/cure-lab/LTSF-Linear/blob/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6/scripts/EXP-LongForecasting/Linear/etth1.sh)
+
+```bash
+python -u run_longExp.py --is_training 1 --root_path ./dataset/ --data_path ETTh1.csv --model_id ETTh1_336_96_smoke --model DLinear --data ETTh1 --features M --seq_len 336 --pred_len 96 --enc_in 7 --des Exp --itr 1 --batch_size 32 --learning_rate 0.005 --train_epochs 1
+```
+
+Khang chạy cấu hình một epoch để xác nhận setup. Danh chạy ETTh1 chính thức bằng cách đổi `--model_id` thành `ETTh1_336_96` và bỏ `--train_epochs 1`. Khi đó code dùng tối đa 10 epoch, patience 3 và seed 2021. Danh lấy MSE/MAE từ lượt chạy chính thức để đối chiếu với Bảng 2. Ghi rõ mã lần chạy trong mỗi log.
+
+**Kết quả chạy thử trên máy Khang · 27/11/2026.** DLinear chạy hết một epoch và bước test trên 2.785 cửa sổ ETTh1, đạt MSE **0.421914** và MAE **0.433181**. Log ghi cấu hình đầy đủ, bước lưu checkpoint và kết quả test cuối cùng. [Log chạy thử](docs/implementation/evidence/setup/etth1-smoke.log)
+
+- **Máy chạy.** WSL 2, Ubuntu 24.04.5 LTS, CPU AMD Ryzen 7 5800X. CUDA báo không khả dụng. Lệnh trên chạy với hai biến môi trường `OMP_NUM_THREADS=4` và `MKL_NUM_THREADS=4`.
+- **Môi trường đã kiểm tra.** Python 3.6.9, PyTorch `1.9.0+cu102`, NumPy 1.19.5, pandas 1.1.5, scikit-learn 0.24.2 và Matplotlib 3.3.4. `python -m pip check` hoàn tất thành công.
+- **Dữ liệu thực tế.** ETTh1 có 17.420 mốc giờ và 7 biến. SHA-256 của CSV là `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`. [Tải đúng bản CSV đã chạy](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh1.csv)
 
 ## Checklist theo đề bài
 
-- [ ] Phân tích bài báo theo sáu mục trong đề (§3.2, đang thực hiện).
+- [x] Phân tích bài báo theo sáu mục trong đề (§3.2).
 - [ ] Triển khai hoặc tái lập mô hình. Giải thích luồng code, dữ liệu, cách huấn luyện và cách đánh giá (§3.3).
 - [ ] Tái lập ít nhất một kết quả chính hoặc chạy đánh giá tương đương nếu không thể tái lập đầy đủ. Đánh giá thêm trên ít nhất một bộ dữ liệu mà bài báo chưa sử dụng (§3.3).
 - [ ] Chọn đúng một hướng đóng góp là ứng dụng thực tế hoặc cải tiến mô hình. Đánh giá đóng góp bằng kết quả thực nghiệm (§3.4).

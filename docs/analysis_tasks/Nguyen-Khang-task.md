@@ -2,12 +2,12 @@
 
 | Người phụ trách | Phạm vi | File đầu ra |
 | --- | --- | --- |
-| Nguyên | **Rà mục 1–3** trong [bản của Khánh](output/01-method-analysis.md) | [output/03-review.md](output/03-review.md) |
-| Khang | **Rà mục 4–6** trong [bản của Danh](output/02-experiment-analysis.md) | [output/03-review.md](output/03-review.md) |
+| Nguyên | **Rà mục 1–3** trong [bản của Khánh](../analysis/01-method-analysis.md) | [03-review.md](../analysis/03-review.md) |
+| Khang | **Rà mục 4–6** trong [bản của Danh](../analysis/02-experiment-analysis.md) | [03-review.md](../analysis/03-review.md) |
 
 ## Tổng quan
 
-Mỗi người rà bản nháp được giao khi có, đối chiếu từng yêu cầu trong [§3.2 của đề Lab 03](../lab-03-guidelines.pdf#page=2) với [PDF bài AAAI](../zeng-et-al-2023-ltsf-linear.pdf) và các nguồn được dẫn trong task của người viết.
+Mỗi người rà bản nháp được giao khi có, đối chiếu từng yêu cầu trong [§3.2 của đề Lab 03](../assignment-and-paper/lab-03-guidelines.pdf#page=2) với [PDF bài AAAI](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf) và các nguồn được dẫn trong task của người viết.
 
 ## Mục 1–3 · Nguyên
 
@@ -27,6 +27,6 @@ Mỗi người rà bản nháp được giao khi có, đối chiếu từng yêu
 
 ## Cách ghi góp ý
 
-- Trong [file review](output/03-review.md), cập nhật trạng thái **Chưa rà**, **Cần sửa** hoặc **Đạt** cho các mục mình phụ trách.
+- Trong [file review](../analysis/03-review.md), cập nhật trạng thái **Chưa rà**, **Cần sửa** hoặc **Đạt** cho các mục mình phụ trách.
 - Với mỗi góp ý, ghi đoạn cần sửa, lý do, căn cứ trong PDF và đề xuất sửa. Ưu tiên lỗi ảnh hưởng đến cách hiểu mô hình, tính đúng của số liệu hoặc kết luận.
 - Gửi góp ý cho người sở hữu mục đó. Khi họ cập nhật bản nháp, xác nhận những góp ý quan trọng đã được xử lý rồi cập nhật trạng thái.

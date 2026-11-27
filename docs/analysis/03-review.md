@@ -1,6 +1,6 @@
 # Review phân tích bài báo · §3.2
 
-Nguyên rà [mục 1–3 của Khánh](01-method-analysis.md). Khang rà [mục 4–6 của Danh](02-experiment-analysis.md). Dùng [hướng dẫn rà soát](../Nguyen-Khang-task.md) để đối chiếu bản nháp với PDF.
+Nguyên rà [mục 1–3 của Khánh](01-method-analysis.md). Khang rà [mục 4–6 của Danh](02-experiment-analysis.md). Dùng [hướng dẫn rà soát](../analysis_tasks/Nguyen-Khang-task.md) để đối chiếu bản nháp với PDF.
 
 Phần 1–3 được đánh giá theo mục đích **tài liệu nội bộ để team đọc hiểu và trích thông tin**; văn phong gần gũi là phù hợp. Điểm dưới đây không phải điểm chấm báo cáo cuối.
 
@@ -19,7 +19,7 @@ Phần 1–3 được đánh giá theo mục đích **tài liệu nội bộ đ�
 
 ### Khang · Rà trực tiếp bản của Danh · 20/11/2026
 
-Bản được rà là [phân tích mục 4–6](02-experiment-analysis.md) ở commit `41382f8`. Số dòng dưới đây thuộc bản này. Cả ba mục đều **Cần sửa**. Mục 5 cần ưu tiên vì thiếu quy trình thực nghiệm mà đề yêu cầu. Mục 4 đã chọn và giải thích đúng hai chỉ số chính. Mục 6 đã có so sánh baseline, điểm mạnh, giới hạn và câu hỏi mở. Phần cần sửa nhiều nhất ở mục 6 là cách diễn giải các con số. [Đề Lab 03, §3.2, tr. 2](../../lab-03-guidelines.pdf#page=2)
+Bản được rà là [phân tích mục 4–6](02-experiment-analysis.md) ở commit `41382f8`. Số dòng dưới đây thuộc bản này. Cả ba mục đều **Cần sửa**. Mục 5 cần ưu tiên vì thiếu quy trình thực nghiệm mà đề yêu cầu. Mục 4 đã chọn và giải thích đúng hai chỉ số chính. Mục 6 đã có so sánh baseline, điểm mạnh, giới hạn và câu hỏi mở. Phần cần sửa nhiều nhất ở mục 6 là cách diễn giải các con số. [Đề Lab 03, §3.2, tr. 2](../assignment-and-paper/lab-03-guidelines.pdf#page=2)
 
 Hai ví dụ ở §6.1 đã đủ để so sánh với Transformer và Closest Repeat. Phần giới hạn và câu hỏi mở ở §6.4 cũng đã có đủ ý.
 
@@ -29,7 +29,7 @@ Hai ví dụ ở §6.1 đã đủ để so sánh với Transformer và Closest R
 
 **R3 · Dòng 14–31.** Giữ hai công thức của Danh. Ở dòng 14, sửa thành “Mỗi cửa sổ dự báo gồm $T$ bước và $C$ biến, nên có $T\times C$ giá trị để tính sai số.” Sau hai công thức, thêm một câu giải thích cách tính trên tập test. Vì các cửa sổ trong cùng cấu hình có cùng kích thước, MSE của tập test bằng trung bình các MSE của từng cửa sổ. MAE được lấy trung bình tương tự.
 
-Mã test tính lỗi trên thang đã chuẩn hóa theo từng biến. Ở dòng 25–31, giải thích ngắn gọn rằng MAE cho biết độ lớn sai số trung bình trên thang này, còn MSE phạt sai số lớn mạnh hơn. Chỉ nhìn MSE thì chưa xác định được sai lệch do pha hay biên độ. [AAAI, tr. 5](../../zeng-et-al-2023-ltsf-linear.pdf#page=5) · [Chuẩn hóa](https://github.com/cure-lab/LTSF-Linear/blob/main/data_provider/data_loader.py) · [Hàm test](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L234-L265) · [Hàm MAE/MSE](https://github.com/cure-lab/LTSF-Linear/blob/main/utils/metrics.py#L15-L20)
+Mã test tính lỗi trên thang đã chuẩn hóa theo từng biến. Ở dòng 25–31, giải thích ngắn gọn rằng MAE cho biết độ lớn sai số trung bình trên thang này, còn MSE phạt sai số lớn mạnh hơn. Chỉ nhìn MSE thì chưa xác định được sai lệch do pha hay biên độ. [AAAI, tr. 5](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5) · [Chuẩn hóa](https://github.com/cure-lab/LTSF-Linear/blob/main/data_provider/data_loader.py) · [Hàm test](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L234-L265) · [Hàm MAE/MSE](https://github.com/cure-lab/LTSF-Linear/blob/main/utils/metrics.py#L15-L20)
 
 #### Mục 5 · Dữ liệu và thí nghiệm
 
@@ -37,21 +37,21 @@ Mã test tính lỗi trên thang đã chuẩn hóa theo từng biến. Ở dòng
 
 - **Chia theo thời gian.** Với bốn bộ ETT, mã dùng lần lượt 12, 4 và 4 tháng (mỗi tháng quy ước 30 ngày) cho train, validation và test. Với năm bộ còn lại, kể cả ILI, tỷ lệ tương ứng xấp xỉ 70%, 10% và 20%. [Mã chia tập](https://github.com/cure-lab/LTSF-Linear/blob/main/data_provider/data_loader.py)
 - **Tiền xử lý và huấn luyện.** Chuẩn hóa từng biến bằng trung bình và độ lệch chuẩn trên train. Mỗi cửa sổ lấy $L$ bước lịch sử để dự báo $T$ bước kế tiếp. Train dùng Adam với MSE loss, validation dùng để chọn checkpoint và dừng sớm, test dùng để báo cáo MSE/MAE. [Mã nạp dữ liệu](https://github.com/cure-lab/LTSF-Linear/blob/main/data_provider/data_loader.py) · [Mã huấn luyện](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L42-L192)
-- **Môi trường.** Danh đã gắn đúng Titan Xp với phép đo suy luận trên Electricity. Để hoàn thành phần nhóm phân công, bổ sung Python 3.6.9 và PyTorch 1.9.0 dưới tên “môi trường cài đặt do repo hướng dẫn”. Phạm vi đã xác nhận của GPU là Bảng 8. [AAAI, tr. 7](../../zeng-et-al-2023-ltsf-linear.pdf#page=7) · [README tác giả](https://github.com/cure-lab/LTSF-Linear#environment-requirements) · [requirements.txt](https://github.com/cure-lab/LTSF-Linear/blob/main/requirements.txt)
+- **Môi trường.** Danh đã gắn đúng Titan Xp với phép đo suy luận trên Electricity. Để hoàn thành phần nhóm phân công, bổ sung Python 3.6.9 và PyTorch 1.9.0 dưới tên “môi trường cài đặt do repo hướng dẫn”. Phạm vi đã xác nhận của GPU là Bảng 8. [AAAI, tr. 7](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7) · [README tác giả](https://github.com/cure-lab/LTSF-Linear#environment-requirements) · [requirements.txt](https://github.com/cure-lab/LTSF-Linear/blob/main/requirements.txt)
 
 **R2 · §5.2, dòng 53–56.** Giữ các horizon $T$. Sửa độ dài đầu vào mặc định thành $L=336$ cho LTSF-Linear và $L=96$ cho Transformer. DLinear dùng cửa sổ trung bình trượt 25 bước. Riêng ILI, script của DLinear dùng $L=104$, còn script cho FEDformer, Autoformer và Informer dùng $L=36$. [Phụ lục B.2](https://arxiv.org/pdf/2205.13504v3#page=9) · [Script DLinear](https://github.com/cure-lab/LTSF-Linear/blob/main/scripts/EXP-LongForecasting/Linear/ili.sh) · [Script FEDformer](https://github.com/MAZiqing/FEDformer/blob/master/scripts/run_M.sh#L176-L200)
 
-**R7 · §5.1, dòng 38–50.** Quy mô chín bộ dữ liệu và ghi chú ETTm lấy mẫu 15 phút đã đúng. Bổ sung nguồn vào bảng hiện có cho ETT (ETDataset), Traffic (PeMS), Electricity (UCI), Exchange-Rate (Lai và cộng sự), Weather (trạm Jena) và ILI (CDC Hoa Kỳ). Sửa đại lượng của Traffic thành *tỷ lệ chiếm dụng đường* và ghi rõ ILI theo dõi bệnh có triệu chứng giống cúm. Có thể dẫn chung Phụ lục B.1 cho các nguồn này. [AAAI, Bảng 1](../../zeng-et-al-2023-ltsf-linear.pdf#page=4) · [Phụ lục B.1](https://arxiv.org/pdf/2205.13504v3#page=9)
+**R7 · §5.1, dòng 38–50.** Quy mô chín bộ dữ liệu và ghi chú ETTm lấy mẫu 15 phút đã đúng. Bổ sung nguồn vào bảng hiện có cho ETT (ETDataset), Traffic (PeMS), Electricity (UCI), Exchange-Rate (Lai và cộng sự), Weather (trạm Jena) và ILI (CDC Hoa Kỳ). Sửa đại lượng của Traffic thành *tỷ lệ chiếm dụng đường* và ghi rõ ILI theo dõi bệnh có triệu chứng giống cúm. Có thể dẫn chung Phụ lục B.1 cho các nguồn này. [AAAI, Bảng 1](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4) · [Phụ lục B.1](https://arxiv.org/pdf/2205.13504v3#page=9)
 
-**R8 · §5.3–5.4, dòng 62–77.** Bảng 2 dùng FEDformer bản **Fourier**. Trong ký hiệu $\hat X_i=W X_i$ của bài báo, $W\in\mathbb R^{T\times L}$. NLinear trừ rồi cộng lại giá trị cuối từng biến nhằm giảm ảnh hưởng của dịch chuyển phân phối. Giữ danh sách dấu `*` đã đọc đúng: Linear, NLinear, DLinear, Pyraformer và Repeat do nhóm Zeng triển khai. Riêng **trong Bảng 2**, ba cột FEDformer, Autoformer và Informer lấy kết quả từ công trình FEDformer. Sửa thêm trích dẫn ở dòng 63: bài AAAI ghi “Xu et al.” nhưng kỷ yếu NeurIPS liệt kê Haixu Wu là tác giả đầu, nên dùng **Wu et al. (2021)** khi dẫn bài Autoformer. [AAAI, tr. 4–5](../../zeng-et-al-2023-ltsf-linear.pdf#page=4) · [Autoformer, NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/bcc0d400288793e8bdcd7c19a8ac0c2b-Abstract.html)
+**R8 · §5.3–5.4, dòng 62–77.** Bảng 2 dùng FEDformer bản **Fourier**. Trong ký hiệu $\hat X_i=W X_i$ của bài báo, $W\in\mathbb R^{T\times L}$. NLinear trừ rồi cộng lại giá trị cuối từng biến nhằm giảm ảnh hưởng của dịch chuyển phân phối. Giữ danh sách dấu `*` đã đọc đúng: Linear, NLinear, DLinear, Pyraformer và Repeat do nhóm Zeng triển khai. Riêng **trong Bảng 2**, ba cột FEDformer, Autoformer và Informer lấy kết quả từ công trình FEDformer. Sửa thêm trích dẫn ở dòng 63: bài AAAI ghi “Xu et al.” nhưng kỷ yếu NeurIPS liệt kê Haixu Wu là tác giả đầu, nên dùng **Wu et al. (2021)** khi dẫn bài Autoformer. [AAAI, tr. 4–5](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4) · [Autoformer, NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/bcc0d400288793e8bdcd7c19a8ac0c2b-Abstract.html)
 
 #### Mục 6 · Kết quả và thảo luận
 
-**R9 · §6.1, dòng 88–100.** Giữ hai mức giảm MSE so với FEDformer mà Danh tính đúng, khoảng 30% trên Traffic và 46% trên Exchange-Rate. Ghi 20–50% là mức tác giả nêu cho nhiều trường hợp. Bỏ định nghĩa `IMP.` luôn lấy Transformer tốt nhất làm mốc. Chẳng hạn trên ILI ở $T=24$, mức 48% khớp với FEDformer dù bảng in MSE thấp hơn cho Pyraformer. [AAAI, Bảng 2 và phần thảo luận](../../zeng-et-al-2023-ltsf-linear.pdf#page=4)
+**R9 · §6.1, dòng 88–100.** Giữ hai mức giảm MSE so với FEDformer mà Danh tính đúng, khoảng 30% trên Traffic và 46% trên Exchange-Rate. Ghi 20–50% là mức tác giả nêu cho nhiều trường hợp. Bỏ định nghĩa `IMP.` luôn lấy Transformer tốt nhất làm mốc. Chẳng hạn trên ILI ở $T=24$, mức 48% khớp với FEDformer dù bảng in MSE thấp hơn cho Pyraformer. [AAAI, Bảng 2 và phần thảo luận](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4)
 
-Để hoàn thành ý so sánh ba biến thể, chỉ cần thêm một câu ngay ở ví dụ Exchange-Rate đã chọn. Tại $T=720$, DLinear đạt MSE 0.643, thấp hơn Linear (0.964) và NLinear (1.033). [Bảng 2](../../zeng-et-al-2023-ltsf-linear.pdf#page=4)
+Để hoàn thành ý so sánh ba biến thể, chỉ cần thêm một câu ngay ở ví dụ Exchange-Rate đã chọn. Tại $T=720$, DLinear đạt MSE 0.643, thấp hơn Linear (0.964) và NLinear (1.033). [Bảng 2](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4)
 
-**R4 · Ưu tiên cao · §6.3.B, dòng 114–117 · Bảng 5.** Trên Exchange-Rate tại $T=96$, tính mức thay đổi MSE khi xáo trộn bằng $100\,(\mathrm{Shuf.}-\mathrm{Ori.})/\mathrm{Ori.}$. Dấu dương nghĩa là lỗi tăng. [AAAI, Bảng 5](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
+**R4 · Ưu tiên cao · §6.3.B, dòng 114–117 · Bảng 5.** Trên Exchange-Rate tại $T=96$, tính mức thay đổi MSE khi xáo trộn bằng $100\,(\mathrm{Shuf.}-\mathrm{Ori.})/\mathrm{Ori.}$. Dấu dương nghĩa là lỗi tăng. [AAAI, Bảng 5](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
 
 | Mô hình | MSE gốc | MSE xáo trộn | Thay đổi MSE |
 | --- | ---: | ---: | ---: |
@@ -60,16 +60,16 @@ Mã test tính lỗi trên thang đã chuẩn hóa theo từng biến. Ở dòng
 | Autoformer | 0.152 | 0.158 | +3.95% |
 | Informer | 0.952 | 1.004 | +5.46% |
 
-**27.26%** là số tác giả in cho Linear ở dòng `Average Drop` qua bốn horizon. Với riêng $T=96$, dùng **+66.25%** và sửa câu nói chung cả ba Transformer thay đổi dưới 1%. [AAAI, Bảng 5](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
+**27.26%** là số tác giả in cho Linear ở dòng `Average Drop` qua bốn horizon. Với riêng $T=96$, dùng **+66.25%** và sửa câu nói chung cả ba Transformer thay đổi dưới 1%. [AAAI, Bảng 5](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
 
-**R5 · §6.3.A và §6.3.D, dòng 110–111, 129.** Ở Hình 4, viết MSE của nhóm tuyến tính “nhìn chung giảm” khi tăng $L$ và bỏ mốc bão hòa chung $L=96$ cho Transformer. Ở Bảng 4, sửa “liên tục giảm” thành “Linear cuối cùng có lỗi thấp hơn Informer ban đầu”. Chính ví dụ của Danh đã cho thấy bước đầu tăng từ 0.847 lên 1.003. [AAAI, Hình 4 và Bảng 4](../../zeng-et-al-2023-ltsf-linear.pdf#page=6)
+**R5 · §6.3.A và §6.3.D, dòng 110–111, 129.** Ở Hình 4, viết MSE của nhóm tuyến tính “nhìn chung giảm” khi tăng $L$ và bỏ mốc bão hòa chung $L=96$ cho Transformer. Ở Bảng 4, sửa “liên tục giảm” thành “Linear cuối cùng có lỗi thấp hơn Informer ban đầu”. Chính ví dụ của Danh đã cho thấy bước đầu tăng từ 0.847 lên 1.003. [AAAI, Hình 4 và Bảng 4](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6)
 
 **R6 · §6.1–6.4 · Phạm vi của bằng chứng.**
 
-- **Hình 3 và overfit, dòng 100–111.** Hình 3 cho thấy DLinear bám mức nền sát hơn trong ví dụ Electricity này. Bỏ khẳng định phép phân rã là nguyên nhân. Khi bàn về Exchange-Rate và Hình 4, dùng “tác giả cho rằng mô hình có thể overfit vào nhiễu”. Danh đã ghi đúng chênh lệch horizon giữa chú thích Hình 3 và phần văn bản. [AAAI, tr. 5–6](../../zeng-et-al-2023-ltsf-linear.pdf#page=5)
-- **Thứ tự thời gian, dòng 117 và 126.** Có thể thay hai câu khẳng định về tính bất biến và việc mô hình “mất hoàn toàn” thứ tự bằng chính quan sát của Danh. Trên Traffic ở $T=96$, bỏ positional embedding làm MSE của Informer tăng từ 0.719 lên 1.035. Điều đó cho thấy thông tin vị trí có ích trong thí nghiệm này. [AAAI, Bảng 5–6](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
-- **Chi phí, dòng 132–140.** Giữ số liệu và cấu hình đo ở Bảng 8. Để tránh gộp hai tỷ số tham số thành “gấp ~150 lần”, có thể dùng trực tiếp các số gốc của DLinear (139.7K), FEDformer (20.68M) và Autoformer (14.91M). Giới hạn kết luận về tốc độ ở **suy luận trên Electricity**. Bảng 8 không đo tốc độ huấn luyện hay xác định phần cứng tối thiểu. [AAAI, Bảng 8](../../zeng-et-al-2023-ltsf-linear.pdf#page=7)
-- **Giới hạn, dòng 142.** Sửa nhận xét gộp cả chín bộ dữ liệu là trơn hoặc có chu kỳ rõ. Chính bài báo dùng Exchange-Rate làm ví dụ về chuỗi phi chu kỳ. Giữ hai giới hạn về năng lực mô hình và tương quan giữa các biến, cùng câu hỏi mở Danh đã viết. [AAAI, tr. 5](../../zeng-et-al-2023-ltsf-linear.pdf#page=5)
+- **Hình 3 và overfit, dòng 100–111.** Hình 3 cho thấy DLinear bám mức nền sát hơn trong ví dụ Electricity này. Bỏ khẳng định phép phân rã là nguyên nhân. Khi bàn về Exchange-Rate và Hình 4, dùng “tác giả cho rằng mô hình có thể overfit vào nhiễu”. Danh đã ghi đúng chênh lệch horizon giữa chú thích Hình 3 và phần văn bản. [AAAI, tr. 5–6](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5)
+- **Thứ tự thời gian, dòng 117 và 126.** Có thể thay hai câu khẳng định về tính bất biến và việc mô hình “mất hoàn toàn” thứ tự bằng chính quan sát của Danh. Trên Traffic ở $T=96$, bỏ positional embedding làm MSE của Informer tăng từ 0.719 lên 1.035. Điều đó cho thấy thông tin vị trí có ích trong thí nghiệm này. [AAAI, Bảng 5–6](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
+- **Chi phí, dòng 132–140.** Giữ số liệu và cấu hình đo ở Bảng 8. Để tránh gộp hai tỷ số tham số thành “gấp ~150 lần”, có thể dùng trực tiếp các số gốc của DLinear (139.7K), FEDformer (20.68M) và Autoformer (14.91M). Giới hạn kết luận về tốc độ ở **suy luận trên Electricity**. Bảng 8 không đo tốc độ huấn luyện hay xác định phần cứng tối thiểu. [AAAI, Bảng 8](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
+- **Giới hạn, dòng 142.** Sửa nhận xét gộp cả chín bộ dữ liệu là trơn hoặc có chu kỳ rõ. Chính bài báo dùng Exchange-Rate làm ví dụ về chuỗi phi chu kỳ. Giữ hai giới hạn về năng lực mô hình và tương quan giữa các biến, cùng câu hỏi mở Danh đã viết. [AAAI, tr. 5](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5)
 
 ### Nguyên · Kết quả rà lại mục 1–3
 

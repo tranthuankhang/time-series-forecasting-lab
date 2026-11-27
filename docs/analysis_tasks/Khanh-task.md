@@ -2,15 +2,15 @@
 
 | Người viết | Phạm vi | Người rà soát | File đầu ra |
 | --- | --- | --- | --- |
-| Khánh | **Mục 1–3 của §3.2** · Từ câu hỏi nghiên cứu đến cách Linear, DLinear và NLinear dự báo | Nguyên | [output/01-method-analysis.md](output/01-method-analysis.md) |
+| Khánh | **Mục 1–3 của §3.2** · Từ câu hỏi nghiên cứu đến cách Linear, DLinear và NLinear dự báo | Nguyên | [01-method-analysis.md](../analysis/01-method-analysis.md) |
 
 ## Tổng quan
 
-Viết trọn ba mục đầu của [đề Lab 03](../lab-03-guidelines.pdf#page=2). Dẫn người đọc từ bài toán dự báo dài hạn, qua các phương pháp đối chứng, đến công thức và luồng dự báo của LTSF-Linear. Đầu ra cần giúp người đọc giải thích được mô hình nhận gì, làm gì với đầu vào và trả về gì.
+Viết trọn ba mục đầu của [đề Lab 03](../assignment-and-paper/lab-03-guidelines.pdf#page=2). Dẫn người đọc từ bài toán dự báo dài hạn, qua các phương pháp đối chứng, đến công thức và luồng dự báo của LTSF-Linear. Đầu ra cần giúp người đọc giải thích được mô hình nhận gì, làm gì với đầu vào và trả về gì.
 
 ## Đọc đúng đoạn theo từng mục
 
-Số trang tính từ trang đầu của [PDF bài báo](../zeng-et-al-2023-ltsf-linear.pdf).
+Số trang tính từ trang đầu của [PDF bài báo](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf).
 
 | Mục §3.2 | Đọc từ đâu đến đâu | Viết gì vào đầu ra |
 | --- | --- | --- |
@@ -20,4 +20,4 @@ Số trang tính từ trang đầu của [PDF bài báo](../zeng-et-al-2023-ltsf
 
 Ở mục 3, ghi ngắn gọn kích thước cửa sổ trung bình trượt của DLinear (25), cùng MSE loss trên $T$ bước tương lai và Adam trong mã tác giả. Dẫn nguồn cho từng chi tiết. [Phụ lục B.2, tr. 9 bản arXiv v3](https://arxiv.org/pdf/2205.13504v3#page=9) · [Optimizer và loss](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L42-L47) · [Cách tính loss](https://github.com/cure-lab/LTSF-Linear/blob/main/exp/exp_main.py#L150-L170)
 
-Có thể minh họa một biến thể bằng sơ đồ luồng hoặc ví dụ tính tay. Ghi toàn bộ phần viết vào [file đầu ra](output/01-method-analysis.md) theo ba tiêu đề đã tạo sẵn.
+Có thể minh họa một biến thể bằng sơ đồ luồng hoặc ví dụ tính tay. Ghi toàn bộ phần viết vào [file đầu ra](../analysis/01-method-analysis.md) theo ba tiêu đề đã tạo sẵn.

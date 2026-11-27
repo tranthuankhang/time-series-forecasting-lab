@@ -1,6 +1,6 @@
 # Phân tích thí nghiệm · Mục 4–6
 
-Bản phân tích phục vụ **Mục 4–6 của §3.2** trong [đề Lab 03](../../lab-03-guidelines.pdf#page=2), thực hiện theo phân công tại [Danh-task.md](../Danh-task.md). Các số liệu kết quả chính, bảng biểu và nhận định được đối chiếu từ bài báo khoa học *Are Transformers Effective for Time Series Forecasting?* (Zeng et al., AAAI 2023, [PDF bài báo](../../zeng-et-al-2023-ltsf-linear.pdf)); các chi tiết bổ trợ về dữ liệu, cấu hình và quy trình thực nghiệm được xác minh qua [Phụ lục B bản arXiv v3](https://arxiv.org/pdf/2205.13504v3#page=9) và [mã nguồn công khai của nhóm Zeng](https://github.com/cure-lab/LTSF-Linear) theo đúng phần sử dụng.
+Bản phân tích phục vụ **Mục 4–6 của §3.2** trong [đề Lab 03](../assignment-and-paper/lab-03-guidelines.pdf#page=2), thực hiện theo phân công tại [Danh-task.md](../analysis_tasks/Danh-task.md). Các số liệu kết quả chính, bảng biểu và nhận định được đối chiếu từ bài báo khoa học *Are Transformers Effective for Time Series Forecasting?* (Zeng et al., AAAI 2023, [PDF bài báo](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf)); các chi tiết bổ trợ về dữ liệu, cấu hình và quy trình thực nghiệm được xác minh qua [Phụ lục B bản arXiv v3](https://arxiv.org/pdf/2205.13504v3#page=9) và [mã nguồn công khai của nhóm Zeng](https://github.com/cure-lab/LTSF-Linear) theo đúng phần sử dụng.
 
 ---
 

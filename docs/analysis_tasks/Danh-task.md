@@ -2,15 +2,15 @@
 
 | Người viết | Phạm vi | Người rà soát | File đầu ra |
 | --- | --- | --- | --- |
-| Danh | **Mục 4–6 của §3.2** · MSE/MAE, dữ liệu và thiết lập thí nghiệm, kết quả và thảo luận | Khang | [output/02-experiment-analysis.md](output/02-experiment-analysis.md) |
+| Danh | **Mục 4–6 của §3.2** · MSE/MAE, dữ liệu và thiết lập thí nghiệm, kết quả và thảo luận | Khang | [02-experiment-analysis.md](../analysis/02-experiment-analysis.md) |
 
 ## Tổng quan
 
-Viết trọn ba mục cuối của [đề Lab 03](../lab-03-guidelines.pdf#page=2). Giải thích cách tác giả đo lỗi, cách tổ chức thí nghiệm, kết quả so với các baseline và giới hạn của kết luận. Khi nhắc đến baseline, tập trung vào thiết lập so sánh và kết quả. Lấy số liệu kết quả chính từ bài AAAI.
+Viết trọn ba mục cuối của [đề Lab 03](../assignment-and-paper/lab-03-guidelines.pdf#page=2). Giải thích cách tác giả đo lỗi, cách tổ chức thí nghiệm, kết quả so với các baseline và giới hạn của kết luận. Khi nhắc đến baseline, tập trung vào thiết lập so sánh và kết quả. Lấy số liệu kết quả chính từ bài AAAI.
 
 ## Đọc đúng đoạn theo từng mục
 
-Số trang tính từ trang đầu của [PDF bài báo](../zeng-et-al-2023-ltsf-linear.pdf).
+Số trang tính từ trang đầu của [PDF bài báo](../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf).
 
 | Mục §3.2 | Đọc từ đâu đến đâu | Viết gì vào đầu ra |
 | --- | --- | --- |
@@ -31,4 +31,4 @@ Số trang tính từ trang đầu của [PDF bài báo](../zeng-et-al-2023-ltsf
 - **Hình 3:** chú thích hình ghi $T=192$, còn đoạn *Qualitative results* ghi horizon 336. Nếu dùng hình, ghi rõ chênh lệch này vào phần cần xác minh.
 - **Đọc thêm cho mục 6:** nếu bàn về độ dài đầu vào, xem đoạn đầu *More Analyses on Transformer-Based Solutions* ở tr. 5 và **Hình 4, tr. 6**. Nếu dùng ví dụ ablation về embedding, xem *How effective are different embedding strategies?* ở tr. 6, cột phải, và **Bảng 6, tr. 7**. Ví dụ Informer trên Traffic tại $T=96$ có MSE 0.719 với `All` và 1.035 với `wo/Pos.`.
 
-Ghi toàn bộ phần viết vào [file đầu ra](output/02-experiment-analysis.md) theo ba tiêu đề đã tạo sẵn.
+Ghi toàn bộ phần viết vào [file đầu ra](../analysis/02-experiment-analysis.md) theo ba tiêu đề đã tạo sẵn.
