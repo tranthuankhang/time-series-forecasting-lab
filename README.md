@@ -25,9 +25,9 @@ git clone https://github.com/cure-lab/LTSF-Linear.git LTSF-Linear
 git -C LTSF-Linear checkout --detach 0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6
 ```
 
-### Tạo và kích hoạt môi trường ảo
+### Tạo và kích hoạt môi trường ETTh1
 
-Mở terminal đã nhận lệnh `conda` trên máy của bạn rồi vào thư mục gốc repo lab trong terminal đó. Nếu dùng Conda trong WSL, mở Ubuntu và truy cập repo từ Ubuntu. **Thành viên và agent chạy code §3.3 trong môi trường Conda `LTSF_Linear`.** Tạo môi trường theo cấu hình tác giả và dùng trực tiếp `requirements.txt` của họ. [Hướng dẫn môi trường của tác giả](https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6#environment-requirements)
+Mở terminal có Conda ở thư mục gốc repo lab. Trên Windows, nhóm dùng Bash trong Ubuntu/WSL. Với ETTh1, tạo môi trường `LTSF_Linear` theo cấu hình của tác giả. Với dữ liệu Hà Nội, dùng [môi trường và lệnh riêng ở bên dưới](#chạy-lại-thí-nghiệm-hà-nội). [Hướng dẫn môi trường của tác giả](https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6#environment-requirements)
 
 ```bash
 cd LTSF-Linear
@@ -56,6 +56,33 @@ Khang chạy cấu hình một epoch để xác nhận setup. Danh chạy ETTh1 
 - **Máy chạy.** WSL 2, Ubuntu 24.04.5 LTS, CPU AMD Ryzen 7 5800X. CUDA báo không khả dụng. Lệnh trên chạy với hai biến môi trường `OMP_NUM_THREADS=4` và `MKL_NUM_THREADS=4`.
 - **Môi trường đã kiểm tra.** Python 3.6.9, PyTorch `1.9.0+cu102`, NumPy 1.19.5, pandas 1.1.5, scikit-learn 0.24.2 và Matplotlib 3.3.4. `python -m pip check` hoàn tất thành công.
 - **Dữ liệu thực tế.** ETTh1 có 17.420 mốc giờ và 7 biến. SHA-256 của CSV là `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`. [Tải đúng bản CSV đã chạy](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh1.csv)
+
+### Chạy lại thí nghiệm Hà Nội
+
+Theo báo cáo của Nguyên, thí nghiệm dùng CPU trên macOS arm64 với Python 3.10.22, PyTorch 2.14.1 và NumPy 1.26.4. Các lệnh sau dùng ba phiên bản đó. Nhóm chọn thêm phiên bản pandas, scikit-learn và Matplotlib cho các bước chuẩn bị dữ liệu và phân tích. [Cấu hình và kết quả gốc của Nguyên](docs/implementation/evaluation-new-dataset.md)
+
+Từ **thư mục gốc repo lab**, trong Bash có Conda, tạo môi trường một lần. Những lần sau chỉ cần chạy `conda activate Hanoi_DLinear`.
+
+```bash
+conda create -y -n Hanoi_DLinear python=3.10.22 pip
+conda activate Hanoi_DLinear
+
+if [[ "$(uname -s)" == Darwin ]]; then
+  python -m pip install torch==2.14.1
+else
+  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
+fi
+
+python -m pip install numpy==1.26.4 pandas==2.2.3 scikit-learn==1.5.2 matplotlib==3.9.4
+python -m pip check
+python scripts/prepare_hanoi_air_quality.py
+```
+
+Script ghi `LTSF-Linear/dataset/hanoi_air_quality.csv`. Bản dùng trong báo cáo có 35.064 dòng dữ liệu theo giờ, 7 biến và SHA-256 `4c325f6c41aceb1590f0d10685225ff8f0a5256f9a04c611e085303a6b404f8a` trên macOS/WSL.
+
+Chạy DLinear từ thư mục gốc repo theo [cấu hình huấn luyện và đánh giá của Nguyên](docs/implementation/evaluation-new-dataset.md#chuẩn-bị-dữ-liệu-chia-tập-và-điều-chỉnh-cấu-hình).
+
+**Khi tính lại MSE/MAE để đối chiếu với log gốc của Duy Nguyên**, dùng môi trường Hà Nội theo cấu hình Nguyên đã ghi trong báo cáo. Trên máy Khang, chạy `conda activate Hanoi_DLinear` trước khi chạy `python scripts/analyze_hanoi_results.py` từ thư mục gốc repo.
 
 ## Checklist theo đề bài
 

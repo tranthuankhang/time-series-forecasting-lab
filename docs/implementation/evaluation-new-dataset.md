@@ -10,10 +10,10 @@ Bộ Hanoi Air Quality nằm ngoài chín bộ dữ liệu ở Bảng 1. Chuỗi
 
 ## Chuẩn bị dữ liệu, chia tập và điều chỉnh cấu hình
 
-Từ thư mục gốc của repo lab, dùng môi trường Conda `LTSF_Linear` đã cài theo hướng dẫn để chạy lệnh sau. [Cài đặt và chạy](../../README.md#cài-đặt-và-chạy-33)
+Từ thư mục gốc của repo lab, tạo môi trường cho thí nghiệm Hà Nội theo README, rồi chuẩn bị CSV. README có lệnh cài cho macOS và Ubuntu/WSL. [Chạy lại thí nghiệm Hà Nội](../../README.md#chạy-lại-thí-nghiệm-hà-nội)
 
 ```bash
-conda activate LTSF_Linear
+conda activate Hanoi_DLinear
 python scripts/prepare_hanoi_air_quality.py
 ```
 
