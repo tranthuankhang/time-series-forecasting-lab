@@ -1,1 +1,3 @@
 /LTSF-Linear/
+__pycache__/
+*.py[cod]
