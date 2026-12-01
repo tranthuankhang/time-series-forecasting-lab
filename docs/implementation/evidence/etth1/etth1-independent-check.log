@@ -1,0 +1,34 @@
+=== CSV Verification ===
+Path      : /mnt/c/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/LTSF-Linear/dataset/ETTh1.csv
+SHA-256   : f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066 (OK)
+Rows/Cols : 17420 rows, 7 variates + date
+Columns   : ['date', 'HUFL', 'HULL', 'MUFL', 'MULL', 'LUFL', 'LULL', 'OT']
+Time range: 2016-07-01 00:00:00 -> 2018-06-26 19:00:00 (1h step, 0 nulls)
+
+=== Split & Scaler Verification ===
+Window counts -> train: 8209, val: 2785, test: 2785
+Scaler mean (train [0:8640]): [7.937742, 2.021039, 5.079771, 0.746186, 2.781762, 0.788453, 17.128262]
+Scaler std  (train [0:8640]): [5.812749, 2.090105, 5.518794, 1.926379, 1.023523, 0.630237, 9.176491]
+
+=== Independent Metric Verification (Standardized Scale) ===
+pred dtype/shape : float32, (2785, 96, 7)
+true dtype/shape : float32, (2785, 96, 7)
+float32 -> MSE: 0.3841443955898285, MAE: 0.4047131240367889
+float64 -> MSE: 0.3841443346881948, MAE: 0.4047129897175731
+
+=== Per-Variable Error (float64) ===
+  HUFL: MSE=0.776394, MAE=0.601630
+  HULL: MSE=0.214253, MAE=0.345899
+  MUFL: MSE=0.804346, MAE=0.600881
+  MULL: MSE=0.173788, MAE=0.301043
+  LUFL: MSE=0.520160, MAE=0.504377
+  LULL: MSE=0.122854, MAE=0.270069
+  OT  : MSE=0.077215, MAE=0.209092
+
+=== Selected Windows for OT (by per-window MAE) ===
+Best  window #668 (CSV start row 12188, 2017-11-20 20:00:00 -> 2017-11-24 19:00:00): MSE=0.006228, MAE=0.064448
+Worst window #2201 (CSV start row 13721, 2018-01-23 17:00:00 -> 2018-01-27 16:00:00): MSE=0.468479, MAE=0.653238
+
+Saved plots:
+  /mnt/c/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/implementation/evidence/etth1/etth1-forecast-good.png
+  /mnt/c/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/implementation/evidence/etth1/etth1-forecast-poor.png
