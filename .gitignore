@@ -1,3 +1,7 @@
 /LTSF-Linear/
+/outputs/benchmark-34/
 __pycache__/
 *.py[cod]
+
+!/presentation/
+!/presentation/**

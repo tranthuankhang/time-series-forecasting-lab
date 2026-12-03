@@ -13,6 +13,7 @@ Nếu bạn là thành viên hoặc agent làm việc trong repo này, hãy đ�
 
 - **§3.2 · Phân tích bài báo** · [Kế hoạch và task](docs/analysis_tasks/overall-plan.md) · [Bản phân tích và góp ý](docs/analysis/)
 - **§3.3 · Triển khai và đánh giá** · [Kế hoạch chung](docs/implementation_tasks/overall-plan.md) · [Khang](docs/implementation_tasks/Khang-task.md) · [Khánh](docs/implementation_tasks/Khanh-task.md) · [Danh](docs/implementation_tasks/Danh-task.md) · [Nguyên](docs/implementation_tasks/Nguyen-task.md) · [Đầu ra](docs/implementation/)
+- **§3.4 · Cải tiến DLinear** · [Benchmark trên chín bộ dữ liệu](docs/implementation/benchmark-34.md)
 
 ## Cài đặt và chạy §3.3
 
@@ -49,13 +50,35 @@ Trong `LTSF-Linear/` với môi trường đã kích hoạt, chạy DLinear mộ
 python -u run_longExp.py --is_training 1 --root_path ./dataset/ --data_path ETTh1.csv --model_id ETTh1_336_96_smoke --model DLinear --data ETTh1 --features M --seq_len 336 --pred_len 96 --enc_in 7 --des Exp --itr 1 --batch_size 32 --learning_rate 0.005 --train_epochs 1
 ```
 
-Khang chạy cấu hình một epoch để xác nhận setup. Danh chạy ETTh1 chính thức bằng cách đổi `--model_id` thành `ETTh1_336_96` và bỏ `--train_epochs 1`. Khi đó code dùng tối đa 10 epoch, patience 3 và seed 2021. Danh lấy MSE/MAE từ lượt chạy chính thức để đối chiếu với Bảng 2. Ghi rõ mã lần chạy trong mỗi log.
-
 **Kết quả chạy thử trên máy Khang · 27/11/2026.** DLinear chạy hết một epoch và bước test trên 2.785 cửa sổ ETTh1, đạt MSE **0.421914** và MAE **0.433181**. Log ghi cấu hình đầy đủ, bước lưu checkpoint và kết quả test cuối cùng. [Log chạy thử](docs/implementation/evidence/setup/etth1-smoke.log)
 
 - **Máy chạy.** WSL 2, Ubuntu 24.04.5 LTS, CPU AMD Ryzen 7 5800X. CUDA báo không khả dụng. Lệnh trên chạy với hai biến môi trường `OMP_NUM_THREADS=4` và `MKL_NUM_THREADS=4`.
 - **Môi trường đã kiểm tra.** Python 3.6.9, PyTorch `1.9.0+cu102`, NumPy 1.19.5, pandas 1.1.5, scikit-learn 0.24.2 và Matplotlib 3.3.4. `python -m pip check` hoàn tất thành công.
 - **Dữ liệu thực tế.** ETTh1 có 17.420 mốc giờ và 7 biến. SHA-256 của CSV là `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`. [Tải đúng bản CSV đã chạy](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh1.csv)
+
+### Tái lập kết quả chính thức trên ETTh1
+
+Danh dùng 336 giờ lịch sử để dự báo 96 giờ tiếp theo trên cả 7 biến. Lượt chạy dừng sau epoch 7 và nạp lại checkpoint của epoch 4, khi validation loss thấp nhất. Trên 2.785 cửa sổ test, nhóm đạt **MSE 0.384144** và **MAE 0.404713**. Bảng 2 của bài báo công bố MSE 0.375 và MAE 0.399 cho cùng cấu hình. [Báo cáo và lệnh chính thức của Danh](docs/implementation/reproduction-etth1.md#nguồn-dữ-liệu-và-cấu-hình-chạy) · [Log huấn luyện và test](docs/implementation/evidence/etth1/etth1-official-train.log)
+
+Sau khi đã đặt `ETTh1.csv` như trên, mở Bash tại **thư mục gốc repo lab** và chạy khối lệnh sau.
+
+```bash
+conda activate LTSF_Linear
+(
+  cd LTSF-Linear &&
+  CUDA_VISIBLE_DEVICES="" python -u run_longExp.py \
+    --is_training 1 --root_path ./dataset/ --data_path ETTh1.csv \
+    --model_id ETTh1_336_96 --model DLinear --data ETTh1 --features M \
+    --seq_len 336 --pred_len 96 --enc_in 7 --des Exp --itr 1 \
+    --batch_size 32 --learning_rate 0.005
+)
+```
+
+Khi đã có `checkpoint.pth` và `pred.npy` từ lượt chạy này, chạy lệnh sau tại thư mục gốc repo để tính lại MSE/MAE và vẽ hai cửa sổ có MAE thấp nhất và cao nhất trên biến nhiệt độ dầu `OT`. Nếu cần nạp checkpoint để kiểm thử riêng, dùng lệnh `--is_training 0` trong báo cáo. [Đường dẫn checkpoint và lệnh kiểm thử](docs/implementation/reproduction-etth1.md#checkpoint-và-log-của-lần-chạy-chính-thức)
+
+```bash
+python scripts/verify_and_plot_etth1.py
+```
 
 ### Chạy lại thí nghiệm Hà Nội
 
@@ -83,6 +106,19 @@ Script ghi `LTSF-Linear/dataset/hanoi_air_quality.csv`. Bản dùng trong báo c
 Chạy DLinear từ thư mục gốc repo theo [cấu hình huấn luyện và đánh giá của Nguyên](docs/implementation/evaluation-new-dataset.md#chuẩn-bị-dữ-liệu-chia-tập-và-điều-chỉnh-cấu-hình).
 
 **Khi tính lại MSE/MAE để đối chiếu với log gốc của Duy Nguyên**, dùng môi trường Hà Nội theo cấu hình Nguyên đã ghi trong báo cáo. Trên máy Khang, chạy `conda activate Hanoi_DLinear` trước khi chạy `python scripts/analyze_hanoi_results.py` từ thư mục gốc repo.
+
+## §3.4 · Benchmark hai mô hình trên 9 bộ dữ liệu
+
+So sánh **DLinear gốc** với **Sparse 24h + Conv1D + bypass 48h**. Mỗi bộ dữ liệu có hai checkpoint riêng. Bảng kết quả ghi MSE/MAE validation và test, số mốc, số cửa sổ cùng quy ước chu kỳ cho dữ liệu theo phút, ngày và tuần. [Báo cáo benchmark](docs/implementation/benchmark-34.md)
+
+Dùng môi trường `Hanoi_DLinear` và bản clone của tác giả đã hướng dẫn ở trên. Tải 9 CSV vào `LTSF-Linear/dataset/`, giữ đúng tên trong bảng dữ liệu của báo cáo. [Bộ dữ liệu tác giả sử dụng](https://drive.google.com/drive/folders/1ZOYpTUa82_jCcxIdTmyr0LXQfvaM9vIy)
+
+Từ gốc repo, dòng đầu train cả hai mô hình trên từng bộ và lưu checkpoint có MSE validation thấp nhất vào `outputs/benchmark-34/`. Dòng sau nạp các checkpoint để đánh giá test và tạo lại báo cáo. Để chỉ train một cặp, thêm ví dụ `--datasets ETTh1` vào lệnh train.
+
+```bash
+python scripts/train_forecasting.py
+python scripts/benchmark_forecasting.py
+```
 
 ## Checklist theo đề bài
 
