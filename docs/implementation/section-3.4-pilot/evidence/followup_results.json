@@ -1,0 +1,716 @@
+{
+  "runs": [
+    {
+      "dataset": "Hanoi",
+      "variant": "D_r16",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 6915,
+      "best_epoch": 6,
+      "best_val_mse_z": 0.8829669461899421,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.6554319999995641,
+          "val_mse_z": 0.930714002493732
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.7432662080100272,
+          "val_mse_z": 0.8979146380456119
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.6411716250004247,
+          "val_mse_z": 0.8937923589153792
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.7008938340004534,
+          "val_mse_z": 0.8884946877866101
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.6645953330153134,
+          "val_mse_z": 0.8834171290224069
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.6219006669998635,
+          "val_mse_z": 0.8829669461899421
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.6211457499885,
+          "val_mse_z": 0.8856502157752166
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.6306139999942388,
+          "val_mse_z": 0.8849249828057166
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 0.61411974998191,
+          "val_mse_z": 0.8847283114642013
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.6547932407766994,
+      "inference_batch_1_ms": {
+        "mean": 0.06527084700064734,
+        "median": 0.06429202039726079,
+        "p95": 0.06975415599299595
+      },
+      "test": {
+        "mse_z": 0.8021842033782489,
+        "mae_z": 0.5656490339203186,
+        "mse_z_by_channel": [
+          0.6604507963366553,
+          1.3822960534903086,
+          0.5872299547784864,
+          0.8206695558517895,
+          0.4017045944284006,
+          0.7724708829896844,
+          0.990467585772418
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5707565030614147,
+          "25-96": 0.8793267701505272
+        },
+        "pm25_mae": 18.84643831717886,
+        "pm25_rmse": 26.90091417158381,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 51.914023006346284,
+        "pm25_tail_bias": -51.47521253007478
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "D_r32",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 13827,
+      "best_epoch": 6,
+      "best_val_mse_z": 0.8808969940369238,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.6385599169880152,
+          "val_mse_z": 0.919885210834234
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.6214914169977419,
+          "val_mse_z": 0.8973310240215892
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.6274292499874718,
+          "val_mse_z": 0.8921831886767896
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.613186707982095,
+          "val_mse_z": 0.8839835722977535
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.604593666997971,
+          "val_mse_z": 0.8821575347485686
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.6306079170026351,
+          "val_mse_z": 0.8808969940369238
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.6484584580175579,
+          "val_mse_z": 0.884549884138768
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.6189709580212366,
+          "val_mse_z": 0.8835481207816775
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 0.6266854999994393,
+          "val_mse_z": 0.8829325590903215
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.6255537546660181,
+      "inference_batch_1_ms": {
+        "mean": 0.06492833205265924,
+        "median": 0.06379198748618364,
+        "p95": 0.07125828997232019
+      },
+      "test": {
+        "mse_z": 0.7991135294669007,
+        "mae_z": 0.5638088007736975,
+        "mse_z_by_channel": [
+          0.6604644028829569,
+          1.3809387043857022,
+          0.5821836020882559,
+          0.8155039072894512,
+          0.3940862693870579,
+          0.7694903812950292,
+          0.9911274389398518
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5649335548034712,
+          "25-96": 0.8771735210213771
+        },
+        "pm25_mae": 18.732848410890227,
+        "pm25_rmse": 26.909873423897846,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 52.671442404769564,
+        "pm25_tail_bias": -52.276662456517016
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "B_tail",
+      "model": "SparseDLinear24h",
+      "training_loss": "TailWeightedMSELoss",
+      "trainable_parameters": 32412,
+      "best_epoch": 8,
+      "best_val_mse_z": 0.879570643880176,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 1.0977979169983882,
+          "val_mse_z": 0.931464062524808
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 1.0380385830067098,
+          "val_mse_z": 0.949445661459621
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 1.1452807080058847,
+          "val_mse_z": 0.9114944943062213
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 1.1070208750024904,
+          "val_mse_z": 0.8846868801601518
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 1.095524000003934,
+          "val_mse_z": 0.8814624982211369
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 1.1274750840093475,
+          "val_mse_z": 0.8844310708832175
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 1.121714000008069,
+          "val_mse_z": 0.8798886242549339
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 1.0839066249900497,
+          "val_mse_z": 0.879570643880176
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 1.0681441250198986,
+          "val_mse_z": 0.8811159123911303
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 1.0939236669801176,
+          "val_mse_z": 0.8806516243050118
+        }
+      ],
+      "mean_train_seconds_per_epoch": 1.097882558402489,
+      "inference_batch_1_ms": {
+        "mean": 0.0640968979569152,
+        "median": 0.0635419855825603,
+        "p95": 0.06841605354566127
+      },
+      "test": {
+        "mse_z": 0.7880455496811963,
+        "mae_z": 0.5741708007289681,
+        "mse_z_by_channel": [
+          0.6585884514792301,
+          1.3989074254792533,
+          0.5694773087721742,
+          0.7936037754279818,
+          0.3786912903534592,
+          0.7701986655653094,
+          0.9468519306909665
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5769946522904674,
+          "25-96": 0.8583958488114393
+        },
+        "pm25_mae": 18.904169639471213,
+        "pm25_rmse": 26.30194950883469,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 48.984940225993334,
+        "pm25_tail_bias": -48.616078101651176
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "D_r32_tail",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "TailWeightedMSELoss",
+      "trainable_parameters": 13827,
+      "best_epoch": 5,
+      "best_val_mse_z": 0.8893895236780345,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.6468635420023929,
+          "val_mse_z": 0.9349968694536026
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.6612015420105308,
+          "val_mse_z": 0.9052564909597571
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.6281579579808749,
+          "val_mse_z": 0.9020222812079204
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.6542775830021128,
+          "val_mse_z": 0.9007624931663197
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.6869714170170482,
+          "val_mse_z": 0.8893895236780345
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.6547833329823334,
+          "val_mse_z": 0.8894530938880182
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.6631584590068087,
+          "val_mse_z": 0.8949256820680854
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.6777695000055246,
+          "val_mse_z": 0.8941963986216359
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.6591479167509533,
+      "inference_batch_1_ms": {
+        "mean": 0.06423124024877325,
+        "median": 0.06341648986563087,
+        "p95": 0.06728126609232274
+      },
+      "test": {
+        "mse_z": 0.8107394714725193,
+        "mae_z": 0.5744225799172062,
+        "mse_z_by_channel": [
+          0.6666828046907897,
+          1.409153229655751,
+          0.5906954251874658,
+          0.8197642766929322,
+          0.3995468302090019,
+          0.7886976245207595,
+          1.000636109350936
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5763511552674453,
+          "25-96": 0.8888689102075441
+        },
+        "pm25_mae": 19.128223712804605,
+        "pm25_rmse": 27.03864916229798,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 50.57114381064632,
+        "pm25_tail_bias": -49.91593425941643
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "variant": "D_r16",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 6915,
+      "best_epoch": 9,
+      "best_val_mse_z": 0.6754108511431648,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.2094585410086438,
+          "val_mse_z": 0.7030424512305312
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.21688745799474418,
+          "val_mse_z": 0.6789828634460944
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.21684970799833536,
+          "val_mse_z": 0.6830776872918026
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.2289633330074139,
+          "val_mse_z": 0.6849048273103122
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.22485204201075248,
+          "val_mse_z": 0.6777084701562366
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.22123358299722895,
+          "val_mse_z": 0.6769947915701384
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.22552658297354355,
+          "val_mse_z": 0.677006746041027
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.22567016698303632,
+          "val_mse_z": 0.6758192462152189
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 0.22500545799266547,
+          "val_mse_z": 0.6754108511431648
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 0.2148870000091847,
+          "val_mse_z": 0.675757595861902
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.22093338729755488,
+      "inference_batch_1_ms": {
+        "mean": 0.06361651350744069,
+        "median": 0.06320849934127182,
+        "p95": 0.06738538941135629
+      },
+      "test": {
+        "mse_z": 0.38435336110368334,
+        "mae_z": 0.40527033171142673,
+        "mse_z_by_channel": [
+          0.7975053561818265,
+          0.21491574225762708,
+          0.8194897819879685,
+          0.17503506514929731,
+          0.5131925132977208,
+          0.1192749763684281,
+          0.05106009248291521
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.326998304202179,
+          "25-96": 0.4034717134041848
+        }
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "variant": "D_r32",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 13827,
+      "best_epoch": 9,
+      "best_val_mse_z": 0.6730002545969342,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.2207731250091456,
+          "val_mse_z": 0.7035639348817897
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.22142287500901148,
+          "val_mse_z": 0.6790811745039702
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.21251829201355577,
+          "val_mse_z": 0.6784289250366596
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.22701091700582765,
+          "val_mse_z": 0.6818205824308279
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.21577199999592267,
+          "val_mse_z": 0.6749527071460452
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.213497417018516,
+          "val_mse_z": 0.6757175196480203
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.21823279099771753,
+          "val_mse_z": 0.6754741630942102
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.2224609170225449,
+          "val_mse_z": 0.6735170997845729
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 0.21952558399061672,
+          "val_mse_z": 0.6730002545969342
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 0.21966112501104362,
+          "val_mse_z": 0.6734627502000115
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.21908750430739019,
+      "inference_batch_1_ms": {
+        "mean": 0.06602691783336923,
+        "median": 0.0650830043014139,
+        "p95": 0.07130241428967564
+      },
+      "test": {
+        "mse_z": 0.3804007751815477,
+        "mae_z": 0.40082715015569076,
+        "mse_z_by_channel": [
+          0.7866807704092613,
+          0.21450213116728314,
+          0.8102008519866594,
+          0.174229488326078,
+          0.5073241855516213,
+          0.11960094564063956,
+          0.050267053189291276
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.3199764297746887,
+          "25-96": 0.4005422236505007
+        }
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "variant": "D_r16",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 6915,
+      "best_epoch": 2,
+      "best_val_mse_z": 0.21375253483856718,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.21583000000100583,
+          "val_mse_z": 0.22368173442918882
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.21732841699849814,
+          "val_mse_z": 0.21375253483856718
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.21260854200227186,
+          "val_mse_z": 0.21420423695131477
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.20865983300609514,
+          "val_mse_z": 0.21818053902016446
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.21790037499158643,
+          "val_mse_z": 0.2149856521112187
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.2144654333998915,
+      "inference_batch_1_ms": {
+        "mean": 0.06435634382069111,
+        "median": 0.0634159951005131,
+        "p95": 0.07054316956782714
+      },
+      "test": {
+        "mse_z": 0.2918657784715452,
+        "mae_z": 0.3438143945421695,
+        "mse_z_by_channel": [
+          0.47407635114655267,
+          0.2995624851491984,
+          0.15506512336337483,
+          0.7082220806055112,
+          0.2565347550193549,
+          0.010279684990424596,
+          0.13931996902640034
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.1777652812852785,
+          "25-96": 0.32989927753363424
+        }
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "variant": "D_r32",
+      "model": "AnchoredLowRankGatedCycle",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 13827,
+      "best_epoch": 6,
+      "best_val_mse_z": 0.2161124370228548,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 0.21508449999964796,
+          "val_mse_z": 0.2378921684988402
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 0.21646291701472364,
+          "val_mse_z": 0.21758297698224993
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 0.22440500001539476,
+          "val_mse_z": 0.21692631329756043
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 0.22001250000903383,
+          "val_mse_z": 0.22100242931017194
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 0.24852487500174902,
+          "val_mse_z": 0.21794589867429284
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 0.21743404201697558,
+          "val_mse_z": 0.2161124370228548
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 0.21977454199804924,
+          "val_mse_z": 0.21664082380697897
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 0.21855749998940155,
+          "val_mse_z": 0.21616346221700547
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 0.21706295799231157,
+          "val_mse_z": 0.21645192269612018
+        }
+      ],
+      "mean_train_seconds_per_epoch": 0.2219243148930319,
+      "inference_batch_1_ms": {
+        "mean": 0.06566167128039524,
+        "median": 0.06466699414886534,
+        "p95": 0.07200834515970199
+      },
+      "test": {
+        "mse_z": 0.2915825799593076,
+        "mae_z": 0.3477543056145829,
+        "mse_z_by_channel": [
+          0.471601645473047,
+          0.2983585082946871,
+          0.1504119166750517,
+          0.7095036271359483,
+          0.266400188280964,
+          0.010408008015079346,
+          0.13439416584037603
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.17758583117892002,
+          "25-96": 0.32958149621943683
+        }
+      }
+    }
+  ]
+}

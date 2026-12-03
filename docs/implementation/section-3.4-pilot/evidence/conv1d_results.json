@@ -1,0 +1,680 @@
+{
+  "runs": [
+    {
+      "dataset": "Hanoi",
+      "variant": "B_conv1d",
+      "model": "SparseDLinearConv1D",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 32457,
+      "best_epoch": 7,
+      "best_val_mse_z": 0.879459872284387,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 10.728940791013883,
+          "val_mse_z": 0.92648690853283
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 10.55811124999309,
+          "val_mse_z": 0.9747448223950902
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 10.59212737501366,
+          "val_mse_z": 0.9052956669546575
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 11.183770749979885,
+          "val_mse_z": 0.8845931404680191
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 11.120857624977361,
+          "val_mse_z": 0.886860507726432
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 11.087418207986047,
+          "val_mse_z": 0.8874205131449483
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 10.765277792001143,
+          "val_mse_z": 0.879459872284387
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 10.466775750013767,
+          "val_mse_z": 0.8798881156349034
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 10.487460250005824,
+          "val_mse_z": 0.8819478832392112
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 10.480273916007718,
+          "val_mse_z": 0.8808213919295081
+        }
+      ],
+      "mean_train_seconds_per_epoch": 10.747101370699237,
+      "inference_batch_1_ms": {
+        "mean": 0.17042048956500366,
+        "median": 0.15414549852721393,
+        "p95": 0.30565175111405535
+      },
+      "test": {
+        "mse_z": 0.7761655463934839,
+        "mae_z": 0.559728155948644,
+        "mse_z_by_channel": [
+          0.6420806694159389,
+          1.3660447002464051,
+          0.5604397098366435,
+          0.784973917996958,
+          0.384744003353884,
+          0.764023382528081,
+          0.9308524413764769
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5717847134817228,
+          "25-96": 0.8442924906974044
+        },
+        "pm25_mae": 18.51656090291879,
+        "pm25_rmse": 26.078783338452368,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 50.795067784141274,
+        "pm25_tail_bias": -50.5397903928642
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "Y_conv1d_bypass",
+      "model": "SparseDLinearConv1DBypass",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 34761,
+      "best_epoch": 7,
+      "best_val_mse_z": 0.8681864591217011,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 10.56187270898954,
+          "val_mse_z": 0.9291239155654077
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 11.478064124996308,
+          "val_mse_z": 0.9626500678930354
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 11.852967708022334,
+          "val_mse_z": 0.8930768393117974
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 11.511949792009545,
+          "val_mse_z": 0.8724224014234829
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 11.36501337500522,
+          "val_mse_z": 0.8733787825579389
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 11.573826292005833,
+          "val_mse_z": 0.8746189344775158
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 11.210891541995807,
+          "val_mse_z": 0.8681864591217011
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 11.195918957993854,
+          "val_mse_z": 0.8683905645811885
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 10.65250041699619,
+          "val_mse_z": 0.8705428186584495
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 10.773692625021795,
+          "val_mse_z": 0.8694915960318574
+        }
+      ],
+      "mean_train_seconds_per_epoch": 11.217669754303643,
+      "inference_batch_1_ms": {
+        "mean": 0.16589174192631617,
+        "median": 0.1641039998503402,
+        "p95": 0.17679521261015907
+      },
+      "test": {
+        "mse_z": 0.7695109539700488,
+        "mae_z": 0.5565375724343973,
+        "mse_z_by_channel": [
+          0.639626641780735,
+          1.34539559525859,
+          0.5543412389130178,
+          0.7779104558582955,
+          0.3819959676270413,
+          0.763109244301643,
+          0.9241975340510189
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5559599450176335,
+          "25-96": 0.8406946236208539
+        },
+        "pm25_mae": 18.426816116070036,
+        "pm25_rmse": 25.985394104940944,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 50.62477385580074,
+        "pm25_tail_bias": -50.271127099433315
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "B_conv1d_tail",
+      "model": "SparseDLinearConv1D",
+      "training_loss": "TailWeightedMSELoss",
+      "trainable_parameters": 32457,
+      "best_epoch": 7,
+      "best_val_mse_z": 0.8967634527123542,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 10.884518957987893,
+          "val_mse_z": 0.9288579511751106
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 10.880621500022244,
+          "val_mse_z": 0.9779885390220907
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 11.146320375002688,
+          "val_mse_z": 0.9241319764489729
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 11.497620332986116,
+          "val_mse_z": 0.9030151074410301
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 10.73863845798769,
+          "val_mse_z": 0.9041620390351155
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 11.308262792008463,
+          "val_mse_z": 0.905993942725666
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 11.212273167009698,
+          "val_mse_z": 0.8967634527123542
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 10.984729000017978,
+          "val_mse_z": 0.8969233470167411
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 11.255305875005433,
+          "val_mse_z": 0.8989070096896157
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 10.717517832992598,
+          "val_mse_z": 0.8979806432097148
+        }
+      ],
+      "mean_train_seconds_per_epoch": 11.06258082910208,
+      "inference_batch_1_ms": {
+        "mean": 0.1385617523919791,
+        "median": 0.13829099771101028,
+        "p95": 0.14092319324845448
+      },
+      "test": {
+        "mse_z": 0.782366873521661,
+        "mae_z": 0.5708487822065048,
+        "mse_z_by_channel": [
+          0.6606126290394417,
+          1.3715518094932841,
+          0.5606035337456813,
+          0.7980157856227179,
+          0.3862271603507859,
+          0.7547295053112345,
+          0.9448276910884822
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.579442645062443,
+          "25-96": 0.8500082830080671
+        },
+        "pm25_mae": 18.954799721121926,
+        "pm25_rmse": 26.273819485396803,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 49.00154321435391,
+        "pm25_tail_bias": -48.63860721536721
+      }
+    },
+    {
+      "dataset": "Hanoi",
+      "variant": "Y_conv1d_bypass_tail",
+      "model": "SparseDLinearConv1DBypass",
+      "training_loss": "TailWeightedMSELoss",
+      "trainable_parameters": 34761,
+      "best_epoch": 7,
+      "best_val_mse_z": 0.8941818620807587,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 10.765630291978596,
+          "val_mse_z": 0.9364595602663907
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 10.779507334023947,
+          "val_mse_z": 0.9701861437421768
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 10.735243792005349,
+          "val_mse_z": 0.9182338161202657
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 10.774265459011076,
+          "val_mse_z": 0.8980265669441623
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 11.016409167001257,
+          "val_mse_z": 0.9005040985451561
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 10.782041041995399,
+          "val_mse_z": 0.902639776855016
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 7.8125e-05,
+          "train_seconds": 11.07734616700327,
+          "val_mse_z": 0.8941818620807587
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 3.90625e-05,
+          "train_seconds": 11.01069783300045,
+          "val_mse_z": 0.8942728863933866
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 1.953125e-05,
+          "train_seconds": 10.828110166010447,
+          "val_mse_z": 0.8966585849436164
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 9.765625e-06,
+          "train_seconds": 10.971486042020842,
+          "val_mse_z": 0.8956608347287753
+        }
+      ],
+      "mean_train_seconds_per_epoch": 10.874073729405064,
+      "inference_batch_1_ms": {
+        "mean": 0.15195817360654473,
+        "median": 0.152374996105209,
+        "p95": 0.16152085736393926
+      },
+      "test": {
+        "mse_z": 0.7752640199601674,
+        "mae_z": 0.5678716712647388,
+        "mse_z_by_channel": [
+          0.6585275423650319,
+          1.355593573375548,
+          0.5535223997266169,
+          0.7898093065797068,
+          0.3823658966793577,
+          0.7498174274570646,
+          0.9372119935378461
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.5631276936778506,
+          "25-96": 0.8459761287209396
+        },
+        "pm25_mae": 18.88380400499625,
+        "pm25_rmse": 26.167716379708022,
+        "pm25_tail_count": 81091,
+        "pm25_tail_mae": 48.69049035557657,
+        "pm25_tail_bias": -48.19726469318966
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "variant": "B_conv1d",
+      "model": "SparseDLinearConv1D",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 32457,
+      "best_epoch": 3,
+      "best_val_mse_z": 0.6552160958105314,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 3.6161892079981044,
+          "val_mse_z": 0.7188562534133183
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 3.6196217499964405,
+          "val_mse_z": 0.6602933710852589
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 3.6144347910012584,
+          "val_mse_z": 0.6552160958105314
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 3.618854458007263,
+          "val_mse_z": 0.663457446439247
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 3.6104944580001757,
+          "val_mse_z": 0.6639822478994217
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 3.616464624996297,
+          "val_mse_z": 0.6646191375901248
+        }
+      ],
+      "mean_train_seconds_per_epoch": 3.61600988166659,
+      "inference_batch_1_ms": {
+        "mean": 0.13840349827660248,
+        "median": 0.13643750571645796,
+        "p95": 0.16111635777633634
+      },
+      "test": {
+        "mse_z": 0.3795768850643154,
+        "mae_z": 0.4016940548483414,
+        "mse_z_by_channel": [
+          0.7638626531139551,
+          0.2088040174542977,
+          0.7883290531090893,
+          0.16832868065241824,
+          0.5103960370115543,
+          0.12195708886891188,
+          0.0953606652399815
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.323716257632677,
+          "25-96": 0.398197094208195
+        }
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "variant": "Y_conv1d_bypass",
+      "model": "SparseDLinearConv1DBypass",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 34761,
+      "best_epoch": 3,
+      "best_val_mse_z": 0.6458611408837054,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 3.6422679999959655,
+          "val_mse_z": 0.7097903669746343
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 3.664723125024466,
+          "val_mse_z": 0.6508911089170362
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 3.649758290994214,
+          "val_mse_z": 0.6458611408837054
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 3.666752749995794,
+          "val_mse_z": 0.6521164954701404
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 3.6402199160074815,
+          "val_mse_z": 0.6536193662063363
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 3.6554153340111952,
+          "val_mse_z": 0.6546854937490829
+        }
+      ],
+      "mean_train_seconds_per_epoch": 3.653189569338186,
+      "inference_batch_1_ms": {
+        "mean": 0.1528664281941019,
+        "median": 0.1524580002296716,
+        "p95": 0.16061010392149908
+      },
+      "test": {
+        "mse_z": 0.37577594844880047,
+        "mae_z": 0.39908389918670817,
+        "mse_z_by_channel": [
+          0.7543930509928377,
+          0.20981353855785292,
+          0.7780680663201477,
+          0.1690343604652227,
+          0.5054557942222361,
+          0.12162044583679088,
+          0.09204638274651529
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.3129133306724352,
+          "25-96": 0.3967301543742556
+        }
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "variant": "B_conv1d",
+      "model": "SparseDLinearConv1D",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 32457,
+      "best_epoch": 3,
+      "best_val_mse_z": 0.2202660592944324,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 3.634812875010539,
+          "val_mse_z": 0.24240835513107864
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 3.637290667014895,
+          "val_mse_z": 0.24715932939184052
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 3.609274665999692,
+          "val_mse_z": 0.2202660592944324
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 3.629016041988507,
+          "val_mse_z": 0.23110431377425233
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 3.653388624981744,
+          "val_mse_z": 0.22415920576275114
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 3.712126750004245,
+          "val_mse_z": 0.2227000385346058
+        }
+      ],
+      "mean_train_seconds_per_epoch": 3.645984937499937,
+      "inference_batch_1_ms": {
+        "mean": 0.13891041587339714,
+        "median": 0.12916699051856995,
+        "p95": 0.1660146124777384
+      },
+      "test": {
+        "mse_z": 0.2892472253320387,
+        "mae_z": 0.35530224663331084,
+        "mse_z_by_channel": [
+          0.4441087344738766,
+          0.3176450445056324,
+          0.13812862001369128,
+          0.6920720553883837,
+          0.27699989127383645,
+          0.010414135878201617,
+          0.1453620957906495
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.1823119807823965,
+          "25-96": 0.3248923068485862
+        }
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "variant": "Y_conv1d_bypass",
+      "model": "SparseDLinearConv1DBypass",
+      "training_loss": "MSELoss",
+      "trainable_parameters": 34761,
+      "best_epoch": 3,
+      "best_val_mse_z": 0.21914500627574507,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.005,
+          "train_seconds": 3.817203166981926,
+          "val_mse_z": 0.24022050917009408
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0025,
+          "train_seconds": 3.683163457986666,
+          "val_mse_z": 0.24229989318518338
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.00125,
+          "train_seconds": 3.6846339170006104,
+          "val_mse_z": 0.21914500627574507
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.000625,
+          "train_seconds": 3.6836074579914566,
+          "val_mse_z": 0.22713138149183476
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0003125,
+          "train_seconds": 3.6655233750061598,
+          "val_mse_z": 0.22047482091042872
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.00015625,
+          "train_seconds": 3.6866782500001136,
+          "val_mse_z": 0.22033874449288926
+        }
+      ],
+      "mean_train_seconds_per_epoch": 3.703468270827822,
+      "inference_batch_1_ms": {
+        "mean": 0.15206607175059617,
+        "median": 0.1532085007056594,
+        "p95": 0.16671071207383645
+      },
+      "test": {
+        "mse_z": 0.28569737439300297,
+        "mae_z": 0.35046719969337026,
+        "mse_z_by_channel": [
+          0.4390966394690015,
+          0.31058338239233857,
+          0.13650497424135316,
+          0.6884166076165384,
+          0.27880000643786446,
+          0.010539405762387313,
+          0.13594060483153725
+        ],
+        "mse_z_by_lead": {
+          "1-24": 0.18262741103393165,
+          "25-96": 0.3200540288460267
+        }
+      }
+    }
+  ]
+}
