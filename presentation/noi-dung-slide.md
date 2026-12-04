@@ -1,6 +1,6 @@
 # Dự báo chuỗi thời gian dài hạn
 
-**Dùng khi thuyết trình.** Slide 1–12 giới thiệu bài báo và phần nhóm tái lập. Slide 13–18 trình bày độc lập phần cải tiến cho video Option 2 của Lab 3. Phần chữ, bảng và hình trước mỗi mục *Ghi chú người nói* là nội dung để chiếu. [Yêu cầu Lab 3, §3.2–3.4 và §4](../docs/assignment-and-paper/lab-03-guidelines.pdf#page=2)
+**Dùng khi thuyết trình.** Slide 1–10 giới thiệu bài toán, kiến trúc và thực nghiệm của bài báo. Slide 11–16 trình bày độc lập phần cải tiến cho video Option 2 của Lab 3. Phần chữ, bảng và hình trước mỗi mục *Ghi chú người nói* là nội dung để chiếu. [Yêu cầu Lab 3, §3.2–3.4 và §4](../docs/assignment-and-paper/lab-03-guidelines.pdf#page=2)
 
 ### Slide 1 · Dự báo chuỗi thời gian dài hạn
 
@@ -8,7 +8,7 @@
 Ailing Zeng, Muxi Chen, Lei Zhang, Qiang Xu · AAAI 2023
 
 Lab 3 · Nhập môn Học máy  
-Phân tích họ mô hình LTSF-Linear, tái lập kết quả và cải tiến DLinear
+Phân tích họ mô hình LTSF-Linear và cải tiến DLinear
 
 **Ghi chú người nói**
 
@@ -89,7 +89,7 @@ Cả ba mô hình áp dụng cùng bộ trọng số cho các biến. Chẳng h�
 
 LogTrans cũng xuất hiện trong sơ đồ tổng quan. Bảng kết quả chính của tác giả chọn bốn Transformer liệt kê trên slide. Bốn Transformer cho phép kiểm tra liệu các cơ chế xử lý chuỗi dài có đem lại lợi thế về sai số. Repeat trả lời một câu hỏi cơ bản hơn. Nếu chỉ giữ nguyên giá trị vừa quan sát, việc học mô hình giúp ta dự báo tốt hơn bao nhiêu? Cùng với ba mô hình tuyến tính, đây là tám phương pháp có số liệu trong Bảng 2. [Bài báo, Compared methods](../docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5)
 
-## 3. Thực nghiệm của bài báo và phần nhóm tái lập
+## 3. Thực nghiệm của bài báo
 
 ### Slide 7 · Quy mô và đặc điểm của chín bộ dữ liệu
 
@@ -157,40 +157,9 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 - **Kiến trúc và lượng dữ liệu học.** Khi rút gọn dần Informer xuống một lớp tuyến tính, MSE dự báo tỷ giá ở cùng tầm 96 lần ghi giảm từ 0,847 xuống 0,084. Trong một phép thử khác trên giao thông, FEDformer học từ một năm dữ liệu đạt MSE 0,568, so với 0,587 khi học từ toàn bộ tập huấn luyện rồi dự báo 4 ngày. [Bảng 4, tr. 6](../docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6) · [Bảng 7, tr. 7](../docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
 - **Thời gian tạo dự báo.** Khi dùng 4 ngày lịch sử điện để dự báo 30 ngày, DLinear mất 0,4 mili giây, FEDformer mất 40,5 mili giây trên cùng GPU Titan Xp, trung bình 5 lần đo. [Bảng 8, tr. 7](../docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7)
 
-### Slide 11 · Tái lập dự báo trên dữ liệu máy biến áp ETTh1
-
-**Kết quả bài báo công bố là MSE = 0,375 và MAE = 0,399.** Đây là sai số của DLinear khi dùng 14 ngày số đo theo giờ của một máy biến áp để dự báo 4 ngày tiếp theo cho cả 7 biến, gồm nhiệt độ dầu và các đại lượng phụ tải. [Bảng 2, hàng ETTh1, tầm 96 giờ, cột DLinear](../docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4)
-
-| Nguồn kết quả trên tập kiểm thử | MSE · trung bình bình phương sai số | MAE · độ lệch tuyệt đối trung bình |
-|---|---:|---:|
-| Zeng và cộng sự công bố | 0,375 | 0,399 |
-| Nhóm chạy lại trên 2.785 cửa sổ | 0,384144 | 0,404713 |
-| Chênh lệch so với số công bố | +0,009144 | +0,005713 |
-
-**Cách hiểu.** Các biến có đơn vị khác nhau nên mỗi biến được đưa về cùng thang đo trước khi chấm. MAE 0,399 nghĩa là dự báo lệch trung bình khoảng 0,4 độ lệch chuẩn của biến được dự báo. MSE cho trọng số lớn hơn cho những lần dự báo lệch nhiều. Cả hai sai số của nhóm đều cao hơn mức công bố một chút.
-
-**Ghi chú người nói**
-
-Mỗi cửa sổ có 96 giờ cần dự báo cho 7 biến. Nhóm so từng giá trị dự báo với số đo thật, rồi lấy trung bình qua cả 2.785 cửa sổ. Nhóm chạy mã PyTorch của tác giả trên CPU với seed 2021, dùng Adam, tốc độ học ban đầu 0,005 và lô 32 mẫu. Sau lượt học thứ tư, mô hình có MSE thấp nhất trên tập chọn mô hình (validation). Nhóm dùng bộ trọng số đó để chấm trên test và kiểm tra độc lập lại từ dự báo đã lưu. [Báo cáo tái lập và số đo đầy đủ](../docs/implementation/reproduction-etth1.md)
-
-### Slide 12 · Đánh giá trên dữ liệu mới tại Hà Nội
-
-**Dữ liệu mới.** Nhóm dùng 35.064 mốc giờ của 7 chất ô nhiễm tại Hà Nội. Nồng độ do CAMS ước tính, truy xuất qua Open-Meteo. DLinear dùng 14 ngày lịch sử cho mỗi lần dự báo.
-
-| Tầm dự báo | MSE trên 7 biến | MAE trên 7 biến | MAE riêng của PM2.5 (µg/m³) |
-|---|---:|---:|---:|
-| 4 ngày | 0,782 | 0,561 | 18,47 |
-| 8 ngày | 0,836 | 0,586 | 19,48 |
-| 14 ngày | 0,861 | 0,598 | 19,96 |
-| 30 ngày | 0,897 | 0,614 | 20,48 |
-
-**Ghi chú người nói**
-
-Hai cột giữa dùng dữ liệu chuẩn hóa. Cột cuối đổi về đơn vị nồng độ để đọc được ý nghĩa thực tế. Tại tầm 4 ngày, dự báo PM2.5 lệch trung bình 18,47 µg/m³ so với CAMS. Trong cửa sổ có MAE cao nhất, CAMS đạt đỉnh 165,8 µg/m³, còn giá trị lớn nhất mô hình dự báo là 77,3 µg/m³. Kết quả cho thấy sai số trung bình có thể che đi một đợt ô nhiễm bị đánh giá thấp. Mỗi bộ có đại lượng và thang chuẩn hóa riêng, nên chỉ so các tầm dự báo trong bảng Hà Nội. [Dữ liệu, bốn lần chạy và sai số trong từng cửa sổ](../docs/implementation/evaluation-new-dataset.md)
-
 ## 4. Cải tiến của nhóm và kết quả
 
-### Slide 13 · Mục tiêu cải tiến DLinear
+### Slide 11 · Mục tiêu cải tiến DLinear
 
 **Mô hình gốc.** DLinear tách lịch sử thành xu hướng và phần dư rồi dự báo từng phần. Với 336 giờ đầu vào và 96 giờ đầu ra, riêng lớp tuyến tính dự báo phần dư đã cần **32.352 trong tổng số 64.704 tham số**.
 
@@ -204,7 +173,7 @@ Hai cột giữa dùng dữ liệu chuẩn hóa. Cột cuối đổi về đơn 
 
 Đây là điểm bắt đầu cho video cải tiến. Với mỗi biến, lớp tuyến tính gốc học một trọng số cho mỗi cặp vị trí quá khứ và tương lai, cộng thêm một hệ số chệch cho mỗi bước ra. Ý tưởng tiết kiệm đến từ việc dùng chung trọng số giữa các giờ. Đổi lại, mô hình bị ràng buộc bởi chu kỳ ta chọn. [Mục tiêu và mô hình đối chứng của nhóm](../docs/implementation/benchmark-34.md)
 
-### Slide 14 · Kiến trúc của mô hình cải tiến
+### Slide 12 · Kiến trúc của mô hình cải tiến
 
 Nhóm giữ cách DLinear tách chuỗi thành **xu hướng** và **phần dư** (số đo thực tế trừ xu hướng). Điểm thay đổi nằm ở cách dự báo phần dư. Với dữ liệu theo giờ, mô hình nhận 14 ngày lịch sử và dự báo 4 ngày tiếp theo.
 
@@ -224,7 +193,7 @@ Nhóm giữ cách DLinear tách chuỗi thành **xu hướng** và **phần dư*
 
 Trong hàm `SparseConvBypass.forward`, `cycles` gom các giá trị cùng giờ qua nhiều ngày, còn `recent` đọc 48 giờ liên tiếp gần nhất. Nhờ dùng chung trọng số, mô hình học một phép dự báo từ 14 ngày sang 4 ngày rồi áp dụng cho từng giờ trong ngày. Nhóm kế thừa ý tưởng tích chập và gom theo chu kỳ của SparseTSF, kết hợp chúng với nhánh xu hướng của DLinear và nhánh hiệu chỉnh ngắn hạn. [Mã mô hình](../scripts/forecast_models.py) · [SparseTSF, ICML 2024](https://proceedings.mlr.press/v235/lin24n.html)
 
-### Slide 15 · Demo dự báo trên cùng một cửa sổ
+### Slide 13 · Demo dự báo trên cùng một cửa sổ
 
 Hai mô hình nhận đúng 336 giờ lịch sử ETTh2 đã xem ở slide 4. Hình phóng to **96 giờ tương lai** của kênh nhiệt độ dầu, với dự báo từ hai bộ trọng số nhóm đã huấn luyện.
 
@@ -239,7 +208,7 @@ Hai mô hình nhận đúng 336 giờ lịch sử ETTh2 đã xem ở slide 4. H�
 
 Theo đường đen qua bốn ngày. Cả hai dự báo đều nhận ra nhịp tăng giảm hằng ngày, nhưng các đỉnh chỉ khoảng 27–28 °C trong khi nhiệt độ thực lên khoảng 33–35 °C. Đường đen giải thích sai số ở một biến trong một mẫu. Bảng bên dưới trả lời câu hỏi rộng hơn bằng toàn bộ test ETTh2 trên thang chuẩn hóa. Nhóm chọn trọng số bằng validation trước khi chấm, ở epoch 6 cho DLinear và epoch 5 cho bản cải tiến. [Giao thức và kết quả kiểm thử](../docs/implementation/benchmark-34.md) · [Hàm tính sai số từ checkpoint](../scripts/benchmark_forecasting.py)
 
-### Slide 16 · So sánh hai mô hình trên chín bộ dữ liệu
+### Slide 14 · So sánh hai mô hình trên chín bộ dữ liệu
 
 Mỗi hàng so **DLinear gốc** và **bản cải tiến** được huấn luyện từ đầu trên cùng dữ liệu. Mỗi lần dự báo bao phủ 96 lần ghi kế tiếp (4 ngày với dữ liệu theo giờ, 1 ngày với dữ liệu 15 phút). Riêng ILI dự báo 24 tuần. ΔMSE âm nghĩa là bản cải tiến giảm lỗi.
 
@@ -261,7 +230,7 @@ Mỗi hàng so **DLinear gốc** và **bản cải tiến** được huấn luy�
 
 Nhóm huấn luyện 18 mô hình với seed 2021. Trong mỗi cặp, hai mô hình nhận cùng lịch sử (336 bước, riêng ILI là 104), cách chia tập, chuẩn hóa, lịch học và quy tắc chọn trọng số theo MSE validation. Trên Traffic và Electricity, hai mô hình cùng lấy một cửa sổ train mỗi 24 bước ở mỗi epoch và đổi giờ bắt đầu qua các epoch. Cả chín bộ đều dùng toàn bộ validation và test. Hàng ETTh1 dùng DLinear huấn luyện lại theo giao thức này. Trên Traffic, MAE giảm nhưng MSE tăng, nên đánh giá lợi ích sẽ phụ thuộc vào việc ứng dụng coi trọng độ lệch trung bình hay phạt nặng những sai số lớn. [Bảng kết quả chi tiết và cấu hình của 18 lần chạy](../docs/implementation/benchmark-34.md)
 
-### Slide 17 · Sai số dự báo trên dữ liệu theo tuần
+### Slide 15 · Sai số dự báo trên dữ liệu theo tuần
 
 Bộ ILI ghi nhận số lượt khám có triệu chứng giống cúm **mỗi tuần một lần**. Hai điểm liền nhau trên đường đen cách nhau đúng 7 ngày. Trong ví dụ này, tuần 1 (19/02/2019) ghi nhận **44.161 lượt**, tuần 2 (26/02) ghi nhận **44.044 lượt**. Đến tuần 12 (07/05), con số đã lên tới **111.361 lượt**.
 
@@ -277,7 +246,7 @@ Hình trái minh họa một lần dự báo cho một chỉ số. Vùng xám l�
 
 Vấn đề cần kiểm tra là các tuần được ghép với nhau có diễn biến giống nhau đến đâu. Trên số lượt khám thực tế trong tập huấn luyện, một tuần có nhiều lượt khám thường gần với một tuần cũng có nhiều lượt khám ở cùng thời điểm năm trước hơn là ở thời điểm cách đó 24 tuần. Tương quan giữa số lượt của hai tuần là +0,451 khi cách nhau 52 tuần và −0,118 khi cách nhau 24 tuần. Điều này gợi ý thử chu kỳ một năm. Nhóm cần huấn luyện lại với cả hai chu kỳ để biết lựa chọn 24 tuần giải thích được bao nhiêu trong mức tăng MSE. [Phân tích lỗi trên ILI](../docs/implementation/model-behavior-34.md) · [Kết quả so sánh hai mô hình](../docs/implementation/benchmark-34.md)
 
-### Slide 18 · Kết luận và hướng kiểm chứng
+### Slide 16 · Kết luận và hướng kiểm chứng
 
 - **Từ bài báo.** Khi đánh giá dự báo dài hạn, một lớp tuyến tính dự báo trực tiếp là mốc đối chứng đáng dùng. Trong phần lớn cấu hình được khảo sát, ít nhất một biến thể tuyến tính đạt MSE thấp hơn bốn Transformer.
 - **Từ cải tiến của nhóm.** Dùng chung trọng số theo chu kỳ giúp giảm **26,1–46,3% số tham số** trên chín bộ. Mức tiết kiệm này đi kèm kết quả dự báo trái chiều, từ MSE giảm 3,69% đến tăng 22,41%.
