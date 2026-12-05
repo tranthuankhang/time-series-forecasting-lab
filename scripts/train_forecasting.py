@@ -52,7 +52,11 @@ DATASETS = {
 
 
 def load_data(name):
-    spec = DATASETS[name]
+    splits, info, _ = load_dataset(name, DATASETS[name])
+    return splits, info
+
+
+def load_dataset(name, spec):
     path = UPSTREAM / "dataset" / spec.filename
     frame = pd.read_csv(path)
     dates = pd.to_datetime(frame.pop("date"))
@@ -86,17 +90,18 @@ def load_data(name):
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(), intervals=intervals,
                 rows=[end - start for start, end in zip(starts, ends)],
                 windows={key: len(value) for key, value in splits.items()})
-    return splits, info
+    return splits, info, scaler
 
 
 def batches(windows, size, shuffle=False, generator=None):
-    return DataLoader(windows, batch_size=size, shuffle=shuffle, generator=generator)
+    return DataLoader(windows, batch_size=size, shuffle=shuffle, generator=generator,
+                      drop_last=False)
 
 
 @torch.inference_mode()
-def evaluate(model, windows, spec):
+def evaluate(model, windows, spec, *, pm25_scale=None):
     model.eval()
-    squared = absolute = 0.0
+    squared = absolute = pm25_absolute = 0.0
     elements = 0
     # Limit activation memory for the 321- and 862-channel panels.
     size = min(BATCH, max(1, 1024 // windows.shape[-1]))
@@ -104,16 +109,23 @@ def evaluate(model, windows, spec):
         error = (model(batch[:, :spec.lookback]) - batch[:, spec.lookback:]).double()
         squared += error.square().sum().item()
         absolute += error.abs().sum().item()
+        if pm25_scale is not None:
+            pm25_absolute += error[..., -1].abs().sum().item()
         elements += error.numel()
-    return dict(mse=squared / elements, mae=absolute / elements, elements=elements)
+    metrics = dict(mse=squared / elements, mae=absolute / elements, elements=elements)
+    if pm25_scale is not None:
+        # The mean cancels when inverse-transforming a prediction error.
+        metrics["pm25_mae_ug_m3"] = pm25_absolute * pm25_scale / (len(windows) * spec.horizon)
+    return metrics
 
 
 def checkpoint_path(name, model_name):
     return CHECKPOINTS / name / (model_name + ".pt")
 
 
-def train(name, model_name, splits, info):
-    spec = DATASETS[name]
+def train(name, model_name, splits, info, *, spec=None, path=None):
+    if spec is None:
+        spec = DATASETS[name]
     torch.manual_seed(SEED)
     generator = torch.Generator().manual_seed(SEED)
     model = make_model(model_name, spec, info["channels"])
@@ -149,7 +161,8 @@ def train(name, model_name, splits, info):
             weights = {key: value.detach().clone() for key, value in model.state_dict().items()}
         if epoch - best_epoch >= PATIENCE:
             break
-    path = checkpoint_path(name, model_name)
+    if path is None:
+        path = checkpoint_path(name, model_name)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.tmp")
     torch.save(dict(model=model_name, data=info, seed=SEED, best_epoch=best_epoch,

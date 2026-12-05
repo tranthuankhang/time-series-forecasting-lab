@@ -11,6 +11,11 @@ class SeasonalOnly(torch.nn.Module):
 
 
 class ForecastModelsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.addClassCleanup(torch.set_num_threads, torch.get_num_threads())
+        torch.set_num_threads(1)
+
     def test_hourly_shape_and_parameters(self):
         model = SparseConvBypass(336, 96, 24, 48)
         self.assertEqual(sum(p.numel() for p in model.parameters()), 34761)
