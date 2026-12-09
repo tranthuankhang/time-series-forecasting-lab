@@ -159,8 +159,8 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 
 ### Slide 11 · Từ điểm yếu của DLinear đến thiết kế 3 mảnh ghép
 
-- **Nhắc lại `DLinear` gốc:** Đầu vào `336h` tách thành 2 nhánh song song — **`Xu hướng` (`336 → 96`) + `Phần lệch` (`336 → 96`)**.
-- **Động cơ cải tiến nhánh `Phần lệch`:** Ma trận đặc `336 → 96` tốn **`32.352` tham số** vì nối mọi cặp giờ quá khứ với mọi giờ tương lai.
+- **Nhắc lại `DLinear` gốc:** Đầu vào `336h` tách thành 2 nhánh song song — **`Xu hướng` (`336 → 96`) + `Phần dư` (`336 → 96`)**.
+- **Động cơ cải tiến nhánh `Phần dư`:** Ma trận đặc `336 → 96` tốn **`32.352` tham số** vì nối mọi cặp giờ quá khứ với mọi giờ tương lai.
 - **Nếu chỉ gập `24h` thuần theo pha (lấy ý tưởng từ *SparseTSF*):** Giảm mạnh tham số nhưng thiết kế còn **2 điểm cần bù**:
   1. *Thiếu ngữ cảnh lân cận:* Mỗi cột giờ đứng riêng, chưa nhìn trực tiếp các giờ liền trước/liền sau.
   2. *Chưa có đường đọc liền mạch cuối cửa sổ:* Cần đường đọc trực tiếp `48` giá trị phần dư gần nhất sát thời điểm dự báo.
@@ -174,7 +174,7 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 > "Ở slide trước, ta thấy nhìn lịch sử dài hơn giúp mô hình tuyến tính dự báo tốt hơn. Nhưng khi nhìn vào bên trong `DLinear` gốc, nhóm thấy một câu hỏi lớn: **có cần nối từng giờ trong 336 giờ quá khứ với từng giờ trong 96 giờ tương lai không?**"
 >
 > *[Dừng 1 nhịp · Chỉ vào phần Điểm yếu của DLinear]*  
-> "Cách nối đặc đó làm riêng nhánh phần lệch tốn tới **32.352 tham số**. Động cơ của nhóm là giảm bớt số tham số đó bằng cách áp dụng ý tưởng gập bảng theo pha `24` giờ (kế thừa từ *SparseTSF*) để các ngày dùng chung một quy luật."
+> "Cách nối đặc đó làm riêng nhánh phần dư tốn tới **32.352 tham số**. Động cơ của nhóm là giảm bớt số tham số đó bằng cách áp dụng ý tưởng gập bảng theo pha `24` giờ (kế thừa từ *SparseTSF*) để các ngày dùng chung một quy luật."
 >
 > *[Chỉ vào 2 điểm cần bù]*  
 > "Tuy nhiên, **nếu chỉ gập 24 giờ thuần túy thì thiết kế còn 2 điểm cần bù**: thứ nhất là **thiếu ngữ cảnh các giờ lân cận** — cùng là 8 giờ sáng 25 °C nhưng chưa thấy ngay trước đó chuỗi đang đi lên hay tụt xuống; thứ hai là **chưa có đường đọc liền mạch 48 giờ gần nhất** sát thời điểm dự báo."
@@ -182,20 +182,20 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 > *[Chốt 3 mảnh ghép]*  
 > "Chính vì vậy, nhóm không chọn một mảnh đơn lẻ mà ghép 3 phần bổ trợ cho nhau: **Gập 24 giờ** để nén tham số và giữ nhịp dài hạn, **`Conv1D`** để vá điểm mù lân cận, và **`Bypass 48 giờ`** để vá biến động sát hiện tại. Cụ thể cách nén tham số và hành vi từng nhánh hoạt động ra sao, mời thầy và các bạn xem ở 2 slide tiếp theo."
 
-### Slide 12 · Ý tưởng cốt lõi: Vì sao giảm được gần hết tham số phần lệch?
+### Slide 12 · Ý tưởng cốt lõi: Vì sao giảm được gần hết tham số phần dư?
 
 - **Tham số là gì?** Là các **con số (trọng số)** mô hình phải học và lưu lại để nhân với dữ liệu quá khứ khi dự báo.
-- **DLinear gốc nối kiểu "ai cũng nối với ai":** **336 giờ quá khứ × 96 giờ tương lai + 96 = 32.352 tham số** chỉ riêng cho phần lệch.
+- **DLinear gốc nối kiểu "ai cũng nối với ai":** **336 giờ quá khứ × 96 giờ tương lai + 96 = 32.352 tham số** chỉ riêng cho phần dư.
 - **Cách gập bảng 24 giờ:** Xếp 336 giờ thành **14 ngày × 24 cột giờ**. Mỗi cột giờ chỉ nhìn đúng cột của mình (`14 → 4`) và **cả 24 cột dùng chung 1 bộ quy tắc** → chỉ còn **60 tham số** (`14 × 4 + 4`).
 
 ![Minh họa gập 336 giờ thành bảng 14×24 và dùng chung phép chiếu tuyến tính 14→4 cho cả 24 cột](assets/folding-24h-grid.png)
 
 **Script thuyết trình (có nhịp dừng & chỗ nhấn)**
 
-> "Từ ý tưởng 3 mảnh ghép vừa nêu ở slide trước, trước hết hãy đi sâu vào mảnh nền tảng đầu tiên: **tại sao cách gập bảng 24 giờ lại giảm được gần hết tham số của nhánh phần lệch?**"
+> "Từ ý tưởng 3 mảnh ghép vừa nêu ở slide trước, trước hết hãy đi sâu vào mảnh nền tảng đầu tiên: **tại sao cách gập bảng 24 giờ lại giảm được gần hết tham số của nhánh phần dư?**"
 
 > *[Dừng 1 nhịp · Chỉ tay vào khái niệm tham số]*
-> "Trước hết, **tham số** ở đây chính là **số lượng con số trọng số mà mô hình phải học và ghi nhớ**. Với `DLinear` gốc, để biến 336 giờ thành 96 giờ cho riêng nhánh phần lệch, nó phải học **32.352 con số** theo kiểu nối chéo toàn bộ — giờ nào cũng nối với giờ nào."
+> "Trước hết, **tham số** ở đây chính là **số lượng con số trọng số mà mô hình phải học và ghi nhớ**. Với `DLinear` gốc, để biến 336 giờ thành 96 giờ cho riêng nhánh phần dư, nó phải học **32.352 con số** theo kiểu nối chéo toàn bộ — giờ nào cũng nối với giờ nào."
 >
 > *[Chỉ vào bảng lưới 14×24 màu cam]*
 > "Nhóm nhận thấy chuỗi theo giờ có nhịp lặp theo ngày. Hãy tưởng tượng **một quán cà phê muốn đoán 8 giờ sáng mai có đông khách không**: ta mở sổ 14 ngày, xếp mỗi ngày thành một hàng, rồi **nhìn thẳng xuống cột 8 giờ**. Vẫn là cột 8 giờ đó, giờ ta áp vào dữ liệu nhiệt độ hay điện: thay vì nối chéo tất cả, mô hình chỉ lấy **14 giá trị cùng giờ để đoán 4 ngày tới**, và **cả 24 khung giờ dùng chung đúng một phép tính** `14 → 4`. Nhờ vậy, nhánh này rút từ **32.352 tham số xuống chỉ còn đúng 60 tham số**."
@@ -222,7 +222,7 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 
 ### Slide 14 · Mức giảm tham số & Ví dụ phối hợp 3 nhánh
 
-- **Tổng tham số nhánh phần lệch:** giảm **92,6%** (`32.352 → 2.409` = `45 + 60 + 2.304`).
+- **Tổng tham số nhánh phần dư:** giảm **92,6%** (`32.352 → 2.409` = `45 + 60 + 2.304`).
 - **Tổng toàn mô hình:** giảm **46,3%** (`64.704 → 34.761` tham số, cấu hình theo giờ `336 → 96`).
 - **Ví dụ dự báo lúc 8 giờ sáng mai:** Nền xu hướng **30 °C** + nhịp chu kỳ qua `Conv1D` **+2 °C** + biến động 48h gần nhất **−1 °C** = **31 °C**.
 
@@ -231,12 +231,12 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 **Script thuyết trình (có nhịp dừng & chỗ nhấn)**
 
 > *[Chỉ vào biểu đồ thanh ngang so sánh số tham số]*
-> "Cộng cả ba mảnh phần lệch lại chỉ tốn **2.409 tham số** thay vì **32.352** — **cắt giảm 92,6% nhánh phần lệch**, giúp tổng kích thước mô hình giảm **46,3%** từ **64.704 xuống 34.761 tham số**."
+> "Cộng cả ba mảnh phần dư lại chỉ tốn **2.409 tham số** thay vì **32.352** — **cắt giảm 92,6% nhánh phần dư**, giúp tổng kích thước mô hình giảm **46,3%** từ **64.704 xuống 34.761 tham số**."
 >
 > *[Dừng 1 nhịp · Chỉ vào ví dụ số cuối slide]*
 > "Ví dụ thực tế lúc ghép kết quả dự báo 8 giờ sáng mai: nền xu hướng dự báo **30 °C**, nhánh chu kỳ qua `Conv1D` cộng **+2 °C**, nhánh biến động 48 giờ gần nhất bù **−1 °C** → cộng lại ra kết quả cuối **31 °C**."
 
-*Khi giảng viên hỏi về code & tốc độ:* Cài đặt trong `SparseConvBypass.forward` tại [forecast_models.py](../scripts/forecast_models.py). Cả `Conv1D` (`zero-padding` nội vùng 9 bước trên phần dư) lẫn `moving_avg` (đệm lặp biên) chỉ đọc dữ liệu đã quan sát đến mốc `t`, **không rò rỉ tương lai**; với Weather (`P=144`) và ETTm (`P=96`), code đệm đầu chuỗi `(-L) % P` bước để căn pha với `origin`. Về tốc độ: giảm 46,3% giúp **nén bộ nhớ trọng số**, còn trong pilot ETTh2 (CPU M3 Pro, 1 luồng, batch 1) thời gian mỗi forward tăng từ `0,0700 ms` lên `0,1532 ms` (`~2,19×`) do thêm `Conv1D` và đổi layout.
+*Khi giảng viên hỏi về code & tốc độ:* Cài đặt trong `SparseConvBypass.forward` tại [forecast_models.py](../scripts/forecast_models.py). Cả `Conv1D` (hai lớp `k=5, padding=2`, vùng tiếp nhận 9 bước hai phía bên trong cửa sổ lịch sử) lẫn `moving_avg` (đệm lặp biên) đều chỉ xử lý trong nội bộ 336 giờ lịch sử đã quan sát trước thời điểm dự báo, **không rò rỉ tương lai**; lớp cuối `conv_out` và `bypass_out` đều khởi tạo bằng `0`; với Weather (`P=144`) và ETTm (`P=96`), code đệm đầu chuỗi `(-L) % P` bước để căn pha với `origin`. Về tốc độ: giảm 46,3% giúp **nén bộ nhớ trọng số**, còn trong pilot ETTh2 (CPU M3 Pro, 1 luồng, batch 1) thời gian mỗi forward tăng từ `0,0700 ms` lên `0,1532 ms` (`~2,19×`) do thêm `Conv1D` và đổi layout.
 
 ### Slide 15 · ETTh2 theo từng giờ dự báo: Ngày 1 tăng 1,5%, ngày 4 giảm 7,3% so với DLinear
 
@@ -345,12 +345,12 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 | Được gì? | Đánh đổi gì? | Minh họa thực tế trong bài |
 | :--- | :--- | :--- |
 | **Gọn trọng số (`−26,1%` đến `−46,3%`)** | **Chậm hơn trên CPU (`~2,19×`)** | Pilot `ETTh2` (M3 Pro, 1 luồng, median forward batch 1): `0,0700 ms → 0,1532 ms`. |
-| **Giảm lỗi trên 5/9 bộ (ở seed 2021)** | **Phụ thuộc `P` & mới đo `1` seed** | `ILI` (`P=24` tuần) tăng `+22,41%` MSE; `ETTh1/ETTh2` từng xem ở pilot, cần đo thêm nhiều seed. |
+| **Giảm lỗi trên 5/9 bộ (trình bày đại diện `seed 2021`)** | **Phụ thuộc `P` & cần mở rộng nhiều seed cho các bộ còn lại** | `ILI` (`P=24` tuần) tăng `+22,41%` MSE; trong báo cáo đã kiểm tra bổ sung 3 seed trên `ETTh1`, `ETTh2`, `Hà Nội` (ổn định `3/3` seed trên `ETTh2` và `Hà Nội`, `1/3` trên `ETTh1`). |
 | **Cải thiện thêm nhờ nhánh phụ ở 2/3 bộ ablation** | **Thêm siêu tham số cần chỉnh** | Trên `ETTh2`, đặt `Bypass=0` lúc test giảm `−3,5%` nhưng train lại thiếu `Bypass` lại kém hơn (`0,2948` vs `0,2871`). |
 
 - **Lợi thế ứng dụng thực tế:** Giảm gần một nửa số tham số giúp **tiết kiệm dung lượng lưu trữ trọng số** (ví dụ ở cấu hình `ETTh2`, riêng trọng số FP32 giảm từ khoảng **`253 KiB` xuống `136 KiB`**) — đây là điểm thuận lợi khi muốn đưa mô hình lên các hệ thống nhiều cảm biến hoặc thiết bị có bộ nhớ hạn chế (sau khi đo thêm RAM đỉnh và tốc độ trên thiết bị đích).
 - **Hướng phát triển tiếp theo:**
-  1. **Kiểm chứng chắc chắn hơn:** Thử `52` tuần cho `ILI` và chạy lặp nhiều `seed` (cả trên dữ liệu chưa dùng để chọn kiến trúc).
+  1. **Kiểm chứng chắc chắn hơn:** Thử `52` tuần cho `ILI` và mở rộng chạy nhiều `seed` cho toàn bộ các bộ dữ liệu còn lại (bên cạnh kết quả 3 seed đã chạy cho `ETTh1`, `ETTh2`, `Hà Nội`).
   2. **Tự nhận biết nhịp lặp:** Để mô hình tự tìm đúng chu kỳ (`24 giờ`, `7 ngày`, `52 tuần`...) thay vì người dùng tự điền tay.
   3. **Bắt đỉnh bất thường tốt hơn:** Kết hợp thêm thông tin đã biết tại thời điểm dự báo (dự báo thời tiết, ngày lễ, giờ cao điểm) và ưu tiên phạt nặng khi đoán sai lúc tăng vọt (`ILI`, `Traffic`, `PM2.5`).
 
@@ -359,8 +359,8 @@ Trên Traffic, cả ba mô hình tuyến tính cho cùng MSE và giảm khoảng
 > *[Chỉ lần lượt vào 3 hàng của bảng Đánh đổi]*
 > "Tóm lại, cải tiến của nhóm là một **sự đánh đổi có chủ đích**:
 > - **Thứ nhất**, giảm `26–46%` tham số giúp nhẹ dung lượng lưu trữ, nhưng trên phép đo pilot `ETTh2` (CPU M3 Pro, 1 luồng, median batch 1) thì suy luận chậm hơn khoảng `2,19×` (`0,0700 → 0,1532 ms`).
-> - **Thứ hai**, gập chu kỳ đòi hỏi đặt đúng `P` (như bài học `ILI` tăng `22,41%`), và kết quả độ chính xác mới đo trên `1` seed (`5/9` bộ giảm MSE, trong đó `ETTh1/ETTh2` từng xem ở pilot).
+> - **Thứ hai**, gập chu kỳ đòi hỏi đặt đúng `P` (như bài học `ILI` tăng `22,41%`). Các biểu đồ trình bày hôm nay lấy `seed 2021` làm đại diện (`5/9` bộ giảm MSE, trong đó `ETTh1/ETTh2` từng xem ở pilot); ngoài ra trong báo cáo nhóm cũng đã kiểm tra bổ sung qua 3 seed trên `ETTh1`, `ETTh2` và `Hà Nội`, cho thấy mô hình giảm lỗi ổn định ở `3/3` seed trên `ETTh2` và `Hà Nội`.
 > - **Thứ ba**, mô hình có thêm siêu tham số (`P`, `Bypass`), và như thấy ở Slide 16, đặt `Bypass = 0` lúc test trên `ETTh2` giảm nhẹ `3,5%` nhưng train lại thiếu `Bypass` lại cho MSE cao hơn (`0,2948` vs `0,2871`)."
 >
 > *[Dừng 1 nhịp · Chỉ vào 2 dòng Lợi thế ứng dụng & Hướng phát triển]*
-> "Về **giá trị ứng dụng**, việc giảm gần một nửa trọng số (như ở `ETTh2` rút từ khoảng **`253 KiB` xuống `136 KiB`**) là lợi thế rõ ràng khi lưu trữ trên thiết bị bộ nhớ nhỏ — chỉ cần đo thêm tốc độ và RAM thực tế trên thiết bị đích. Trong tương lai, nhóm muốn đi theo **3 hướng rõ ràng**: thứ nhất là **thử `52` tuần cho `ILI` và chạy nhiều `seed`** để kiểm chứng chắc chắn hơn; thứ hai là **để mô hình tự nhận biết nhịp lặp** thay vì tự điền tay; và thứ ba là **bổ sung thêm thông tin sẵn có (như dự báo thời tiết, ngày lễ)** cùng cách phạt nặng hơn ở các đỉnh bất thường để bắt các đợt biến động mạnh tốt hơn. Cảm ơn thầy và các bạn đã lắng nghe!" [Phân tích lỗi ILI](../docs/implementation/model-behavior-34.md) · [Bảng benchmark](../docs/implementation/benchmark-34.md)
+> "Về **giá trị ứng dụng**, việc giảm gần một nửa trọng số (như ở `ETTh2` rút từ khoảng **`253 KiB` xuống `136 KiB`**) là lợi thế rõ ràng khi lưu trữ trên thiết bị bộ nhớ nhỏ — chỉ cần đo thêm tốc độ và RAM thực tế trên thiết bị đích. Trong tương lai, nhóm muốn đi theo **3 hướng rõ ràng**: thứ nhất là **thử `52` tuần cho `ILI` và mở rộng kiểm chứng nhiều `seed` cho toàn bộ các bộ dữ liệu còn lại**; thứ hai là **để mô hình tự nhận biết nhịp lặp** thay vì tự điền tay; và thứ ba là **bổ sung thêm thông tin sẵn có (như dự báo thời tiết, ngày lễ)** cùng cách phạt nặng hơn ở các đỉnh bất thường để bắt các đợt biến động mạnh tốt hơn. Cảm ơn thầy và các bạn đã lắng nghe!" [Phân tích lỗi ILI](../docs/implementation/model-behavior-34.md) · [Bảng benchmark](../docs/implementation/benchmark-34.md) · [Kiểm tra 3 seed](../docs/implementation/multi-seed-34.md)
