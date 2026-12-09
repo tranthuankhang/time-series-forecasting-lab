@@ -123,11 +123,13 @@ def checkpoint_path(name, model_name):
     return CHECKPOINTS / name / (model_name + ".pt")
 
 
-def train(name, model_name, splits, info, *, spec=None, path=None):
+def train(name, model_name, splits, info, *, spec=None, path=None, seed=SEED):
+    if seed != SEED and path is None:
+        raise ValueError("Use a separate checkpoint path for additional seeds")
     if spec is None:
         spec = DATASETS[name]
-    torch.manual_seed(SEED)
-    generator = torch.Generator().manual_seed(SEED)
+    torch.manual_seed(seed)
+    generator = torch.Generator().manual_seed(seed)
     model = make_model(model_name, spec, info["channels"])
     optimizer = torch.optim.Adam(model.parameters(), lr=LR)
     best = math.inf
@@ -165,7 +167,7 @@ def train(name, model_name, splits, info, *, spec=None, path=None):
         path = checkpoint_path(name, model_name)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.tmp")
-    torch.save(dict(model=model_name, data=info, seed=SEED, best_epoch=best_epoch,
+    torch.save(dict(model=model_name, data=info, seed=seed, best_epoch=best_epoch,
                     history=history, weights=weights), tmp)
     tmp.replace(path)
 

@@ -13,7 +13,8 @@ Nếu bạn là thành viên hoặc agent làm việc trong repo này, hãy đ�
 
 - **§3.2 · Phân tích bài báo** · [Kế hoạch và task](docs/analysis_tasks/overall-plan.md) · [Bản phân tích và góp ý](docs/analysis/)
 - **§3.3 · Triển khai và đánh giá** · [Kế hoạch chung](docs/implementation_tasks/overall-plan.md) · [Khang](docs/implementation_tasks/Khang-task.md) · [Khánh](docs/implementation_tasks/Khanh-task.md) · [Danh](docs/implementation_tasks/Danh-task.md) · [Nguyên](docs/implementation_tasks/Nguyen-task.md) · [Đầu ra](docs/implementation/)
-- **§3.4 · Cải tiến DLinear** · [Benchmark trên chín bộ dữ liệu](docs/implementation/benchmark-34.md)
+- **§3.4 · Cải tiến DLinear** · [Benchmark trên chín bộ dữ liệu](docs/implementation/benchmark-34.md) · [Phân tích lỗi](docs/implementation/model-behavior-34.md) · [Ablation và Hà Nội](docs/implementation/unified-ablation-hanoi-34.md)
+- **§3.4 · Kiểm tra bổ sung** · [Độ ổn định qua ba seed](docs/implementation/multi-seed-34.md) · [Thời gian suy luận trên CPU](docs/implementation/inference-latency-34.md)
 
 ## Cài đặt và chạy §3.3
 
@@ -119,6 +120,17 @@ Từ gốc repo, dòng đầu train cả hai mô hình trên từng bộ và lư
 python scripts/train_forecasting.py
 python scripts/benchmark_forecasting.py
 ```
+
+### Chạy lại hai thí nghiệm bổ sung
+
+Từ gốc repo, dùng môi trường `Hanoi_DLinear` ở trên. Chạy lần lượt để quá trình huấn luyện không ảnh hưởng đến phép đo thời gian.
+
+| Thí nghiệm | Đầu vào | Lệnh | Số liệu |
+|---|---|---|---|
+| Ba seed trên ETTh1, ETTh2 và Hà Nội | Hai CSV ETT và `hanoi_air_quality.csv` | `python scripts/run_multi_seed.py` | [JSON theo seed](docs/implementation/evidence/multi-seed-34.json) |
+| Thời gian forward trên chín bộ | Chín CSV và 18 checkpoint từ bước benchmark | `python scripts/benchmark_inference_latency.py` | [JSON từng lần đo](docs/implementation/evidence/inference-latency-34.json) |
+
+Lệnh đầu huấn luyện lại 18 mô hình vào `outputs/multi-seed-34/seed-*/`. Thêm `--workers 1` để chạy tuần tự trên máy ít lõi. Lệnh sau chỉ đọc checkpoint ở `outputs/benchmark-34/`. Mỗi lệnh thay thế JSON tương ứng khi hoàn tất. Các bảng Markdown ghi lại lượt đo của nhóm, cần đối chiếu lại khi thay số liệu.
 
 ## Checklist theo đề bài
 
