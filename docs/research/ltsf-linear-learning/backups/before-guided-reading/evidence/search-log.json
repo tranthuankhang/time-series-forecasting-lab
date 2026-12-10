@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Bangkok",
+  "review_type": "focused narrative background search; not systematic review",
+  "question": "Which original sources are necessary to explain the baseline mechanisms and supplementary formulas of Zeng et al. AAAI 2023?",
+  "inclusion": "Original paper, exact named baseline or Transformer prerequisite, retrievable authoritative metadata, necessary teaching role",
+  "exclusion": "Broad forecasting surveys, unrelated models, extra contemporary comparisons beyond the learning need",
+  "queries": [
+    {"query": "Attention Is All You Need NeurIPS 2017 proceedings", "selected": "NeurIPS official proceedings"},
+    {"query": "Informer: Beyond Efficient Transformer AAAI 2021", "selected": "Crossref DOI and arXiv2012.07436"},
+    {"query": "Autoformer Decomposition Transformers NeurIPS 2021", "selected": "NeurIPS official proceedings"},
+    {"query": "FEDformer PMLR 162 2022", "selected": "PMLR official proceedings"},
+    {"query": "Pyraformer Low-Complexity Pyramidal Attention Long-Range Time Series Modeling Liu2022 authors arxiv", "selected": "ICLR paper at author website plus official repository BibTeX"},
+    {"query": "Are Transformers Effective Time Series Forecasting AAAI2023 11121 11128", "selected": "Crossref DOI, local PDF, arXiv exact v3"}
+  ],
+  "direct_record_lookups": ["10.1609/aaai.v37i9.26317", "10.1609/aaai.v35i12.17325", "arXiv2205.13504v3", "arXiv2609.00065"],
+  "counts": {"purposefully_selected_background_papers": 5, "zeng_version_records": 2, "tool_methodology_record": 1},
+  "search_result_total": null,
+  "search_result_total_reason": "Ranked web search outputs were used for focused discovery; no exhaustive database export, no invented PRISMA denominator",
+  "limitations": ["AAAI and OpenReview pages returned anti-bot; Crossref/proceedings/author repository used transparently", "Background papers were not all full-text critically appraised", "This is not a survey of Transformer progress after AAAI2023"]
+}

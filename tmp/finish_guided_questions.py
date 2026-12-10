@@ -1,0 +1,34 @@
+from pathlib import Path
+import re
+p=Path('docs/research/ltsf-linear-learning/huong-dan-hoc.md');s=p.read_text(encoding='utf8')
+questions={
+'abstract': [('Vì sao không chốt ngay từ cụm “in all cases” trong Abstract?','Đó là lời tác giả tóm tắt. Bảng 2 in một ngoại lệ MSE ở ILI24 khi so mô hình tốt nhất từng họ; ô Pyraformer ấy còn bất nhất với MAE. Phải đọc số và điều kiện thay vì để abstract ghi đè bằng chứng.'),('Đối chứng tối thiểu được hứa ở đây là gì?','Một họ mô hình chỉ dùng phép chiếu tuyến tính theo thời gian, cùng dự báo trực tiếp nhiều bước. Introduction sẽ giải thích vì sao cùng DMS là điều kiện so sánh quan trọng.')],
+'introduction':[('Hai tuyến lý do chính của Introduction khác nhau thế nào?','Một tuyến nghi ngờ khả năng dùng thứ tự của attention; tuyến còn lại chỉ ra việc lẫn chiến lược IMS/DMS với kiến trúc. Tuyến thứ hai dẫn trực tiếp đến thiết kế đối chứng Linear DMS; thí nghiệm mới kiểm mức độ thuyết phục của các diễn giải.'),('Trend và periodicity ở đây là giả thuyết hay định lý?','Là giả thuyết động cơ cho lựa chọn baseline, không phải chứng minh mọi chuỗi có chu kỳ đều dự báo được hoặc chuỗi không chu kỳ không bao giờ dự báo được.')],
+'preliminaries':[('Với dữ liệu theo giờ, 336×7→96×7 và batch16 nghĩa là gì?','Mỗi mẫu có 14 ngày lịch sử của 7 biến để dự báo 4 ngày tiếp theo. Batch có shape [16,336,7]→[16,96,7]. 336 là số mốc của một cửa sổ, không phải tổng số mẫu học.'),('DMS tránh loại tích lũy sai số nào, và vẫn có thể sai vì sao?','Nó không tái dùng dự báo bước trước làm đầu vào bước sau trong các mô hình đang xét. Vẫn có thể sai do nhiễu, shift, mô hình hoặc việc học; T bước vẫn phải được so với nhãn thật.')],
+'transformers':[('Positional encoding có giống timestamp encoding không?','Không. Một loại chỉ vị trí trong cửa sổ, loại kia chỉ ngữ cảnh lịch như giờ/thứ/tháng. Cùng vị trí1 có thể thuộc hai ngày khác nhau, và bỏ một loại không đồng nghĩa xóa mọi thông tin thời gian.'),('Có phải mọi mô hình trong Hình1 đều là cột DMS của Bảng2?','Không. LogTrans xuất hiện với decoder IMS trong Hình1 nhưng không có cột ở Bảng2 AAAI. Bốn Transformer trong bảng chính cũng dùng các cơ chế khác nhau; không coi chúng là cùng một kiến trúc.')],
+'baseline':[('Chung W giữa các biến có nghĩa đưa độ ẩm vào dự báo nhiệt độ không?','Không trong cấu hình chia sẻ trọng số và độc lập kênh. Mỗi cột đi qua cùng phép chiếu nhưng chỉ lấy lịch sử chính nó; các kênh cùng đóng góp gradient khi học.'),('Tại sao DLinear có hai nhánh mà vẫn là phép affine khi kernel cố định?','Moving average là phép tuyến tính M; phần dư là (I−M)x. Thế vào hai nhánh cho W_eff=W_mM+W_r(I−M), cộng tổng bias. Đây là suy luận bổ sung về hàm, không bảo đảm hai cách huấn luyện có cùng nghiệm.')],
+'experiments':[('36 cấu hình chính có phải 36 lần chạy độc lập không?','Không. Đó là 9 bộ dữ liệu×4 horizon; trong mỗi cấu hình có nhiều phương pháp và metric. Cửa sổ/horizon có phụ thuộc nên không xem 36 như 36 mẫu thống kê độc lập.'),('Vì sao Bảng1–2 nằm trước heading Experiments mà vẫn giải thích ở đây?','Đó là vị trí float do dàn trang. Bảng1 mô tả dữ liệu của Experimental Settings; Bảng2 là bằng chứng của Quantitative results. Trang vật lý và vị trí trong lập luận là hai thông tin phải giữ đồng thời.')],
+'settings':[('Fit z-score trên toàn bộ chuỗi trước rồi chia train/test có vấn đề gì?','Trung bình/độ lệch chuẩn sẽ biết phân phối tương lai. Loader được đối chiếu fit trên train rồi dùng cùng thống kê transform các giai đoạn; NLinear trừ mốc cuối là phép khác ở trong mô hình.'),('MAE/MSE đa biến đang trung bình các ô nào?','Trong cấu hình multivariate đang xét, lấy trung bình qua cửa sổ test, bước horizon và kênh được chấm. Code features=MS có thể chỉ lấy kênh mục tiêu, nên phải biết cấu hình trước khi nói mẫu số.')],
+'comparison':[('Traffic96 từ0.587 xuống0.410 là giảm bao nhiêu và so với ai?','Giảm MSE khoảng30.15% so FEDformer: lấy0.177 chia0.587 rồi nhân100. Đây không phải accuracy tăng30điểm phần trăm.'),('35/36 có chứng minh Linear, NLinear và DLinear đều thắng không?','Không. Mỗi hàng lấy min của ba mô hình rồi so min bốn Transformer. Ví dụ Exchange720, Repeat0.823 còn tốt hơn Linear0.964 và NLinear1.033. Phép đếm chỉ mô tả MSE được in, không xác nhận mọi ô thực nghiệm.')],
+'analyses':[('Hình4 đổiL hay đổiT?','Đổi lượng lịch sửL từ24đến720giờ trong khi T luôn720giờ trên Electricity. Trục ngang không phải horizon và các tick không cách đều về giá trị.'),('Shuffle ít làm đổi lỗi có chứng minh mô hình không dùng thời gian không?','Không. Đó là độ nhạy trong phép thử; dataset, temporal bias và biến đổi ngoài phân phối cũng ảnh hưởng. ETTh1 cho FEDformer/Autoformer nhạy hơn nhiều so Exchange, nên không bỏ ngoại lệ này.')],
+'conclusion':[('Kết luận nào giữ đúng sức nặng của toàn bài?','Tuyến tính DMS là baseline mạnh trên các benchmark/cấu hình khảo sát và hiệu quả của kiến trúc phức tạp cần được kiểm tra kỹ. Không suy rộng thành mọi Transformer hiện nay đều kém.'),('Future work thừa nhận điều gì về Linear?','Dung lượng mô hình hạn chế. Các tác giả xem nó là đối chứng cho nghiên cứu tiếp về thiết kế, xử lý dữ liệu và benchmark; không xem kết quả hiện tại là lời giải hoàn chỉnh của mọi tác vụ.')],
+'acknowledgments':[('Thông tin tài trợ có phải một bằng chứng về độ chính xác không?','Không. Nó cung cấp bối cảnh hỗ trợ công trình; độ chính xác vẫn phải dựa vào thiết lập, bảng số và việc tái lập.'),('Có cần thuyết trình dài phần này ở slide1–10 không?','Không. Phần này không thêm cơ chế hay kết quả kỹ thuật. Có thể chuyển nhanh sang References để truy các nguồn nền khi cần.')],
+'references':[('Vì sao giữ cả AAAI2023 và arXivv3 mà không đếm hai nghiên cứu?','Chúng là hai phiên bản cùng công trình, có khác biệt bảng/hình và phụ lục. Một bản là nguồn chính, bản kia bổ sung có nhãn; không phải hai bằng chứng độc lập.'),('Nếu vướng cơ chế đối chứng thì nên đọc gì tiếp?','Chọn đúng câu hỏi: attention/positional encoding đọc Vaswani; auto-correlation đọc Autoformer; miền tần số đọc FEDformer; đa độ phân giải đọc Pyraformer. Không cần đọc toàn danh mục trước khi hiểu bài Zeng.')]
+}
+for id,pairs in questions.items():
+ start=s.index('id="paper-'+id+'"')
+ marker='<!-- PAPER_PREV_NEXT:paper-'+id+' -->'
+ end=s.index(marker,start)
+ # The common checks are the last two details before this section's pager marker,
+ # after any nested paragraph checks. Replace those only.
+ block=s[start:end]
+ generic=block.rfind('**Dừng lại tự kiểm tra**')
+ if generic<0:raise RuntimeError(id)
+ next_at=block.find('**Câu hỏi còn mở / nối tiếp:**',generic)
+ tail=block[next_at:] if next_at>=0 else ''
+ new='**Dừng lại tự kiểm tra**\n\n'
+ for q,a in pairs:new+='<details class="self-check"><summary>'+q+'</summary>\n\n'+a+'\n\n</details>\n\n'
+ block=block[:generic]+new+tail
+ s=s[:start]+block+s[end:]
+p.write_text(s,encoding='utf8')
+print('Replaced generic section checks with24 paper-specific questions')

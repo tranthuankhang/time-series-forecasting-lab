@@ -1,0 +1,58 @@
+{
+  "schema": "ltsf-paper-structure/1",
+  "source": {
+    "title": "Are Transformers Effective for Time Series Forecasting?",
+    "file": "docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf",
+    "version": "AAAI 2023, 37(9), 11121–11128; local eight-page PDF",
+    "sha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+    "pageCount": 8,
+    "pageConvention": "One-based physical PDF pages; printed page = 11120 + physical page",
+    "sectionNumbering": "All formal section and subsection headings are unnumbered in this PDF.",
+    "equationNumbering": "No numbered equations in this PDF. The baseline formula is inline and unnumbered; pedagogical formulas must not be presented as author-numbered equations.",
+    "appendix": "No appendix is included in this PDF; arXiv v3 appendix is a separate version.",
+    "preflight": "Reuse unchanged pdf-preflight.json: PASS, declared/enumerated/reader page counts all 8. Structure-only check."
+  },
+  "method": "Read all eight pages and inspect span font, size, flags, coordinates and reading flow. Formal headings are standalone display headings; run-in bold or bold-italic labels remain paragraph labels. Page ranges follow prose flow, not where a floated table happens to be placed. IDs omit the paper- HTML prefix.",
+  "headings": [
+    {"id":"abstract","originalEnglish":"Abstract","level":1,"parent":null,"pages":[1],"start":{"page":1,"column":"left","x":154.7,"y":218.3},"kind":"abstract-heading","typography":"NimbusRomNo9L-Medi, 9.963 pt, standalone centered"},
+    {"id":"introduction","originalEnglish":"Introduction","level":1,"parent":null,"pages":[1,2],"start":{"page":1,"column":"left","x":141.3,"y":501.4},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"preliminaries","originalEnglish":"Preliminaries: TSF Problem Formulation","level":1,"parent":null,"pages":[2],"start":{"page":2,"column":"left","x":68.1,"y":554.1},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"transformers","originalEnglish":"Transformer-Based LTSF Solutions","level":1,"parent":null,"pages":[2,3],"start":{"page":2,"column":"right","x":347.7,"y":133.5},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"baseline","originalEnglish":"An Embarrassingly Simple Baseline for LTSF","level":1,"parent":null,"pages":[3,4,5],"start":{"page":3,"column":"right","x":322.1,"y":399.1},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"experiments","originalEnglish":"Experiments","level":1,"parent":null,"pages":[5,6,7],"start":{"page":5,"column":"left","x":140.5,"y":168.1},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"settings","originalEnglish":"Experimental Settings","level":2,"parent":"experiments","pages":[5],"start":{"page":5,"column":"left","x":54,"y":184},"kind":"subsection","typography":"NimbusRomNo9L-Medi, 10.909 pt, standalone left-aligned"},
+    {"id":"comparison","originalEnglish":"Comparison with Transformers","level":2,"parent":"experiments","pages":[5],"start":{"page":5,"column":"left","x":54,"y":372.6},"kind":"subsection","typography":"NimbusRomNo9L-Medi, 10.909 pt, standalone left-aligned"},
+    {"id":"analyses","originalEnglish":"More Analyses on Transformer-Based Solutions","level":2,"parent":"experiments","pages":[5,6,7],"start":{"page":5,"column":"right","x":319.5,"y":321},"kind":"subsection","typography":"NimbusRomNo9L-Medi, 10.909 pt, standalone left-aligned"},
+    {"id":"conclusion","originalEnglish":"Conclusion and Future Work","level":1,"parent":null,"pages":[7],"start":{"page":7,"column":"right","x":364.3,"y":451.3},"kind":"section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"acknowledgments","originalEnglish":"Acknowledgments","level":1,"parent":null,"pages":[7],"start":{"page":7,"column":"right","x":391.7,"y":656},"kind":"administrative-section","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"},
+    {"id":"references","originalEnglish":"References","level":1,"parent":null,"pages":[8],"start":{"page":8,"column":"left","x":144.9,"y":55.4},"kind":"bibliography-heading","typography":"NimbusRomNo9L-Medi, 11.955 pt, standalone centered"}
+  ],
+  "paragraphLabels": [
+    {"id":"decomposition","originalEnglish":"Time series decomposition:","parent":"transformers","pages":[2],"kind":"run-in-bold-label"},
+    {"id":"embedding","originalEnglish":"Input embedding strategies:","parent":"transformers","pages":[2,3],"kind":"run-in-bold-label"},
+    {"id":"attention","originalEnglish":"Self-attention schemes:","parent":"transformers","pages":[3],"kind":"run-in-bold-label"},
+    {"id":"decoders","originalEnglish":"Decoders:","parent":"transformers","pages":[3],"kind":"run-in-bold-label"},
+    {"id":"linear","originalEnglish":"To validate this hypothesis, we present the simplest DMS","parent":"baseline","pages":[3,4],"kind":"editorial-anchor-not-a-source-heading","note":"Linear has no displayed or run-in source heading at this position."},
+    {"id":"dlinear","originalEnglish":"Specifically, DLinear is a combination of a Decompo-","parent":"baseline","pages":[4,5],"kind":"bullet-item-opening-not-a-heading","note":"Preserves printed line-end hyphen in opening; model name is emphasized within prose."},
+    {"id":"nlinear","originalEnglish":"Meanwhile, to boost the performance of LTSF-Linear","parent":"baseline","pages":[5],"kind":"bullet-item-opening-not-a-heading"},
+    {"id":"dataset","originalEnglish":"Dataset.","parent":"settings","pages":[5],"kind":"run-in-bold-label"},
+    {"id":"metrics","originalEnglish":"Evaluation metric.","parent":"settings","pages":[5],"kind":"run-in-bold-label"},
+    {"id":"methods","originalEnglish":"Compared methods.","parent":"settings","pages":[5],"kind":"run-in-bold-label"},
+    {"id":"quantitative","originalEnglish":"Quantitative results.","parent":"comparison","pages":[5],"kind":"run-in-bold-label"},
+    {"id":"qualitative","originalEnglish":"Qualitative results.","parent":"comparison","pages":[5],"kind":"run-in-bold-label"},
+    {"id":"long-input","originalEnglish":"Can existing LTSF-Transformers extract temporal relations well from longer input sequences?","parent":"analyses","pages":[5],"kind":"run-in-bold-italic-question"},
+    {"id":"close-far","originalEnglish":"What can be learned for long-term forecasting?","parent":"analyses","pages":[5,6],"kind":"run-in-bold-italic-question"},
+    {"id":"simplification","originalEnglish":"Are the self-attention scheme effective for LTSF?","parent":"analyses","pages":[6],"kind":"run-in-bold-italic-question","note":"Keep source grammar 'scheme', not an invented corrected heading."},
+    {"id":"order","originalEnglish":"Can existing LTSF-Transformers preserve temporal order well?","parent":"analyses","pages":[6],"kind":"run-in-bold-italic-question"},
+    {"id":"embedding-ablation","originalEnglish":"How effective are different embedding strategies?","parent":"analyses","pages":[6],"kind":"run-in-bold-italic-question"},
+    {"id":"data-size","originalEnglish":"Is training data size a limiting factor for existing LTSF-Transformers?","parent":"analyses","pages":[6,7],"kind":"run-in-bold-italic-question"},
+    {"id":"efficiency","originalEnglish":"Is efficiency really a top-level priority?","parent":"analyses","pages":[7],"kind":"run-in-bold-italic-question"},
+    {"id":"conclusion-statement","originalEnglish":"Conclusion.","parent":"conclusion","pages":[7],"kind":"run-in-bold-label"},
+    {"id":"future-work","originalEnglish":"Future work.","parent":"conclusion","pages":[7],"kind":"run-in-bold-label"}
+  ],
+  "objects": {
+    "figures":[{"number":1,"pages":[3],"belongsTo":"transformers"},{"number":2,"pages":[3],"belongsTo":"baseline"},{"number":3,"pages":[5],"belongsTo":"qualitative"},{"number":4,"pages":[6],"belongsTo":"long-input"}],
+    "tables":[{"number":1,"pages":[4],"belongsTo":"dataset","floatNote":"Floats before Experiments heading."},{"number":2,"pages":[4],"belongsTo":"quantitative","floatNote":"Floats before Experiments heading."},{"number":3,"pages":[5],"belongsTo":"close-far"},{"number":4,"pages":[6],"belongsTo":"simplification"},{"number":5,"pages":[7],"belongsTo":"order"},{"number":6,"pages":[7],"belongsTo":"embedding-ablation"},{"number":7,"pages":[7],"belongsTo":"data-size"},{"number":8,"pages":[7],"belongsTo":"efficiency"}],
+    "baselineFormula":{"text":"X-hat_i = W X_i; W in R^(T x L)","pages":[3,4],"number":null,"belongsTo":"linear"}
+  }
+}

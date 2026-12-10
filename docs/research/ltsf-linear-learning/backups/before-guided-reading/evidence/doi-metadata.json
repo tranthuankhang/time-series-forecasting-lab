@@ -1,0 +1,43 @@
+{
+  "count": 2,
+  "entries": [
+    {
+      "type": "doi",
+      "entry_type": "article",
+      "doi": "10.1609/aaai.v37i9.26317",
+      "title": "Are Transformers Effective for Time Series Forecasting?",
+      "authors": "Zeng, Ailing and Chen, Muxi and Zhang, Lei and Xu, Qiang",
+      "editors": "",
+      "year": "2023",
+      "journal": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "volume": "37",
+      "issue": "9",
+      "pages": "11121-11128",
+      "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+      "isbn": "",
+      "issn": "2374-3468",
+      "url": "https://doi.org/10.1609/aaai.v37i9.26317",
+      "citation_key": "Zeng2023transformers",
+      "bibtex": "@article{Zeng2023transformers,\n  author  = {Zeng, Ailing and Chen, Muxi and Zhang, Lei and Xu, Qiang},\n  title   = {Are Transformers Effective for Time Series Forecasting?},\n  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year    = {2023},\n  volume  = {37},\n  number  = {9},\n  pages   = {11121--11128},\n  doi     = {10.1609/aaai.v37i9.26317},\n  issn    = {2374-3468}\n}"
+    },
+    {
+      "type": "doi",
+      "entry_type": "article",
+      "doi": "10.1609/aaai.v35i12.17325",
+      "title": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting",
+      "authors": "Zhou, Haoyi and Zhang, Shanghang and Peng, Jieqi and Zhang, Shuai and Li, Jianxin and Xiong, Hui and Zhang, Wancai",
+      "editors": "",
+      "year": "2021",
+      "journal": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "volume": "35",
+      "issue": "12",
+      "pages": "11106-11115",
+      "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+      "isbn": "",
+      "issn": "2374-3468",
+      "url": "https://doi.org/10.1609/aaai.v35i12.17325",
+      "citation_key": "Zhou2021informer",
+      "bibtex": "@article{Zhou2021informer,\n  author  = {Zhou, Haoyi and Zhang, Shanghang and Peng, Jieqi and Zhang, Shuai and Li, Jianxin and Xiong, Hui and Zhang, Wancai},\n  title   = {Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting},\n  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year    = {2021},\n  volume  = {35},\n  number  = {12},\n  pages   = {11106--11115},\n  doi     = {10.1609/aaai.v35i12.17325},\n  issn    = {2374-3468}\n}"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "language": "vi",
+  "mode": "deep",
+  "equationsAndInlineMath": 245,
+  "headings": 121,
+  "slideHeadings": [
+    {
+      "id": "muc-50",
+      "level": 2,
+      "text": "Slide 1 · Dự báo chuỗi thời gian dài hạn"
+    },
+    {
+      "id": "muc-54",
+      "level": 2,
+      "text": "Slide 2 · Thành viên nhóm"
+    },
+    {
+      "id": "muc-58",
+      "level": 2,
+      "text": "Slide 3 · Bài toán dự báo chuỗi thời gian dài hạn"
+    },
+    {
+      "id": "muc-62",
+      "level": 2,
+      "text": "Slide 4 · Đầu vào và đầu ra của một dự báo"
+    },
+    {
+      "id": "muc-66",
+      "level": 2,
+      "text": "Slide 5 · Ba kiến trúc của họ LTSF-Linear"
+    },
+    {
+      "id": "muc-70",
+      "level": 2,
+      "text": "Slide 6 · Các mô hình đối chứng trong bài báo"
+    },
+    {
+      "id": "muc-74",
+      "level": 2,
+      "text": "Slide 7 · Quy mô và đặc điểm của chín bộ dữ liệu"
+    },
+    {
+      "id": "muc-78",
+      "level": 2,
+      "text": "Slide 8 · Quy trình đánh giá và ý nghĩa của sai số"
+    },
+    {
+      "id": "muc-82",
+      "level": 2,
+      "text": "Slide 9 · Kết quả so sánh các phương pháp trong bài báo"
+    },
+    {
+      "id": "muc-86",
+      "level": 2,
+      "text": "Slide 10 · Nhìn lại nhiều ngày hơn có giúp dự báo điện tốt hơn?"
+    }
+  ],
+  "bytes": 7617076,
+  "networkDependencies": 0,
+  "embeddedImages": 8,
+  "renderer": "Localized equivalent using installed marked + KaTeX; native details; no JavaScript required"
+}

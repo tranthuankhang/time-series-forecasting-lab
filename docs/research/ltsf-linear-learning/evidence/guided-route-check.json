@@ -1,0 +1,306 @@
+{
+  "orientation": [
+    {
+      "id": "paper-abstract",
+      "hash": "#paper-abstract",
+      "targetExists": true,
+      "sourceLabel": true,
+      "pass": true
+    },
+    {
+      "id": "paper-conclusion",
+      "hash": "#paper-conclusion",
+      "targetExists": true,
+      "sourceLabel": true,
+      "pass": true
+    },
+    {
+      "id": "paper-quantitative",
+      "hash": "#paper-quantitative",
+      "targetExists": true,
+      "sourceLabel": true,
+      "pass": true
+    },
+    {
+      "id": "paper-long-input",
+      "hash": "#paper-long-input",
+      "targetExists": true,
+      "sourceLabel": true,
+      "pass": true
+    },
+    {
+      "id": "paper-introduction",
+      "hash": "#paper-introduction",
+      "targetExists": true,
+      "sourceLabel": true,
+      "pass": true
+    }
+  ],
+  "deep": [
+    {
+      "id": "paper-abstract",
+      "hash": "#paper-abstract",
+      "heading": "Abstract — Tóm tắt",
+      "pass": true
+    },
+    {
+      "id": "paper-introduction",
+      "hash": "#paper-introduction",
+      "heading": "Introduction — Mở đầu: từ thành công kiến trúc đến câu hỏi kiểm chứng",
+      "pass": true
+    },
+    {
+      "id": "paper-preliminaries",
+      "hash": "#paper-preliminaries",
+      "heading": "Preliminaries: TSF Problem Formulation — Kiến thức chuẩn bị: phát biểu bài toán dự báo",
+      "pass": true
+    },
+    {
+      "id": "paper-transformers",
+      "hash": "#paper-transformers",
+      "heading": "Transformer-Based LTSF Solutions — Các giải pháp LTSF dựa trên Transformer",
+      "pass": true
+    },
+    {
+      "id": "paper-baseline",
+      "hash": "#paper-baseline",
+      "heading": "An Embarrassingly Simple Baseline for LTSF — Một đối chứng đơn giản đến bất ngờ cho LTSF",
+      "pass": true
+    },
+    {
+      "id": "paper-experiments",
+      "hash": "#paper-experiments",
+      "heading": "Experiments — Thực nghiệm",
+      "pass": true
+    },
+    {
+      "id": "paper-settings",
+      "hash": "#paper-settings",
+      "heading": "Experimental Settings — Thiết lập thực nghiệm",
+      "pass": true
+    },
+    {
+      "id": "paper-comparison",
+      "hash": "#paper-comparison",
+      "heading": "Comparison with Transformers — So sánh với Transformer",
+      "pass": true
+    },
+    {
+      "id": "paper-analyses",
+      "hash": "#paper-analyses",
+      "heading": "More Analyses on Transformer-Based Solutions — Phân tích sâu các giải pháp Transformer",
+      "pass": true
+    },
+    {
+      "id": "paper-conclusion",
+      "hash": "#paper-conclusion",
+      "heading": "Conclusion and Future Work — Kết luận và hướng tiếp theo",
+      "pass": true
+    },
+    {
+      "id": "paper-acknowledgments",
+      "hash": "#paper-acknowledgments",
+      "heading": "Acknowledgments — Lời cảm ơn",
+      "pass": true
+    },
+    {
+      "id": "paper-references",
+      "hash": "#paper-references",
+      "heading": "References — Tài liệu tham khảo",
+      "pass": true
+    },
+    {
+      "id": "app-a",
+      "hash": "#app-a",
+      "heading": "A. Related Work: Non-Transformer-Based TSF Solutions — Công trình liên quan: Các cách dự báo không dùng Transformer",
+      "pass": true
+    },
+    {
+      "id": "app-b",
+      "hash": "#app-b",
+      "heading": "B. Experimental Details — Chi tiết thực nghiệm",
+      "pass": true
+    },
+    {
+      "id": "app-b1",
+      "hash": "#app-b1",
+      "heading": "B.1. Data Descriptions — Mô tả dữ liệu",
+      "pass": true
+    },
+    {
+      "id": "app-b2",
+      "hash": "#app-b2",
+      "heading": "B.2. Implementation Details — Chi tiết triển khai",
+      "pass": true
+    },
+    {
+      "id": "app-c",
+      "hash": "#app-c",
+      "heading": "C. Additional Comparison with Transformers — So sánh bổ sung với Transformer",
+      "pass": true
+    },
+    {
+      "id": "app-c1",
+      "hash": "#app-c1",
+      "heading": "C.1. Comparison of Univariate Forecasting — So sánh dự báo đơn biến",
+      "pass": true
+    },
+    {
+      "id": "app-c2",
+      "hash": "#app-c2",
+      "heading": "C.2. Comparison under Different Look-back Windows — So sánh với các cửa sổ lịch sử khác nhau",
+      "pass": true
+    },
+    {
+      "id": "app-d",
+      "hash": "#app-d",
+      "heading": "D. Ablation study on the LTSF-Linear — Phân tích bóc tách họ LTSF-Linear",
+      "pass": true
+    },
+    {
+      "id": "app-d1",
+      "hash": "#app-d1",
+      "heading": "D.1. Motivation of NLinear — Động cơ của NLinear",
+      "pass": true
+    },
+    {
+      "id": "app-d2",
+      "hash": "#app-d2",
+      "heading": "D.2. The Features of LTSF-Linear — Các đặc tính của LTSF-Linear",
+      "pass": true
+    },
+    {
+      "id": "app-d3",
+      "hash": "#app-d3",
+      "heading": "D.3. Interpretability of LTSF-Linear — Khả năng diễn giải của LTSF-Linear",
+      "pass": true
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "slideHash": "#slide-1",
+      "sourceHash": "#paper-abstract",
+      "target": "paper-abstract",
+      "pass": true
+    },
+    {
+      "slide": 2,
+      "slideHash": "#slide-2",
+      "sourceHash": "#paper-title-context",
+      "target": "paper-title-context",
+      "pass": true
+    },
+    {
+      "slide": 3,
+      "slideHash": "#slide-3",
+      "sourceHash": "#paper-intro-dms",
+      "target": "paper-intro-dms",
+      "pass": true
+    },
+    {
+      "slide": 4,
+      "slideHash": "#slide-4",
+      "sourceHash": "#paper-preliminaries",
+      "target": "paper-preliminaries",
+      "pass": true
+    },
+    {
+      "slide": 5,
+      "slideHash": "#slide-5",
+      "sourceHash": "#paper-linear",
+      "target": "paper-linear",
+      "pass": true
+    },
+    {
+      "slide": 6,
+      "slideHash": "#slide-6",
+      "sourceHash": "#paper-transformers",
+      "target": "paper-transformers",
+      "pass": true
+    },
+    {
+      "slide": 7,
+      "slideHash": "#slide-7",
+      "sourceHash": "#paper-dataset",
+      "target": "paper-dataset",
+      "pass": true
+    },
+    {
+      "slide": 8,
+      "slideHash": "#slide-8",
+      "sourceHash": "#paper-metrics",
+      "target": "paper-metrics",
+      "pass": true
+    },
+    {
+      "slide": 9,
+      "slideHash": "#slide-9",
+      "sourceHash": "#paper-quantitative",
+      "target": "paper-quantitative",
+      "pass": true
+    },
+    {
+      "slide": 10,
+      "slideHash": "#slide-10",
+      "sourceHash": "#paper-long-input",
+      "target": "paper-long-input",
+      "pass": true
+    }
+  ],
+  "pdfs": [
+    {
+      "id": "paper-abstract",
+      "page": 1,
+      "expected": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "opened": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "pass": true
+    },
+    {
+      "id": "paper-quantitative",
+      "page": 4,
+      "expected": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+      "opened": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+      "pass": true
+    },
+    {
+      "id": "app-d3",
+      "page": 13,
+      "expected": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+      "opened": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+      "pass": true
+    }
+  ],
+  "support": [
+    {
+      "id": "luot-1",
+      "label": "Lượt 1",
+      "text": "Lượt 1: Đọc định hướng — lộ trình, không phải mục của paper",
+      "pdfHidden": true,
+      "pass": true
+    },
+    {
+      "id": "lo-trinh-slide",
+      "label": "Luyện thuyết trình",
+      "text": "Luyện thuyết trình slide 1–10 — phần hỗ trợ",
+      "pdfHidden": true,
+      "pass": true
+    },
+    {
+      "id": "doi-chieu",
+      "label": "Đối chiếu",
+      "text": "Đối chiếu nguồn và số liệu — phần hỗ trợ",
+      "pdfHidden": true,
+      "pass": true
+    }
+  ],
+  "callouts": {
+    "count": 11,
+    "allStatic": true
+  },
+  "networkRequests": [],
+  "pageErrors": [],
+  "offline": true,
+  "pdfScope": "Actual opened local file and requested #page fragment, not visual confirmation of PDF viewer zoom.",
+  "status": "pass"
+}

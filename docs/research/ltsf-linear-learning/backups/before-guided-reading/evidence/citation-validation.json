@@ -1,0 +1,42 @@
+{
+  "filepath": "docs/research/ltsf-linear-learning/references.bib",
+  "total_entries": 8,
+  "valid_entries": 8,
+  "errors": [],
+  "warnings": [
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry vaswani2017attention: Missing recommended field \"pages\"",
+      "entry": "vaswani2017attention"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry liu2022pyraformer: Missing recommended field \"pages\"",
+      "entry": "liu2022pyraformer"
+    }
+  ],
+  "duplicates": [
+    {
+      "type": "similar_title",
+      "entries": [
+        "zeng2023ltsf",
+        "zeng2022arxivv3"
+      ],
+      "severity": "medium",
+      "message": "Possible duplicate: \"zeng2023ltsf\" and \"zeng2022arxivv3\" have identical titles"
+    }
+  ],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}

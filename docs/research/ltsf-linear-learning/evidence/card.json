@@ -1,0 +1,308 @@
+{
+  "paper": "paper-pages.md",
+  "title": "Are Transformers Effective for Time Series Forecasting?",
+  "claims": [
+    {
+      "id": "method-shared",
+      "kind": "method",
+      "claim": "LTSF-Linear chia sẻ trọng số giữa các biến và không mô hình hóa tương quan không gian.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Note that LTSF-Linear shares weights across different vari-\nates and does not model any spatial correlations.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "method-DLinear",
+      "kind": "method",
+      "claim": "DLinear tách trend bằng moving average, lấy remainder rồi dùng hai lớp tuyến tính và cộng dự báo.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "It first decomposes a raw data input into a\ntrend component by a moving average kernel and a re-\nmainder (seasonal) component. Then, two one-layer lin-\near layers are applied to each component, and we sum up\nthe two features to get the final prediction.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "method-NLinear",
+      "kind": "method",
+      "claim": "NLinear trừ giá trị cuối chuỗi trước lớp tuyến tính và cộng lại trước dự báo cuối.",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "first subtracts the input by the last value of the se-\nquence. Then, the input goes through a linear layer, and\nthe subtracted part is added back before making the final\nprediction.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-baselines",
+      "kind": "design",
+      "claim": "Bài so sánh bốn phương pháp Transformer gồm FEDformer bản Fourier, Autoformer, Informer và Pyraformer.",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "We\ninclude\nfour\nrecent\nTransformer-based methods: FEDformer (Fourier) (Zhou\net al. 2022), Autoformer (Xu et al. 2021), Informer (Zhou\net al. 2021), Pyraformer (Liu et al. 2021a).",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-Repeat",
+      "kind": "method",
+      "claim": "Closest Repeat lặp giá trị cuối của cửa sổ nhìn lại.",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Closest Repeat (Repeat),\nwhich repeats the last value in the look-back window.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-table-source",
+      "kind": "design",
+      "claim": "Các cột có dấu sao do nhóm tác giả triển khai; kết quả còn lại lấy từ FEDformer.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "- Methods* are implemented by us; Other results are from FEDformer (Zhou et al. 2022).",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-horizons",
+      "kind": "design",
+      "claim": "ILI có các horizon 24, 36, 48, 60; các bộ còn lại có 96, 192, 336, 720.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "ILI dataset is\nwith forecasting horizon T ∈{24, 36, 48, 60}. For the others, T ∈{96, 192, 336, 720}.",
+          "numbers": [
+            "24",
+            "36",
+            "48",
+            "60",
+            "96",
+            "192",
+            "336",
+            "720"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "result-traffic",
+      "kind": "result",
+      "claim": "Trên Traffic horizon 96, ba mô hình tuyến tính đều có MSE 0.410; FEDformer có MSE 0.587.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "96\n30% 0.410 0.282\n0.410 0.279 0.410\n0.282\n0.587\n0.366\n0.613\n0.388 0.719 0.391 2.085 0.468 2.723 1.079\n",
+          "numbers": [
+            "96",
+            "0.410",
+            "0.587"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "derived-traffic-reduction",
+      "kind": "result",
+      "claim": "Mức giảm MSE tương đối của họ tuyến tính so với FEDformer trên Traffic là 0.30153 (phần của một đơn vị; tự tính từ số in).",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "96\n30% 0.410 0.282\n0.410 0.279 0.410\n0.282\n0.587\n0.366\n0.613\n0.388 0.719 0.391 2.085 0.468 2.723 1.079\n",
+          "numbers": [
+            "0.410",
+            "0.587"
+          ]
+        }
+      ],
+      "derived_numbers": [
+        {
+          "value": "0.30153",
+          "from": "(0.587 - 0.410) / 0.587"
+        }
+      ]
+    },
+    {
+      "id": "result-exchange",
+      "kind": "result",
+      "claim": "Trên Exchange-Rate horizon 720, DLinear có MSE 0.643, FEDformer 1.195 và Repeat 0.823.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "720\n46% 0.964 0.750\n1.033 0.780 0.643\n0.601\n1.195\n0.841\n1.447\n0.941 2.478 1.310 1.943 1.206 0.823 0.681\n",
+          "numbers": [
+            "720",
+            "0.643",
+            "1.195",
+            "0.823"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "derived-exchange-reduction",
+      "kind": "result",
+      "claim": "Mức giảm MSE tương đối của DLinear so với FEDformer trên Exchange-Rate là 0.46192 (phần của một đơn vị; tự tính từ số in).",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "720\n46% 0.964 0.750\n1.033 0.780 0.643\n0.601\n1.195\n0.841\n1.447\n0.941 2.478 1.310 1.943 1.206 0.823 0.681\n",
+          "numbers": [
+            "0.643",
+            "1.195"
+          ]
+        }
+      ],
+      "derived_numbers": [
+        {
+          "value": "0.46192",
+          "from": "(1.195 - 0.643) / 1.195"
+        }
+      ]
+    },
+    {
+      "id": "result-ILI-exception",
+      "kind": "result",
+      "claim": "Trên ILI horizon 24, NLinear có MSE 1.683 và Pyraformer có MSE 1.420; Pyraformer thấp hơn.",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "24\n48% 1.947 0.985\n1.683 0.858 2.215\n1.081\n3.228\n1.260\n3.483\n1.287 5.764 1.677 1.420 2.012 6.587 1.701\n",
+          "numbers": [
+            "24",
+            "1.683",
+            "1.420"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "result-fig4-protocol",
+      "kind": "design",
+      "claim": "Hình 4 dùng horizon cố định 720 trên Electricity; trục ngang là look-back, trục dọc là MSE.",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Figure 4: The MSE results (Y-axis) of models with different\nlook-back window sizes (X-axis) of long-term forecasting\n(T=720) on Electricity.",
+          "numbers": [
+            "4",
+            "720"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "result-fig3-caption",
+      "kind": "design",
+      "claim": "Chú thích Hình 3 ghi look-back 96 và horizon 192 trên Electricity.",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Figure 3: Illustration of the long-term forecasting outputs\n(Y-axis) of five models with an input length L=96 and output\nlength T=192 (X-axis) on Electricity.",
+          "numbers": [
+            "3",
+            "96",
+            "192"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "result-fig3-body",
+      "kind": "limitation",
+      "claim": "Lời văn mô tả Hình 3 lại ghi horizon 336, khác với chú thích.",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "output horizon is 336 steps, Transformers fail to capture the\nscale and bias of the future data .",
+          "numbers": [
+            "3",
+            "336"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-shuffle",
+      "kind": "design",
+      "claim": "Thử nghiệm xáo trộn có Shuf. toàn chuỗi và Half-Ex. đổi hai nửa; tác giả chạy năm lần.",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Table 5: The MSE comparisons of models when shuffling the raw input sequence. Shuf. randomly shuffles the input sequence.\nHalf-EX. randomly exchanges the first half of the input sequences with the second half. We run five times.",
+          "numbers": [
+            "5"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "result-short-training",
+      "kind": "limitation",
+      "claim": "Thử nghiệm giảm dữ liệu huấn luyện không cho phép kết luận nên dùng ít dữ liệu hơn.",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "While we cannot conclude that we\nshould use fewer data for training, it demonstrates that the\ntraining data scale is not the limiting reason.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "design-efficiency",
+      "kind": "design",
+      "claim": "Bảng 8 đo hiệu quả trên Electricity với look-back 96, horizon 720; thời gian suy luận trung bình năm lần.",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Transformers under L=96 and T=720 on the Electricity.\nMACs are the number of multiply-accumulate operations.\nThe inference time averages 5 runs.",
+          "numbers": [
+            "8",
+            "96",
+            "720",
+            "5"
+          ]
+        }
+      ],
+      "derived_numbers": []
+    },
+    {
+      "id": "limitation-capacity",
+      "kind": "limitation",
+      "claim": "Tác giả thừa nhận LTSF-Linear có dung lượng mô hình hạn chế và chỉ là baseline đơn giản cạnh tranh.",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Future work. LTSF-Linear has a limited model capacity,\nand it merely serves a simple yet competitive baseline with\nstrong interpretability for future research.",
+          "numbers": []
+        }
+      ],
+      "derived_numbers": []
+    }
+  ]
+}

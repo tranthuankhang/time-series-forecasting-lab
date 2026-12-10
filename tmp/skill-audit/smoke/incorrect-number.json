@@ -1,0 +1,1 @@
+{"paper": "paper.md", "title": "Synthetic fixture", "claims": [{"id": "c1", "kind": "result", "claim": "Synthetic experiment reduced MSE from 0.5 to 0.2.", "evidence": [{"page": 1, "quote": "Synthetic experiment reduced MSE from 0.5 to 0.4.", "numbers": ["0.5", "0.2"]}], "derived_numbers": []}]}

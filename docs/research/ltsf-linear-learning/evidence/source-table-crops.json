@@ -1,0 +1,89 @@
+{
+  "pdfSha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+  "crops": [
+    {
+      "table": 1,
+      "page": 4,
+      "rect": [
+        50,
+        50,
+        562,
+        127
+      ],
+      "file": "assets\\paper-table-1.png",
+      "text": "Datasets\nETTh1&ETTh2\nETTm1 &ETTm2\nTraffic\nElectricity\nExchange-Rate\nWeather\nILI\nVariates\n7\n7\n862\n321\n8\n21\n7\nTimesteps\n17,420\n69,680\n17,544\n26,304\n7,588\n52,696\n966\nGranularity\n1hour\n5min\n1hour\n1hour\n1day\n10min\n1week\nTable 1: The statistics of the nine popular datasets for the LTSF problem.\n"
+    },
+    {
+      "table": 3,
+      "page": 5,
+      "rect": [
+        316,
+        615,
+        562,
+        684
+      ],
+      "file": "assets\\paper-table-3.png",
+      "text": "Methods\nFEDformer\nAutoformer\nInput\nClose\nFar\nClose\nFar\nElectricity\n0.251\n0.265\n0.255\n0.287\nTraffic\n0.631\n0.645\n0.677\n0.675\nTable 3: The MSE comparisons of different input sequences.\n"
+    },
+    {
+      "table": 4,
+      "page": 6,
+      "rect": [
+        50,
+        560,
+        297,
+        684
+      ],
+      "file": "assets\\paper-table-4.png",
+      "text": "Methods\nInformer\nAtt.-Linear\nEmbed + Linear\nLinear\nExchange\n96\n0.847\n1.003\n0.173\n0.084\n192\n1.204\n0.979\n0.443\n0.155\n336\n1.672\n1.498\n1.288\n0.301\n720\n2.478\n2.102\n2.026\n0.763\nETTh1\n96\n0.865\n0.613\n0.454\n0.400\n192\n1.008\n0.759\n0.686\n0.438\n336\n1.107\n0.921\n0.821\n0.479\n720\n1.181\n0.902\n1.051\n0.515\nTable 4: The MSE comparisons of gradually transforming\nInformer to a Linear from the left to right columns.\n"
+    },
+    {
+      "table": 5,
+      "page": 7,
+      "rect": [
+        50,
+        51,
+        562,
+        202
+      ],
+      "file": "assets\\paper-table-5.png",
+      "text": "Methods\nLinear\nFEDformer\nAutoformer\nInformer\nPredict Length\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nExchange\n96\n0.080\n0.133\n0.169\n0.161\n0.160\n0.162\n0.152\n0.158\n0.160\n0.952\n1.004\n0.959\n192\n0.162\n0.208\n0.243\n0.274\n0.275\n0.275\n0.278\n0.271\n0.277\n1.012\n1.023\n1.014\n336\n0.286\n0.320\n0.345\n0.439\n0.439\n0.439\n0.435\n0.430\n0.435\n1.177\n1.181\n1.177\n720\n0.806\n0.819\n0.836\n1.122\n1.122\n1.122\n1.113\n1.113\n1.113\n1.198\n1.210\n1.196\nAverage Drop\nN/A\n27.26%\n46.81%\nN/A\n-0.09%\n0.20%\nN/A\n0.09%\n1.12%\nN/A\n-0.12%\n-0.18%\nETTh1\n96\n0.395\n0.824\n0.431\n0.376\n0.753\n0.405\n0.455\n0.838\n0.458\n0.974\n0.971\n0.971\n192\n0.447\n0.824\n0.471\n0.419\n0.730\n0.436\n0.486\n0.774\n0.491\n1.233\n1.232\n1.231\n336\n0.490\n0.825\n0.505\n0.447\n0.736\n0.453\n0.496\n0.752\n0.497\n1.693\n1.693\n1.691\n720\n0.520\n0.846\n0.528\n0.468\n0.720\n0.470\n0.525\n0.696\n0.524\n2.720\n2.716\n2.715\nAverage Drop\nN/A\n81.06%\n4.78%\nN/A\n73.28%\n3.44%\nN/A\n56.91%\n0.46%\nN/A\n1.98%\n0.18%\nTable 5: The MSE comparisons of models when shuffling the raw input sequence. Shuf. randomly shuffles the input sequence.\nHalf-EX. randomly exchanges the first half of the input sequences with the second half. We run five times.\n"
+    },
+    {
+      "table": 6,
+      "page": 7,
+      "rect": [
+        50,
+        216,
+        297,
+        403
+      ],
+      "file": "assets\\paper-table-6.png",
+      "text": "Methods\nEmbedding\nTraffic\n96\n192\n336\n720\nFEDformer\nAll\n0.597\n0.606\n0.627\n0.649\nwo/Pos.\n0.587\n0.604\n0.621\n0.626\nwo/Temp.\n0.613\n0.623\n0.650\n0.677\nwo/Pos.-Temp.\n0.613\n0.622\n0.648\n0.663\nAutoformer\nAll\n0.629\n0.647\n0.676\n0.638\nwo/Pos.\n0.613\n0.616\n0.622\n0.660\nwo/Temp.\n0.681\n0.665\n0.908\n0.769\nwo/Pos.-Temp.\n0.672\n0.811\n1.133\n1.300\nInformer\nAll\n0.719\n0.696\n0.777\n0.864\nwo/Pos.\n1.035\n1.186\n1.307\n1.472\nwo/Temp.\n0.754\n0.780\n0.903\n1.259\nwo/Pos.-Temp.\n1.038\n1.351\n1.491\n1.512\nTable 6: The MSE comparisons of different embedding\nstrategies on Transformer-based methods with look-back\nwindow size 96 and forecasting lengths {96, 192, 336, 720}.\n"
+    },
+    {
+      "table": 7,
+      "page": 7,
+      "rect": [
+        50,
+        507,
+        297,
+        596
+      ],
+      "file": "assets\\paper-table-7.png",
+      "text": "Methods\nFEDformer\nAutoformer\nDataset\nOri.\nShort\nOri.\nShort\n96\n0.587\n0.568\n0.613\n0.594\n192\n0.604\n0.584\n0.616\n0.621\n336\n0.621\n0.601\n0.622\n0.621\n720\n0.626\n0.608\n0.660\n0.650\nTable 7: The MSE comparisons of two training data sizes.\n"
+    },
+    {
+      "table": 8,
+      "page": 7,
+      "rect": [
+        316,
+        284,
+        562,
+        429
+      ],
+      "file": "assets\\paper-table-8.png",
+      "text": "Method\nMACs\nParameter\nTime\nMemory\nDLinear\n0.04G\n139.7K\n0.4ms\n687MiB\nTransformer×\n4.03G\n13.61M\n26.8ms\n6091MiB\nInformer\n3.93G\n14.39M\n49.3ms\n3869MiB\nAutoformer\n4.41G\n14.91M\n164.1ms\n7607MiB\nPyraformer\n0.80G\n241.4M\n3.4ms\n7017MiB\nFEDformer\n4.41G\n20.68M\n40.5ms\n4143MiB\n× the same one-step decoder.\nTable 8: Comparison of practical efficiency of LTSF-\nTransformers under L=96 and T=720 on the Electricity.\nMACs are the number of multiply-accumulate operations.\nThe inference time averages 5 runs.\n"
+    }
+  ]
+}

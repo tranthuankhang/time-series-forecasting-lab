@@ -1,0 +1,81 @@
+{
+  "lang": "vi",
+  "title": "Hiểu toàn bài LTSF-Linear — đọc sâu và luyện nói",
+  "images": [
+    {
+      "alt": "Hình dự án: một cửa sổ ETTh2, đường lịch sử và nhãn tương lai",
+      "loaded": true
+    },
+    {
+      "alt": "Hình 1 gốc: các bước của những kiến trúc dự báo Transformer",
+      "loaded": true
+    },
+    {
+      "alt": "Hình 2 gốc: mọi điểm lịch sử nối đến các điểm dự báo",
+      "loaded": true
+    },
+    {
+      "alt": "Hình 3 gốc: một ví dụ Electricity và các đường dự báo",
+      "loaded": true
+    },
+    {
+      "alt": "Hình 4 gốc: MSE theo look-back trên Electricity với T cố định 720",
+      "loaded": true
+    },
+    {
+      "alt": "Nguồn bổ sung v3: Bảng9 đơn biến và Hình5 phân phối train/test",
+      "loaded": true
+    },
+    {
+      "alt": "Nguồn bổ sung v3: Hình6, MSE theo L cho từng dataset và horizon",
+      "loaded": true
+    },
+    {
+      "alt": "Nguồn bổ sung v3: Hình7, trọng số nhánh trend và remainder",
+      "loaded": true
+    }
+  ],
+  "math": 245,
+  "mathErrors": 0,
+  "missingAnchors": [],
+  "summaryCount": 13,
+  "sizes": [
+    {
+      "viewport": 320,
+      "scrollWidth": 320,
+      "overflowElements": [],
+      "equations": 40,
+      "detailsClosed": 0
+    },
+    {
+      "viewport": 360,
+      "scrollWidth": 360,
+      "overflowElements": [],
+      "equations": 40,
+      "detailsClosed": 0
+    },
+    {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "overflowElements": [],
+      "equations": 40,
+      "detailsClosed": 0
+    },
+    {
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "overflowElements": [],
+      "equations": 40,
+      "detailsClosed": 0
+    }
+  ],
+  "mouseOpened": true,
+  "keyboardClosed": true,
+  "keyboardOpened": true,
+  "networkRequests": [],
+  "pageErrors": [],
+  "offline": true,
+  "javaScriptEnabled": false,
+  "browser": "Chrome headless, Playwright",
+  "status": "pass"
+}

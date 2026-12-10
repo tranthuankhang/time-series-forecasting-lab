@@ -1,0 +1,12 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "PASS",
+  "file": "tmp\\arxiv\\2205.13504v3\\arxiv-v3.pdf",
+  "sha256": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+  "declared_page_count": 15,
+  "enumerated_page_count": 15,
+  "reader_page_count": 15,
+  "warnings": [],
+  "generated_at": "2026-12-10T07:53:21.882612+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

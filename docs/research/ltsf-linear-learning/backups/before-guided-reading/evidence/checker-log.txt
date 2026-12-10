@@ -1,0 +1,23 @@
+verified       method-shared
+verified       method-DLinear
+verified       method-NLinear
+verified       design-baselines
+verified       design-Repeat
+verified       design-table-source
+verified       design-horizons  [check the PDF: conversion graded unknown]
+verified       result-traffic  [check the PDF: conversion graded unknown]
+verified       derived-traffic-reduction  [check the PDF: conversion graded unknown]
+verified       result-exchange  [check the PDF: conversion graded unknown]
+verified       derived-exchange-reduction  [check the PDF: conversion graded unknown]
+verified       result-ILI-exception  [check the PDF: conversion graded unknown]
+verified       result-fig4-protocol  [check the PDF: conversion graded unknown]
+verified       result-fig3-caption  [check the PDF: conversion graded unknown]
+verified       result-fig3-body  [check the PDF: conversion graded unknown]
+verified       design-shuffle
+verified       result-short-training
+verified       design-efficiency  [check the PDF: conversion graded unknown]
+verified       limitation-capacity
+review packet -> docs\research\ltsf-linear-learning\evidence\review-packet.md
+review pending: a second reviewer must check that each number belongs to its claim
+
+Exit code: 0

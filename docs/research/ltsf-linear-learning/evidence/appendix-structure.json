@@ -1,0 +1,344 @@
+{
+  "source": {
+    "version": "arXiv:2205.13504v3, 17 August 2022",
+    "pdf": "tmp/arxiv/2205.13504v3/arxiv-v3.pdf",
+    "tex": "tmp/arxiv/2205.13504v3/section/supp.tex",
+    "sha256": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+    "pages": 15,
+    "pageConvention": "Physical PDF pages, 1-based; not AAAI page numbers",
+    "boundary": "Supplementary version distinct from the project's 8-page AAAI2023 PDF",
+    "headingVerification": "Compared rendered PDF pages9–11, text spans and LaTeX section/subsection declarations; lettering/numbering comes from PDF, not newly assigned",
+    "headingFont": "NimbusRomNo9L-Medi; top-level11.96pt, subsection10.96pt",
+    "openingConvention": "Exact opening4–8words after heading with PDF linebreaks and soft line-end hyphenation normalized. Container B/D have no own paragraph: opening explicitly points to first descendant, never invented text."
+  },
+  "items": [
+    {
+      "id": "app-a",
+      "number": "A.",
+      "parent": null,
+      "original": "A. Related Work: Non-Transformer-Based TSF Solutions",
+      "Vietnamese": "A. Công trình liên quan: Các cách dự báo không dùng Transformer",
+      "pagePhysical": 9,
+      "contentPages": [
+        9
+      ],
+      "opening": "As a long-standing problem with a",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Phần chính chủ động tập trung Transformer để kiểm tra đối chứng DMS; mục A đưa lại bối cảnh các họ dự báo đã bị lược vì giới hạn trang. Nó giúp đọc đúng điều tác giả đang so sánh, thay vì tưởng dự báo chuỗi thời gian bắt đầu từ Transformer.",
+        "before": "Sau kết luận bài chính về vai trò của baseline tuyến tính, cần biết các lựa chọn truyền thống học điều gì và chiến lược đầu ra của chúng khác nhau ra sao.",
+        "explanation": "ARIMA, làm trơn mũ và mô hình cấu trúc đưa giả định về động lực chuỗi; GBRT học từ đặc trưng thiết kế; RNN lưu lịch sử trong trạng thái còn CNN dùng bộ lọc cục bộ. Đây là phân loại cơ chế, không phải bảng thí nghiệm chứng minh một họ luôn hơn họ khác. Đoạn quy RNN thành IMS được đọc trong ngữ cảnh tác giả: RNN cũng có thể được thiết kế đầu ra nhiều bước, nên recursive/direct là lựa chọn dự báo chứ không tên kiến trúc.",
+        "after": "Từ bối cảnh phương pháp, mục B chuyển sang dữ liệu và triển khai cụ thể; câu hỏi tiếp theo là những kết quả đang dựa trên chuỗi nào và cấu hình nào."
+      },
+      "qa": [
+        {
+          "question": "Mục A có chứng minh Linear vượt tất cả ARIMA/RNN/CNN không?",
+          "answer": "Không. Nó mô tả công trình nền; kết quả bảng chính chủ yếu đối chiếu các Transformer được chọn và Repeat. Không có bảng kiểm soát mọi thành viên các họ này ở mục A."
+        },
+        {
+          "question": "Có thể kết luận chỉ cần thấy RNN là biết mô hình dự báo recursive không?",
+          "answer": "Không. Cần xem decoder và mục tiêu huấn luyện. Một kiến trúc dùng recurrent state vẫn có thể xuất đồng thời vector nhiều bước; phát biểu trong mục A không là định lý loại trừ thiết kế đó."
+        }
+      ]
+    },
+    {
+      "id": "app-b",
+      "number": "B.",
+      "parent": null,
+      "original": "B. Experimental Details",
+      "Vietnamese": "B. Chi tiết thực nghiệm",
+      "pagePhysical": 9,
+      "contentPages": [
+        9
+      ],
+      "opening": "We use nine wildly-used datasets",
+      "openingScope": "first descendant B.1; no direct paragraph under B",
+      "narrativeVN": {
+        "whyHere": "Sau danh mục các họ dự báo, tác giả cần làm rõ cơ sở của phép so sánh: đặc trưng dữ liệu và cách hiện thực. Hai câu hỏi này được tách thành B.1 và B.2, không có đoạn lập luận riêng giữa tiêu đề B và B.1.",
+        "before": "Biết cơ chế mô hình mới cho biết thứ có thể học; chưa biết sai số có thể so sánh dưới điều kiện nào.",
+        "explanation": "B.1 định nghĩa đối tượng quan sát, tần suất và nguồn dữ liệu. B.2 ghi nguồn code, kernel làm trơn, cách đếm tham số và look-back mặc định khác nhau giữa hai họ. Đọc hai mục cùng nhau mới tránh nhầm 96 bước luôn bằng 96 giờ hoặc mọi mô hình nhận cùng lượng lịch sử.",
+        "after": "Cấu hình nền đã rõ thì mục C có thể kiểm tra xem kết luận giữ được khi chuyển đơn biến hoặc thay đổi chiều dài lịch sử không."
+      },
+      "qa": [
+        {
+          "question": "B có một đoạn mở đầu riêng cần đọc trước B.1 không?",
+          "answer": "Không. PDF chuyển thẳng từ tiêu đề B. Experimental Details sang B.1. Data Descriptions. Opening trong hồ sơ này trỏ tới đoạn đầu B.1 và được đánh dấu rõ."
+        },
+        {
+          "question": "Vì sao không thể lấy mọi thiết lập ở B áp vào mọi bảng của PDF AAAI?",
+          "answer": "Đây là phụ lục arXiv v3, có bảng và hình khác bản AAAI; từng phép bóc tách còn có thiết lập riêng. Chỉ dùng như nguồn bổ sung có nhãn, kiểm lại bảng hoặc hình đang nói."
+        }
+      ]
+    },
+    {
+      "id": "app-b1",
+      "number": "B.1.",
+      "parent": "app-b",
+      "original": "B.1. Data Descriptions",
+      "Vietnamese": "B.1. Mô tả dữ liệu",
+      "pagePhysical": 9,
+      "contentPages": [
+        9
+      ],
+      "opening": "We use nine wildly-used datasets",
+      "openingScope": "own paragraph; source typo wildly-used preserved",
+      "narrativeVN": {
+        "whyHere": "Muốn hiểu kết quả cần đổi các chỉ số bước thành đại lượng đo trong đời thực. Mục này giải thích chín bộ thực chất gồm bốn biến thể ETT và năm bộ còn lại, chứ không phải chín bài toán có cùng tần suất.",
+        "before": "Bảng thống kê trong bài chính cho kích thước; nó chưa đủ nói mỗi biến là gì và một bước kéo dài bao lâu.",
+        "explanation": "ETTh ghi theo giờ; ETTm ghi mỗi 15 phút; mỗi bộ có 7 biến tải và nhiệt độ của máy biến áp. Traffic đo tỷ lệ chiếm dụng đường theo giờ; Electricity đo điện tiêu thụ của 321 khách hàng; tỷ giá có 8 biến theo ngày; Weather có 21 chỉ báo mỗi 10 phút; ILI theo tuần. Tần suất ETTm 15 phút ở đây mâu thuẫn với 5min trong bảng chính và C.2, vì vậy cần nêu đối chiếu thay vì âm thầm viết lại nguồn. Số mốc là chiều dài chuỗi, không phải số cửa sổ huấn luyện sau khi chọn L, T và cách chia tập.",
+        "after": "Khi đã biết dữ liệu, B.2 trả lời mô hình được chạy với cách cài đặt và lượng lịch sử nào."
+      },
+      "qa": [
+        {
+          "question": "Dự báo 96 bước ở ETTh và ETTm khác nhau bao lâu?",
+          "answer": "ETTh: 96 giờ = 4 ngày. Theo tần suất 15 phút của B.1 và dữ liệu, ETTm: 96×15 phút = 24 giờ = 1 ngày. Cần ghi nguồn 15 phút vì bảng chính in 5min."
+        },
+        {
+          "question": "Có 17.420 mốc thì có 17.420 mẫu học không?",
+          "answer": "Không. Với đoạn liên tục N mốc, stride 1 và nhãn T bước nằm trọn đoạn, số cửa sổ là N−L−T+1 nếu dương. Cách chia tập và cho phép dùng lịch sử sát biên còn ảnh hưởng số mẫu thực tế."
+        }
+      ]
+    },
+    {
+      "id": "app-b2",
+      "number": "B.2.",
+      "parent": "app-b",
+      "original": "B.2. Implementation Details",
+      "Vietnamese": "B.2. Chi tiết triển khai",
+      "pagePhysical": 9,
+      "contentPages": [
+        9
+      ],
+      "opening": "For existing Transformer-based TSF solutions:",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Tên kiến trúc chưa xác định toàn bộ phép thử. Mục B.2 cho biết nguồn hiện thực và lựa chọn cấu hình, giúp nhận ra kết quả không xuất phát từ một bộ code duy nhất được chạy với L giống nhau.",
+        "before": "B.1 cố định đơn vị dữ liệu; còn phải cố định phép xử lý và năng lực mô hình trước khi đọc số lỗi.",
+        "explanation": "Autoformer, Informer và vanilla Transformer lấy triển khai từ công trình Autoformer; FEDformer và Pyraformer từ repo riêng. Kernel DLinear bằng 25, kế thừa Autoformer. Tác giả ghi TL cho Linear/NLinear và 2TL cho DLinear: đây là đếm trọng số bỏ bias; nn.Linear có bias cho số đầy đủ T(L+1) và 2T(L+1). Mặc định L=336 cho tuyến tính và L=96 cho Transformer được tác giả lý giải bằng thiếu khớp với lịch sử ngắn và quá khớp với lịch sử dài. Đó là so các cấu hình do tác giả chọn, không phải kiểm soát cùng lượng thông tin đầu vào.",
+        "after": "Mục C sẽ thay đổi điều kiện bài toán để kiểm tra độ bền của kết luận, đặc biệt ảnh hưởng L vốn không đồng nhất trong phép so sánh chính."
+      },
+      "qa": [
+        {
+          "question": "DLinear có 139.7K tham số ở L=96, T=720 có khớp 2TL không?",
+          "answer": "2TL=138240 chỉ đếm trọng số. Thêm hai bias chiều T được 2×720×97=139680, xấp xỉ 139.7K. Đây là phép đối chiếu code và số học bổ sung; không gán công thức có bias cho nguyên văn tác giả."
+        },
+        {
+          "question": "L=336 và L=96 có nghĩa mọi thử nghiệm đều dùng đúng hai số đó không?",
+          "answer": "Không. B.2 gọi đó là mặc định; các phép sensitivity/ablation thay L và thiết lập riêng phải đọc theo caption, đặc biệt với ILI và phép đo chi phí."
+        }
+      ]
+    },
+    {
+      "id": "app-c",
+      "number": "C.",
+      "parent": null,
+      "original": "C. Additional Comparison with Transformers",
+      "Vietnamese": "C. So sánh bổ sung với Transformer",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        11,
+        12
+      ],
+      "opening": "We further compare LTSF-Linear with",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Kết quả multivariate trong bài chính có thể phụ thuộc cách đặt bài toán và L. Mục C mở rộng theo hai trục: chỉ dự báo một biến, rồi thay lượng lịch sử trên nhiều benchmark.",
+        "before": "Mục B giải thích vì sao các họ nhận L khác nhau. Từ đó nảy sinh nhu cầu xem lợi thế có giữ khi thay điều kiện, thay vì chỉ tin một bảng tổng hợp.",
+        "explanation": "C.1 dùng Bảng 9 cho dự báo đơn biến trên bốn bộ ETT. C.2 dùng Hình 6 để xem xu hướng lỗi theo L ở nhiều bộ và hai độ dài tương lai. Đây là hai câu hỏi khác nhau: giảm số biến đầu ra không đồng nghĩa tăng look-back. Các bảng và hình nổi ở trang 11–12 thuộc lập luận mục C dù vị trí bố cục không sát đoạn giải thích.",
+        "after": "Sau kiểm tra phạm vi lợi thế, mục D quay vào chính LTSF-Linear để giải thích vì sao các biến thể và trọng số có hành vi quan sát được."
+      },
+      "qa": [
+        {
+          "question": "C có cùng Bảng 2 và tám phương pháp như PDF AAAI không?",
+          "answer": "Không. Phụ lục v3 có Bảng 9 đơn biến và thêm đối chứng LogTrans/FEDformer-w; bảng chính v3 cũng khác PDF dự án. Cần giữ nhãn phiên bản khi trích dẫn."
+        },
+        {
+          "question": "Bảng 9 đơn biến có thay được phép đếm 35/36 không?",
+          "answer": "Không. 35/36 là phép đếm riêng Bảng 2 đa biến của PDF AAAI với 9 bộ dữ liệu × 4 horizon. Bảng 9 là tập cấu hình và đối chứng khác."
+        }
+      ]
+    },
+    {
+      "id": "app-c1",
+      "number": "C.1.",
+      "parent": "app-c",
+      "original": "C.1. Comparison of Univariate Forecasting",
+      "Vietnamese": "C.1. So sánh dự báo đơn biến",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        11
+      ],
+      "opening": "We present the univariate forecasting results",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Một mô hình xử lý độc lập kênh có thể hưởng lợi từ cấu trúc bài toán. Tác giả kiểm tra dự báo đơn biến để xem lợi thế còn xuất hiện khi không còn cần dự báo nhiều biến cùng lúc.",
+        "before": "Kết quả chính là multivariate; chuyển sang một chuỗi mục tiêu kiểm tra một phạm vi khác, không tự chứng minh học tương quan chéo là thừa trong mọi dữ liệu.",
+        "explanation": "Bảng 9 ở trang 11 gồm 4 bộ ETT × 4 horizon, với hai metric cho mỗi phương pháp. NLinear thường có lỗi thấp; tác giả liên hệ điều đó với shift trong histogram Hình 5. Cần đọc số thay vì chỉ nhìn chữ đậm: ETTh2, T=96 có NLinear 0.129 nhưng FEDformer-f 0.128; ETTh2, T=720 có NLinear 0.225 nhưng LogTrans 0.218. Có cả trường hợp bằng nhau như ETTm2, T=96 ở mức 0.063. Vì vậy câu mọi cấu hình đều thắng nghiêm ngặt không được bảng này hỗ trợ.",
+        "after": "C.2 giữ cấu trúc dự báo nhưng thay L để trực tiếp trả lời lịch sử dài hơn có được tận dụng không."
+      },
+      "qa": [
+        {
+          "question": "Đơn biến ở đây có nghĩa là chỉ còn một mốc thời gian không?",
+          "answer": "Không. Vẫn có L mốc lịch sử và T mốc tương lai, nhưng chỉ một biến hoặc chuỗi mục tiêu; trục thời gian không bị loại bỏ."
+        },
+        {
+          "question": "NLinear có MSE thấp hơn Linear trên ETTh1 chứng minh phép trừ mốc cuối xử lý mọi shift không?",
+          "answer": "Không. Kết quả phù hợp giả thuyết giảm ảnh hưởng lệch mức ở các bộ được chọn. Shift còn có thể đổi phương sai, quan hệ động lực hoặc biến ngoại sinh mà phép dịch mức không giải quyết."
+        }
+      ]
+    },
+    {
+      "id": "app-c2",
+      "number": "C.2.",
+      "parent": "app-c",
+      "original": "C.2. Comparison under Different Look-back Windows",
+      "Vietnamese": "C.2. So sánh với các cửa sổ lịch sử khác nhau",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        12
+      ],
+      "opening": "In Figure 6, we provide the",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Hình 4 trong thân bài chỉ minh họa một số tình huống. Mục này mở rộng phép thử L trên nhiều benchmark để kiểm tra liệu xu hướng có đặc thù của ví dụ điện không.",
+        "before": "Sau C.1, đã biết lợi thế không chỉ gắn với cùng một dạng đầu ra; nay cần giữ horizon của từng panel và quan sát tác động riêng của look-back.",
+        "explanation": "Hình 6 ở trang 12 có 16 panel: mỗi bộ hai horizon, trục ngang là L và trục dọc là MSE. Tuyến tính thường hưởng lợi từ L dài, nhiều Transformer dao động hoặc xấu đi; tỷ giá là ngoại lệ mà tác giả thừa nhận lịch sử dài không cải thiện rõ. Không đoán tọa độ điểm để tạo số liệu mới. Văn bản ETTm ghi 5 phút trái B.1 ghi 15 phút; ILI liệt kê 7 giá trị L nhưng 8 quy đổi năm, và horizon văn bản 26/208 trái nhãn hình 24/60. Các lỗi này cần được chỉ ra, không dùng làm ví dụ quy đổi.",
+        "after": "Mục D chuyển từ quan sát bên ngoài sang phân tích chính mô hình tuyến tính: shift, đường truyền tín hiệu và đọc trọng số."
+      },
+      "qa": [
+        {
+          "question": "Trong một panel khi đi sang phải, mô hình dự báo xa hơn không?",
+          "answer": "Không. Horizon của panel giữ nguyên; đi sang phải là cấp thêm lịch sử L. Muốn so hai horizon phải chuyển sang panel khác và chú ý trục y có thể khác thang."
+        },
+        {
+          "question": "Tỷ giá không tốt lên với L dài có phủ định toàn bộ họ tuyến tính không?",
+          "answer": "Không. Nó giới hạn nhận định thêm lịch sử luôn tốt. Hiệu quả còn phụ thuộc thông tin dự báo trong chuỗi; học quan hệ thời gian không tạo được tín hiệu tương lai vốn yếu."
+        }
+      ]
+    },
+    {
+      "id": "app-d",
+      "number": "D.",
+      "parent": null,
+      "original": "D. Ablation study on the LTSF-Linear",
+      "Vietnamese": "D. Phân tích bóc tách họ LTSF-Linear",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        11,
+        13
+      ],
+      "opening": "If we normalize the test data",
+      "openingScope": "first descendant D.1; no direct paragraph under D",
+      "narrativeVN": {
+        "whyHere": "Các mục trước hỏi mô hình nào tốt hơn trong điều kiện nào. D quay lại baseline mới để hiểu hành vi: NLinear phản ứng với mức chuỗi, tuyến tính có đường truyền ngắn và trọng số cho thấy những mẫu gì.",
+        "before": "C đã đưa thêm bằng chứng so sánh, nhưng điểm MSE tự nó chưa giải thích được phép trừ mốc hoặc cách các hàng W sử dụng lịch sử.",
+        "explanation": "D.1 giải động cơ NLinear bằng histogram và kết quả; D.2 liệt kê các đặc tính kiến trúc; D.3 trực quan hóa hai nhánh DLinear. Đây không phải một bộ phép thử nhân quả cho mọi thành phần. Phải phân biệt động cơ, tính chất toán của kiến trúc và bằng chứng thực nghiệm, thay vì coi ba thứ tương đương.",
+        "after": "D.3 kết thúc bằng cách đọc trọng số; sau đó quay về giới hạn tổng thể: giải thích một baseline không có nghĩa đóng bài toán dự báo hoặc phủ định mọi Transformer."
+      },
+      "qa": [
+        {
+          "question": "Mọi nội dung dưới nhãn Ablation đều là kiểm soát chỉ thay một biến không?",
+          "answer": "Không. D gồm động cơ chuẩn hóa, danh sách đặc tính và trực quan hóa. Chỉ gọi một phép thử là bóc tách thành phần khi thiết lập thực sự hỗ trợ cách hiểu chỉ thay một thành phần."
+        },
+        {
+          "question": "Vì sao opening của D trùng D.1?",
+          "answer": "PDF không có đoạn riêng giữa tiêu đề D và D.1. Hồ sơ giữ cấu trúc nguồn bằng cách đánh dấu opening thuộc hậu duệ D.1; không tạo một đoạn mở đầu giả."
+        }
+      ]
+    },
+    {
+      "id": "app-d1",
+      "number": "D.1.",
+      "parent": "app-d",
+      "original": "D.1. Motivation of NLinear",
+      "Vietnamese": "D.1. Động cơ của NLinear",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        11
+      ],
+      "opening": "If we normalize the test data",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "NLinear có cùng lớp tuyến tính với Linear nhưng thêm phép trừ và cộng mốc cuối. Tác giả cần giải thích vì sao thao tác này giúp ở một số bộ dữ liệu, trong khi ít tạo khác biệt ở bộ khác.",
+        "before": "Dự báo theo mức tuyệt đối có thể lệch khi trung bình test khác train. Chuẩn hóa bằng thống kê train không bắt buộc trung bình test bằng 0.",
+        "explanation": "NLinear trừ mốc cuối trong mỗi cửa sổ, học độ lệch rồi cộng lại mốc đó. Hình 5 so histogram train/test ở các kênh được chọn: ETTh1, ETTh2 và ILI lệch phân bố rõ hơn Electricity. Bảng 2 và 9 cho bằng chứng sai số đi kèm. Các kết quả phù hợp giả thuyết giảm lệch mức, nhưng không chứng minh shift là nguyên nhân duy nhất. Phép dịch cố định toàn cửa sổ được khử chính xác; thay đổi phương sai hoặc động lực không được loại bỏ bằng đẳng thức đó.",
+        "after": "D.2 chuyển từ lợi ích có điều kiện của NLinear sang các đặc tính kiến trúc chung của cả họ tuyến tính."
+      },
+      "qa": [
+        {
+          "question": "Trừ mốc cuối có thay bước fit StandardScaler trên train không?",
+          "answer": "Không. Scaler dùng thống kê train cố định; NLinear đặt gốc cục bộ riêng cho mỗi cửa sổ rồi phục hồi mức. Đó là hai thao tác khác nhau."
+        },
+        {
+          "question": "Vì sao trung bình test vẫn khác 0 sau chuẩn hóa?",
+          "answer": "Vì dùng mean và std của train: trung bình test sau biến đổi là (mean_test−mean_train)/std_train. Nó chỉ bằng 0 nếu hai trung bình bằng nhau. Fit lại trên test để ép về 0 sẽ sử dụng thông tin tương lai."
+        }
+      ]
+    },
+    {
+      "id": "app-d2",
+      "number": "D.2.",
+      "parent": "app-d",
+      "original": "D.2. The Features of LTSF-Linear",
+      "Vietnamese": "D.2. Các đặc tính của LTSF-Linear",
+      "pagePhysical": 10,
+      "contentPages": [
+        10
+      ],
+      "opening": "Although LTSF-Linear is simple, it has",
+      "openingScope": "own paragraph",
+      "narrativeVN": {
+        "whyHere": "Sau lợi ích riêng của NLinear, tác giả nêu vì sao baseline đơn giản vẫn đáng dùng: đầu ra nhận trực tiếp lịch sử, ít tham số, có thể nhìn trọng số và ít thành phần kiến trúc.",
+        "before": "Số tầng ít không tự động đồng nghĩa với mô hình yếu. Cần xét đường truyền tín hiệu, chi phí và dung lượng cùng với kết quả dự báo.",
+        "explanation": "Đường truyền tín hiệu tối đa O(1) là số cạnh hoặc tầng từ một mốc lịch sử tới đầu ra; nó không tăng theo L. Đây không phải chi phí tính toán O(1): phép chiếu dày cần O(BCTL), DLinear có hai nhánh. Bảng 8 đo hiệu năng thực tế dưới cấu hình và phần cứng cụ thể. Có thể đọc W không đồng nghĩa suy ra quan hệ nhân quả. Nhận định dễ sử dụng của tác giả cũng không loại bỏ việc chọn L, kernel và tham số huấn luyện.",
+        "after": "D.3 minh họa việc đọc trọng số bằng heatmap: xác định trục, màu, nhánh và giới hạn của mẫu quan sát được."
+      },
+      "qa": [
+        {
+          "question": "Đường truyền O(1) có nghĩa dự báo 720 bước nhanh như 1 bước không?",
+          "answer": "Không. Chiều dài một đường không phải tổng số đường phải tính. Ma trận T×L có số phép nhân cộng tăng theo T và L; batch và số kênh còn làm tăng chi phí."
+        },
+        {
+          "question": "Ít tham số hơn có bảo đảm MSE thấp hơn không?",
+          "answer": "Không. Dung lượng nhỏ có thể giảm quá khớp nhưng cũng có thể gây thiếu khớp. MSE cần được đánh giá bằng thực nghiệm; số tham số chỉ là một đặc tính kiến trúc."
+        }
+      ]
+    },
+    {
+      "id": "app-d3",
+      "number": "D.3.",
+      "parent": "app-d",
+      "original": "D.3. Interpretability of LTSF-Linear",
+      "Vietnamese": "D.3. Khả năng diễn giải của LTSF-Linear",
+      "pagePhysical": 10,
+      "contentPages": [
+        10,
+        11,
+        13
+      ],
+      "opening": "Because LTSF-Linear is a set of",
+      "openingScope": "own paragraph; body continues page11; Figure7page13",
+      "narrativeVN": {
+        "whyHere": "Nhận định diễn giải được ở D.2 cần một ví dụ cụ thể. Tác giả dùng trọng số DLinear để chỉ ra những mẫu lặp hoặc sự ưu tiên mốc gần trong lịch sử.",
+        "before": "Công thức cho biết W trộn thời gian; heatmap cho thấy sau huấn luyện những hàng và cột nào có hoa văn lặp hoặc trọng số lớn.",
+        "explanation": "Hình 7 ở trang 13 có trục ngang là vị trí lịch sử L, trục dọc là vị trí đầu ra T, màu là trọng số; hai nhánh remainder và trend đi theo cặp. Tác giả khởi tạo trọng số 1/L để hình mượt, không giữ chúng bằng 1/L suốt huấn luyện. Trend của Exchange-Rate nhấn mạnh mốc gần; Traffic xuất hiện mẫu liên hệ nhịp ngày và tuần. Cần đọc nhãn từng panel: lời văn nói L=96, nhưng hàng ILI ghi In36. Hai nhánh có thể có trọng số khác nhau mà vẫn tạo cùng ánh xạ hiệu dụng; không đọc màu như chứng minh nhân quả hay bảo đảm dự báo đúng.",
+        "after": "Kết thúc phụ lục, trở về luận điểm chính: baseline đơn giản là mốc đối chứng cần được kiểm tra nghiêm túc. Khả năng đọc W vẫn bị giới hạn bởi dữ liệu, cấu hình và năng lực biểu diễn."
+      },
+      "qa": [
+        {
+          "question": "Màu trên heatmap là giá trị chuỗi hay trọng số?",
+          "answer": "Là trọng số lớp tuyến tính tương ứng một vị trí lịch sử và một bước dự báo. Nó không phải nhiệt độ hoặc MSE; cần xem colorbar của từng panel."
+        },
+        {
+          "question": "Khởi tạo 1/L có nghĩa DLinear chỉ lấy trung bình không?",
+          "answer": "Không. 1/L là giá trị ban đầu trong phép trực quan hóa được mô tả; optimizer sau đó cập nhật trọng số. Heatmap hiển thị trọng số sau huấn luyện, khác nhau giữa các cấu hình."
+        }
+      ]
+    }
+  ]
+}

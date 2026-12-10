@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "package": "paper-reading-runtime",
+  "source": "https://github.com/xiaofengShi/paper-reading-skill",
+  "totalBytes": 290246,
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 475,
+      "sha256": "ef02c9d2ea75bfc611a002b74c6720e5d5d43da763c7358c32e6c1e6c24903ac"
+    },
+    {
+      "path": "assets/reading.css",
+      "bytes": 26725,
+      "sha256": "fbad75999e544d9a7c91f7bce437f1ef66ec7fc79d2cb9e29e29fb0d55930601"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 462,
+      "sha256": "654af546ad18deb82a27d6d73ef939fcd21b3a3632cb07a1414a78e006f31e0d"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 7998,
+      "sha256": "19978179636d1c1c035365ceb5c50279392cda0f6162efdba0298c3d6b73aecc"
+    },
+    {
+      "path": "evals/reader-tasks.md",
+      "bytes": 107408,
+      "sha256": "a5443b2a1823fe6080cd364c197950cdd5f681306a8eb6fb274f7ea6e95236c3"
+    },
+    {
+      "path": "evals/reading-quality.md",
+      "bytes": 9160,
+      "sha256": "77b0aa07092669705a6fae3a7ad264f35f37128fba8d78ef886ab19c1d98de22"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1069,
+      "sha256": "461444a409416ccf8c9791cad4c8dd070efbdc819ef4d22e75c9d925f37fb755"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 1559,
+      "sha256": "78bb678d490e814215de72db0ded7f1e2971d7ab282d3da399e2b49190cbf590"
+    },
+    {
+      "path": "package.json",
+      "bytes": 365,
+      "sha256": "3bd9fa7ef46ed8e9e6b41c94b49f76658cce24ad639642634ff8d7dfd949254f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1014,
+      "sha256": "5d28793e254609396a065630192ddf5ae5a1469f4d55275e00484af96f67f779"
+    },
+    {
+      "path": "references/critique-matrix.md",
+      "bytes": 2619,
+      "sha256": "4a4e22bc783dd900138c44f48644f62a00224f30aa0e718b426c4265079f6aa8"
+    },
+    {
+      "path": "references/deep-reading.md",
+      "bytes": 6739,
+      "sha256": "bcb5d38a204714193c2db2bf401c39c64d607946a44c882ddebc2ccaa762cacf"
+    },
+    {
+      "path": "references/evidence-state.md",
+      "bytes": 1877,
+      "sha256": "09ece7e72087612fa2567d61e252eebf1649f8ed6fda49d660af654d82114e49"
+    },
+    {
+      "path": "references/figure-extraction.md",
+      "bytes": 5309,
+      "sha256": "bf31e2810d7a5e53d16010e7cde62817784465d064484a9130e3ee7364ea2dca"
+    },
+    {
+      "path": "references/learner-experience.md",
+      "bytes": 3921,
+      "sha256": "69d3293cdfcf18232a43ca40ba39236fc5d562f1c7f909936e922eb2e1462fb8"
+    },
+    {
+      "path": "references/learning-checks.md",
+      "bytes": 3337,
+      "sha256": "ed6c1409b684bb2e5d318ff8c4ecfd657154c1ad32762582a4826b361ea441d0"
+    },
+    {
+      "path": "references/multi-agent.md",
+      "bytes": 672,
+      "sha256": "c7a792a4a5d409dcf553ada42353122e9da7d6748159bbb6e55cc138159c26a8"
+    },
+    {
+      "path": "references/narrow-screen-layout.md",
+      "bytes": 3217,
+      "sha256": "a78c6f921d19120c03b84e0c8ecd875c1dfc563a2690c7c36463737f3e7a5364"
+    },
+    {
+      "path": "references/paper-types.md",
+      "bytes": 1604,
+      "sha256": "a78488eda5a8f7d8cfd7c623bc71e3b4d82ccf4c142d925aa96f3d8777116e51"
+    },
+    {
+      "path": "references/reading-modes.md",
+      "bytes": 5048,
+      "sha256": "d98e2f5fb5f7fb5c5e4d7577d1ac5c93d5f3a185eb5e7ae8acb483feb9d094f3"
+    },
+    {
+      "path": "references/renderer-format.md",
+      "bytes": 21171,
+      "sha256": "7fcd6e6e078a812e05e1e0cd0cd06748f059fdf68c03691c2778be9f2e77ebc0"
+    },
+    {
+      "path": "references/research-card.md",
+      "bytes": 954,
+      "sha256": "b1a4eb6de5fa96adcea3c9148b9ffd172408acf80138382fed0fa2d7db3d719c"
+    },
+    {
+      "path": "references/standalone-delivery.md",
+      "bytes": 3964,
+      "sha256": "61869706f1dce6f42e020e167aba69b83e0592e4dd5010d58745af12a084d4eb"
+    },
+    {
+      "path": "references/visual-reading.md",
+      "bytes": 3574,
+      "sha256": "6cbcf45c44808706ec641cb476b01910264a7654ecace69713d175679623f035"
+    },
+    {
+      "path": "scripts/doctor.cjs",
+      "bytes": 2160,
+      "sha256": "c3fd9c9deefef214a41bb8bc855860326c63abd44ad8c73993f969f1b8a48b14"
+    },
+    {
+      "path": "scripts/fixtures/smoke-diagram.svg",
+      "bytes": 591,
+      "sha256": "62f340651cfc960f47673dc881e78e0ab57347e37b9cff44e97bc8a8502ead07"
+    },
+    {
+      "path": "scripts/fixtures/smoke-reading.md",
+      "bytes": 985,
+      "sha256": "5b8393d04daedf0e85579b7b345ef229f7c6529f25b8a6e03223115543c60866"
+    },
+    {
+      "path": "scripts/init-reading.cjs",
+      "bytes": 11006,
+      "sha256": "0a6c841a9a1e94b1b9813f687b110f1704a624bf963131b5855c514ae086db84"
+    },
+    {
+      "path": "scripts/lib/offline-assets.cjs",
+      "bytes": 14511,
+      "sha256": "dae170f9819bfc0a69a945e0c1a1b97fd0943ef27f1b7c459203db247685e04b"
+    },
+    {
+      "path": "scripts/lib/reading-markdown.cjs",
+      "bytes": 7423,
+      "sha256": "0f9dd5e513498ea683635dcb1e27c95e750908470e73b411af8072221b7233e3"
+    },
+    {
+      "path": "scripts/lib/reading-time.cjs",
+      "bytes": 2297,
+      "sha256": "2bdb0c36a778945b37c973b8aa87ba794217de9bfc58b38a889f64e7e4b7946c"
+    },
+    {
+      "path": "scripts/render-reading.cjs",
+      "bytes": 23525,
+      "sha256": "4ff0278dc00e99daa20858494e651a30605d1d256335bfb7b91fe74049ed98b8"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 7507,
+      "sha256": "a324efc26b33badd6837d92f6b2cb452f7302f3fd1b3e5d6b2b3b4edf8bcc9f4"
+    }
+  ]
+}

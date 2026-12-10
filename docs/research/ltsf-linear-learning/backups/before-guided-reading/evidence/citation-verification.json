@@ -1,0 +1,93 @@
+[
+  {
+    "key": "zeng2023ltsf",
+    "doi": "10.1609/aaai.v37i9.26317",
+    "title": "Are Transformers Effective for Time Series Forecasting?",
+    "status": "verified",
+    "problems": [],
+    "suggestion": null
+  },
+  {
+    "key": "zhou2021informer",
+    "doi": "10.1609/aaai.v35i12.17325",
+    "title": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting",
+    "status": "verified",
+    "problems": [],
+    "suggestion": null
+  },
+  {
+    "key": "vaswani2017attention",
+    "doi": "",
+    "title": "Attention is All you Need",
+    "status": "found-add-doi",
+    "problems": [],
+    "suggestion": {
+      "doi": "10.48550/arxiv.1706.03762",
+      "title": "Attention Is All You Need",
+      "year": 2017,
+      "first_author": "vaswani",
+      "notices": []
+    }
+  },
+  {
+    "key": "wu2021autoformer",
+    "doi": "",
+    "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+    "status": "found-add-doi",
+    "problems": [],
+    "suggestion": {
+      "doi": "10.48550/arxiv.2106.13008",
+      "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+      "year": 2021,
+      "first_author": "wu",
+      "notices": []
+    }
+  },
+  {
+    "key": "zhou2022fedformer",
+    "doi": "",
+    "title": "{FED}former: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+    "status": "found-add-doi",
+    "problems": [],
+    "suggestion": {
+      "doi": "10.48550/arXiv.2201.12740",
+      "title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+      "year": 2022,
+      "first_author": "zhou"
+    }
+  },
+  {
+    "key": "kassis2026skills",
+    "doi": "10.48550/arXiv.2609.00065",
+    "title": "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents",
+    "status": "verified",
+    "problems": [],
+    "suggestion": null
+  },
+  {
+    "key": "liu2022pyraformer",
+    "doi": "",
+    "title": "Pyraformer: Low-Complexity Pyramidal Attention for Long-Range Time Series Modeling and Forecasting",
+    "status": "not-found",
+    "problems": [
+      "no matching record in Crossref, OpenAlex or arXiv (possible fabricated or grey-literature reference)"
+    ],
+    "suggestion": null
+  },
+  {
+    "key": "zeng2022arxivv3",
+    "doi": "",
+    "title": "Are Transformers Effective for Time Series Forecasting?",
+    "status": "found-add-doi",
+    "problems": [],
+    "suggestion": {
+      "doi": "10.1609/aaai.v37i9.26317",
+      "title": "Are Transformers Effective for Time Series Forecasting?",
+      "year": 2023,
+      "first_author": "zeng",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "notices": [],
+      "source": "crossref"
+    }
+  }
+]

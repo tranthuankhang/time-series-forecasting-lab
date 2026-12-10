@@ -1,0 +1,41 @@
+{
+  "source": "Local PDF page 4, Table 2; extraction checked with table2-page.png",
+  "rows": 36,
+  "linear_strict_wins": 35,
+  "exceptions": [
+    {
+      "dataset": "ILI",
+      "horizon": 24,
+      "IMP_printed_percent": 48,
+      "Linear_MSE": "1.947",
+      "Linear_MAE": "0.985",
+      "NLinear_MSE": "1.683",
+      "NLinear_MAE": "0.858",
+      "DLinear_MSE": "2.215",
+      "DLinear_MAE": "1.081",
+      "FEDformer_MSE": "3.228",
+      "FEDformer_MAE": "1.260",
+      "Autoformer_MSE": "3.483",
+      "Autoformer_MAE": "1.287",
+      "Informer_MSE": "5.764",
+      "Informer_MAE": "1.677",
+      "Pyraformer_MSE": "1.420",
+      "Pyraformer_MAE": "2.012",
+      "Repeat_MSE": "6.587",
+      "Repeat_MAE": "1.701",
+      "best_linear_MSE": 1.683,
+      "best_transformer_MSE": 1.42,
+      "linear_strict_win": false,
+      "relative_reduction_best_families_percent": -18.52112676056339
+    }
+  ],
+  "computed_not_reported_headline": true,
+  "rounding": "Numbers printed to three decimals; comparison uses published rounded numbers.",
+  "percent_examples": {
+    "Traffic96_vs_FEDformer": 30.153321976149915,
+    "Exchange720_vs_FEDformer": 46.19246861924686,
+    "ILI24_vs_FEDformer": 47.86245353159852,
+    "ILI24_vs_best_Transformer": -18.52112676056339,
+    "Exchange96_shuffle_increase": 66.25000000000001
+  }
+}

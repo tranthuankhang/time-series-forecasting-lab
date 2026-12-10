@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+    "tmp/arxiv/2205.13504v3/arxiv-v3.pdf": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b"
+  },
+  "matches_prior_receipts": true,
+  "new_network_calls": 0,
+  "appendix_items": 11,
+  "qa_pairs": 22
+}

@@ -1,0 +1,39 @@
+{
+  "name": "paper-reading",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build:docs": "node scripts/build-docs.cjs",
+    "check:docs": "node scripts/build-docs.cjs --check",
+    "build:readings": "node scripts/build-readings-index.cjs",
+    "check:readings": "node scripts/build-readings-index.cjs --check",
+    "build:examples": "node scripts/build-examples.cjs",
+    "build:audit": "node scripts/build-reader-audit.cjs",
+    "check:audit": "node scripts/build-reader-audit.cjs --check",
+    "doctor": "node scripts/doctor.cjs",
+    "test": "node --test scripts/test-*.cjs",
+    "init:reading": "node scripts/init-reading.cjs",
+    "pack:skill": "node scripts/pack-skill.cjs",
+    "render": "node scripts/render-reading.cjs",
+    "check:examples": "node scripts/build-examples.cjs --check",
+    "build:guides": "node scripts/build-guides.cjs",
+    "check:guides": "node scripts/build-guides.cjs --check"
+  },
+  "dependencies": {
+    "katex": "0.18.2",
+    "marked": "17.0.5"
+  },
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@remixicon/react": "4.9.0",
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.5"
+  }
+}

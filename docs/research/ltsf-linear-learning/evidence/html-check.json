@@ -1,0 +1,2717 @@
+{
+  "sourceTreeChecks": [
+    {
+      "id": "paper-abstract",
+      "match": true
+    },
+    {
+      "id": "paper-introduction",
+      "match": true
+    },
+    {
+      "id": "paper-preliminaries",
+      "match": true
+    },
+    {
+      "id": "paper-transformers",
+      "match": true
+    },
+    {
+      "id": "paper-baseline",
+      "match": true
+    },
+    {
+      "id": "paper-experiments",
+      "match": true
+    },
+    {
+      "id": "paper-settings",
+      "match": true
+    },
+    {
+      "id": "paper-comparison",
+      "match": true
+    },
+    {
+      "id": "paper-analyses",
+      "match": true
+    },
+    {
+      "id": "paper-conclusion",
+      "match": true
+    },
+    {
+      "id": "paper-acknowledgments",
+      "match": true
+    },
+    {
+      "id": "paper-references",
+      "match": true
+    }
+  ],
+  "appendixChecks": [
+    {
+      "id": "app-a",
+      "match": true
+    },
+    {
+      "id": "app-b",
+      "match": true
+    },
+    {
+      "id": "app-b1",
+      "match": true
+    },
+    {
+      "id": "app-b2",
+      "match": true
+    },
+    {
+      "id": "app-c",
+      "match": true
+    },
+    {
+      "id": "app-c1",
+      "match": true
+    },
+    {
+      "id": "app-c2",
+      "match": true
+    },
+    {
+      "id": "app-d",
+      "match": true
+    },
+    {
+      "id": "app-d1",
+      "match": true
+    },
+    {
+      "id": "app-d2",
+      "match": true
+    },
+    {
+      "id": "app-d3",
+      "match": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "file": "C:\\Users\\ADMIN\\Desktop\\Do_an\\time-series-forecasting-lab\\docs\\assignment-and-paper\\zeng-et-al-2023-ltsf-linear.pdf",
+      "expected": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+      "actual": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\ADMIN\\Desktop\\Do_an\\time-series-forecasting-lab\\tmp\\arxiv\\2205.13504v3\\arxiv-v3.pdf",
+      "expected": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+      "actual": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+      "match": true
+    }
+  ],
+  "modes": [
+    {
+      "javaScriptEnabled": false,
+      "lang": "vi",
+      "title": "LTSF-Linear — đọc theo bài gốc và luyện trình bày",
+      "duplicates": [],
+      "missingAnchors": [],
+      "entries": [
+        {
+          "id": "paper-abstract",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-introduction",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-context",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-attention",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-dms",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-hypothesis",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-contributions",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-scope",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-preliminaries",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-transformers",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-decomposition",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-embedding",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-attention",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-decoders",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-baseline",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-linear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-dlinear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-nlinear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-experiments",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-settings",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-dataset",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-metrics",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-methods",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-comparison",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-quantitative",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-comparison",
+          "actualParent": "paper-comparison",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-qualitative",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-comparison",
+          "actualParent": "paper-comparison",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-analyses",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-long-input",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-close-far",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-simplification",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-order",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-embedding-ablation",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-data-size",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-efficiency",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-conclusion",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-conclusion-statement",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-conclusion",
+          "actualParent": "paper-conclusion",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-future-work",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-conclusion",
+          "actualParent": "paper-conclusion",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-acknowledgments",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-references",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-a",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-b",
+          "actualParent": "app-b",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-b",
+          "actualParent": "app-b",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-c",
+          "actualParent": "app-c",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-c",
+          "actualParent": "app-c",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d3",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        }
+      ],
+      "pdfLinks": [
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=8",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=8",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=12",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=12",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        }
+      ],
+      "images": [
+        {
+          "alt": "Hình dự án: một cửa sổ ETTh2, đường lịch sử và nhãn tương lai",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 1 gốc: các bước của những kiến trúc dự báo Transformer",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 2 gốc: mọi điểm lịch sử nối đến các điểm dự báo",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 1 nguyên bản, trang 4: thống kê dữ liệu; ETTm vẫn giữ 5 min như nguồn",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 3 gốc: một ví dụ Electricity và các đường dự báo",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 4 gốc: MSE theo look-back trên Electricity với T cố định 720 ",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 3 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 4 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 5 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 6 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 7 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 8 nguyên bản: MACs, tham số, inference time, memory và điều kiện đo",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Bảng 9, kết quả dự báo đơn biến",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Hình 6, MSE theo L cho từng dataset và horizon",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 5 v3: histogram bốn kênh được chọn, nguồn bổ sung riêng",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Hình 7, trọng số nhánh trend và remainder",
+          "loaded": true
+        }
+      ],
+      "math": 244,
+      "mathErrors": 0,
+      "table2Count": 1,
+      "slideIds": [
+        {
+          "id": "slide-1",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-2",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-3",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-4",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-5",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-6",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-7",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-8",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-9",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-10",
+          "exists": true,
+          "backlinks": true
+        }
+      ],
+      "routes": [
+        {
+          "text": "Lượt 1: Đọc định hướng",
+          "hash": "#luot-1"
+        },
+        {
+          "text": "Lượt 2: Đọc theo mục gốc",
+          "hash": "#luot-2"
+        },
+        {
+          "text": "Luyện slide 1–10",
+          "hash": "#lo-trinh-slide"
+        }
+      ],
+      "pdfProblems": [],
+      "firstRoute": true,
+      "secondRoute": true,
+      "disclosures": {
+        "count": 94,
+        "mouseOpened": true,
+        "keyboardClosed": true,
+        "keyboardOpened": true
+      },
+      "sizes": [
+        {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 360,
+          "scrollWidth": 360,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 390,
+          "scrollWidth": 390,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        }
+      ],
+      "currentLocation": null,
+      "pdfClick": null,
+      "status": "pass"
+    },
+    {
+      "javaScriptEnabled": true,
+      "lang": "vi",
+      "title": "LTSF-Linear — đọc theo bài gốc và luyện trình bày",
+      "duplicates": [],
+      "missingAnchors": [],
+      "entries": [
+        {
+          "id": "paper-abstract",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-introduction",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-context",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-attention",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-dms",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-hypothesis",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-contributions",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-intro-scope",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-introduction",
+          "actualParent": "paper-introduction",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-preliminaries",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-transformers",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-decomposition",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-embedding",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-attention",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-decoders",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-transformers",
+          "actualParent": "paper-transformers",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-baseline",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-linear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-dlinear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-nlinear",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-baseline",
+          "actualParent": "paper-baseline",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-experiments",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-settings",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-dataset",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-metrics",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-methods",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-settings",
+          "actualParent": "paper-settings",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-comparison",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-quantitative",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-comparison",
+          "actualParent": "paper-comparison",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-qualitative",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-comparison",
+          "actualParent": "paper-comparison",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-analyses",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-experiments",
+          "actualParent": "paper-experiments",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-long-input",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-close-far",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-simplification",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-order",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-embedding-ablation",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-data-size",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-efficiency",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-analyses",
+          "actualParent": "paper-analyses",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-conclusion",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-conclusion-statement",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-conclusion",
+          "actualParent": "paper-conclusion",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-future-work",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "paper-conclusion",
+          "actualParent": "paper-conclusion",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-acknowledgments",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "paper-references",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-a",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-b",
+          "actualParent": "app-b",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-b2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-b",
+          "actualParent": "app-b",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-c",
+          "actualParent": "app-c",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-c2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-c",
+          "actualParent": "app-c",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": null,
+          "actualParent": null,
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d1",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d2",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        },
+        {
+          "id": "app-d3",
+          "exists": true,
+          "readingStop": true,
+          "headingMatches": true,
+          "toc": true,
+          "tocEnglish": true,
+          "tocVietnamese": true,
+          "expectedParent": "app-d",
+          "actualParent": "app-d",
+          "paragraphLabel": true,
+          "pager": true,
+          "prev": true,
+          "next": true
+        }
+      ],
+      "pdfLinks": [
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=8",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=8",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=12",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=12",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=11",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+          "raw": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=13",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        },
+        {
+          "href": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "raw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+          "target": "_blank"
+        }
+      ],
+      "images": [
+        {
+          "alt": "Hình dự án: một cửa sổ ETTh2, đường lịch sử và nhãn tương lai",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 1 gốc: các bước của những kiến trúc dự báo Transformer",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 2 gốc: mọi điểm lịch sử nối đến các điểm dự báo",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 1 nguyên bản, trang 4: thống kê dữ liệu; ETTm vẫn giữ 5 min như nguồn",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 3 gốc: một ví dụ Electricity và các đường dự báo",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 4 gốc: MSE theo look-back trên Electricity với T cố định 720 ",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 3 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 4 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 5 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 6 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 7 gốc từ PDF: giữ các hàng/cột, metric và chú thích để đối chiếu",
+          "loaded": true
+        },
+        {
+          "alt": "Bảng 8 nguyên bản: MACs, tham số, inference time, memory và điều kiện đo",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Bảng 9, kết quả dự báo đơn biến",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Hình 6, MSE theo L cho từng dataset và horizon",
+          "loaded": true
+        },
+        {
+          "alt": "Hình 5 v3: histogram bốn kênh được chọn, nguồn bổ sung riêng",
+          "loaded": true
+        },
+        {
+          "alt": "Nguồn bổ sung v3: Hình 7, trọng số nhánh trend và remainder",
+          "loaded": true
+        }
+      ],
+      "math": 244,
+      "mathErrors": 0,
+      "table2Count": 1,
+      "slideIds": [
+        {
+          "id": "slide-1",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-2",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-3",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-4",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-5",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-6",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-7",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-8",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-9",
+          "exists": true,
+          "backlinks": true
+        },
+        {
+          "id": "slide-10",
+          "exists": true,
+          "backlinks": true
+        }
+      ],
+      "routes": [
+        {
+          "text": "Lượt 1: Đọc định hướng",
+          "hash": "#luot-1"
+        },
+        {
+          "text": "Lượt 2: Đọc theo mục gốc",
+          "hash": "#luot-2"
+        },
+        {
+          "text": "Luyện slide 1–10",
+          "hash": "#lo-trinh-slide"
+        }
+      ],
+      "pdfProblems": [],
+      "firstRoute": true,
+      "secondRoute": true,
+      "disclosures": {
+        "count": 94,
+        "mouseOpened": true,
+        "keyboardClosed": true,
+        "keyboardOpened": true
+      },
+      "sizes": [
+        {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 360,
+          "scrollWidth": 360,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 390,
+          "scrollWidth": 390,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        },
+        {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "closedDisclosures": 0,
+          "wideEquations": 0,
+          "wideTableFrames": 0
+        }
+      ],
+      "currentLocation": {
+        "id": "paper-intro-context",
+        "breadcrumb": "Introduction → Bối cảnh và ứng dụng",
+        "expected": "Introduction → Bối cảnh và ứng dụng",
+        "pdfRaw": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+        "expectedPdf": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+        "active": "location"
+      },
+      "pdfClick": {
+        "expected": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+        "observed": "file:///C:/Users/ADMIN/Desktop/Do_an/time-series-forecasting-lab/docs/assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+        "fileAndPageHashMatched": true,
+        "scope": "Verified opened local PDF URL and requested page fragment; not an assertion about viewer zoom or visual page rendering"
+      },
+      "status": "pass"
+    }
+  ],
+  "networkRequests": [],
+  "pageErrors": [],
+  "offline": true,
+  "browser": "Chrome headless via Playwright; JS enabled and disabled",
+  "status": "pass"
+}

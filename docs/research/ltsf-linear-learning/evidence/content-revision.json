@@ -1,0 +1,16 @@
+{
+  "source": "existing teaching material + verified paragraph/tree locators",
+  "sourcePdfUnchanged": true,
+  "migrationScript": "revise-guide.py (one-time migration; canonical edited source is huong-dan-hoc.md)",
+  "currentMarkdownSha256": "f301f115515f5419b9eb759511b6b7b3b63ff07d29ea3f46897bc02f348f7f2e",
+  "orientationQuestions": 5,
+  "objectsLinkedAtArgumentLocations": 16,
+  "languageReview": "Automatic word-spacing proposals followed by manual review of new explanations, labels, transitions and source-specific corrections; English headings, source quotes and math retained.",
+  "mathUnchangedByProseRevision": true,
+  "remainingKnownAccessLimits": [
+    "No experimental reproduction",
+    "No independent human learner evaluation",
+    "Citation index lookup limit for Pyraformer retained from prior source audit"
+  ],
+  "bibliographyUnchanged": true
+}

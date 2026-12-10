@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "scope": "arithmetic, title/label coverage, transcribed published cells; no training",
+  "teaching_example": {
+    "Linear": [
+      "7",
+      "10"
+    ],
+    "NLinear": [
+      "7",
+      "10"
+    ],
+    "DLinear": [
+      "22/3",
+      "34/3"
+    ]
+  },
+  "table2_rows": 36,
+  "best_family_strict_wins": 35,
+  "internal_metric_warnings": [
+    {
+      "dataset": "Exchange-Rate",
+      "horizon": "96",
+      "model": "Pyraformer",
+      "MSE": 0.376,
+      "MAE": 1.105
+    },
+    {
+      "dataset": "ILI",
+      "horizon": "24",
+      "model": "Pyraformer",
+      "MSE": 1.42,
+      "MAE": 2.012
+    }
+  ],
+  "slide_titles_exactly_match": true,
+  "slide_related_blocks": 10,
+  "parameters": {
+    "one_branch_336_96": 32352,
+    "DLinear_336_96": 64704,
+    "DLinear_96_720": 139680
+  },
+  "pdf_sha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc"
+}

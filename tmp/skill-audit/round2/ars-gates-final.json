@@ -1,0 +1,78 @@
+{
+  "single-root-skill": {
+    "exit_code": 0,
+    "result": {
+      "single-root-skill": {
+        "messages": [
+          "single root skill is the only Codex-discoverable skill",
+          "5 core workflows match disk, root router, and full-runtime manifest",
+          "1 separately sourced workflow(s) excluded from core parity"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  },
+  "root-router": {
+    "exit_code": 0,
+    "result": {
+      "root-router": {
+        "messages": [
+          "root router routing-core block is byte-identical to the canonical ARS core",
+          "root router description uses 912/1024 Unicode code points"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  },
+  "reviewer-fixture": {
+    "exit_code": 0,
+    "result": {
+      "reviewer-fixture": {
+        "messages": [
+          "paper-reviewer full-mode fixture preserves reviewer seat sections before synthesis"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  },
+  "upstream-lock": {
+    "exit_code": 0,
+    "result": {
+      "upstream-lock": {
+        "messages": [
+          "upstream lock pins academic-research-skills@74453f8"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  },
+  "hook-safety": {
+    "exit_code": 0,
+    "result": {
+      "hook-safety": {
+        "messages": [
+          "1 hook command(s) are disabled-by-default and pass static safety checks"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  },
+  "topology-experiment": {
+    "exit_code": 0,
+    "result": {
+      "topology-experiment": {
+        "messages": [
+          "topology experiment cohort freezes 10 tasks across reviewer and research/pipeline strata",
+          "26 task-arm plans have valid input digests and acyclic DAGs"
+        ],
+        "ok": true
+      }
+    },
+    "stderr": ""
+  }
+}

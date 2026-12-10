@@ -1,0 +1,698 @@
+{
+  "schema": "ltsf-paragraph-guide/1",
+  "source": "Local AAAI 2023 eight-page PDF; same SHA256 as paper-structure.json",
+  "openingMatch": "Exact printed words after collapsing whitespace only; no translation or ellipsis. Openings use four to ten whitespace-separated words. A unit can span several consecutive paragraphs or a column/page break. This is an editorial reading map, not thirty headings invented for the paper.",
+  "review": "AI source-bound explanation; not a learner study, experiment reproduction, or independent human evaluation.",
+  "entries": [
+    {
+      "id": "abstract-opening",
+      "section": "abstract",
+      "original": "Abstract",
+      "page": 1,
+      "column": "left",
+      "opening": "Recently, there has been a surge of",
+      "sourceOpening": "Recently, there has been a surge of",
+      "role": "Nén câu hỏi, đối chứng và kết luận dự kiến của toàn bài.",
+      "before": "Bắt đầu đọc từ tên bài và xác định đây là câu hỏi về hiệu quả dự báo, chưa phải một định lý kiến trúc.",
+      "narrative": "Abstract nối ba ý: Transformer đang phổ biến; thứ tự các số đo có thể khó được giữ khi xử lý chuỗi; một lớp tuyến tính được đưa vào để kiểm tra liệu sự phức tạp có cần thiết. Đọc đoạn này để biết tác giả định kiểm điều gì, rồi giữ câu hỏi đó khi xuống phương pháp và bảng kết quả.\n\nCụm 'in all cases' là lời tác giả, chưa phải kết luận đã kiểm. Trong bản PDF này, ô MSE ILI 24 của Pyraformer thấp hơn họ tuyến tính; bản thân ô đó còn bất nhất với MAE nếu cùng support. Vì vậy sau khi đọc hết phải thay lời tóm tắt tuyệt đối bằng nhận xét có phạm vi theo số in, không dùng abstract để phủ định bảng.",
+      "after": "Sang Introduction để tách động cơ về thứ tự khỏi vấn đề thiết kế đối chứng IMS/DMS.",
+      "qa": [
+        {
+          "question": "Abstract nói mọi trường hợp; vì sao tài liệu vẫn nói 35/36?",
+          "answer": "Đó là hai phát biểu có nguồn khác nhau: 'all cases' là diễn đạt của tác giả, 35/36 là phép đếm bổ sung từ các ô MSE Bảng 2 khi lấy min mỗi họ. Cần giữ ngoại lệ ILI 24 và nghi vấn ô số thay vì ép bảng phù hợp lời abstract."
+        },
+        {
+          "question": "Một mô hình tuyến tính mạnh có chứng minh attention làm mất thông tin không?",
+          "answer": "Không. Bảng tổng thể so nhiều yếu tố cùng lúc. Muốn xét cơ chế cần thêm phép thử thứ tự, embedding, lịch sử và kiến trúc; ngay các phép thử ấy cũng chỉ giới hạn các diễn giải chứ không thành định lý cho mọi Transformer."
+        }
+      ]
+    },
+    {
+      "id": "introduction-context",
+      "section": "introduction",
+      "original": "Introduction — bối cảnh TSF",
+      "page": 1,
+      "column": "left",
+      "opening": "Time series are ubiquitous in today’s data-driven world.",
+      "sourceOpening": "Time series are ubiquitous in today’s data-driven world.",
+      "role": "Xác định bài toán ứng dụng và lịch sử phương pháp.",
+      "before": "Abstract đã cho câu hỏi lớn nhưng chưa định nghĩa tình huống dự báo cụ thể.",
+      "narrative": "Chuỗi thời gian là các lần quan sát có thứ tự. Dự báo dùng đoạn đã biết để đoán đoạn chưa biết, như điện tiêu thụ giờ tới hay lưu lượng tương lai. Đoạn mở đầu kể quá trình từ mô hình thống kê tới học máy và mạng sâu để đặt công trình vào một bài toán có lịch sử lâu dài.\n\nKhông đọc danh sách ARIMA, GBRT, RNN như bảng xếp hạng đã được thí nghiệm trong bài này. Nó làm nền cho câu hỏi: một kiến trúc mới cần chứng minh lợi ích trên cùng nhiệm vụ và giao thức. Sau bối cảnh chung, tác giả thu hẹp sang làn sóng Transformer cho dự báo dài hạn.",
+      "after": "Theo đoạn giới thiệu Transformer qua ranh giới cột để thấy vì sao nó được xem là lựa chọn hấp dẫn.",
+      "qa": [
+        {
+          "question": "Vì sao thứ tự của [1, 3, 2] là một phần dữ liệu chứ không chỉ cách lưu?",
+          "answer": "Vì các vị trí gắn với lúc quan sát; cùng ba giá trị nhưng trật tự khác mô tả diễn biến khác. Hàm dự báo có thể cần biết gần đây tăng hay giảm, nên bỏ thứ tự làm thay đổi bài toán."
+        },
+        {
+          "question": "Tên mô hình quen thuộc trong Introduction có phải baseline được chấm ở Bảng 2?",
+          "answer": "Không. Bảng 2 chính chỉ có Linear, NLinear, DLinear, FEDformer, Autoformer, Informer, Pyraformer và Repeat. Những tên khác ở phần bối cảnh không được tự thêm vào phạm vi so sánh định lượng."
+        }
+      ]
+    },
+    {
+      "id": "introduction-transformer-wave",
+      "section": "introduction",
+      "original": "Introduction — làn sóng Transformer",
+      "page": 1,
+      "column": "left → right",
+      "opening": "Transformer (Vaswani et al. 2017) is arguably the most",
+      "sourceOpening": "Transformer (Vaswani et al. 2017) is arguably the most",
+      "role": "Giải thích động cơ chuyển kiến trúc từ các miền khác sang TSF.",
+      "before": "Các họ mô hình dự báo đã phát triển lâu; cần giải thích vì sao tác giả đặc biệt xét Transformer.",
+      "narrative": "Đoạn bắt đầu ở cuối cột trái rồi tiếp sang đầu cột phải: Transformer thành công ở ngôn ngữ, giọng nói, thị giác; nhiều biến thể vì thế được đưa vào chuỗi thời gian. Các tên LogTrans, Informer, Autoformer, Pyraformer, Triformer, FEDformer xác định bối cảnh nghiên cứu lúc đó.\n\nLập luận cần giữ là thành công ở một miền tạo động cơ thử, chưa bảo đảm miền khác có cùng cấu trúc thông tin. Đoạn kế tiếp sẽ so cách liên hệ token giàu ngữ nghĩa với cách đọc quan sát số có thứ tự. Không suy từ danh sách này rằng tất cả dùng cùng encoder hoặc cùng decoder.",
+      "after": "Đọc mối lo attention–thứ tự như một động cơ để kiểm tra, không kết luận sẵn.",
+      "qa": [
+        {
+          "question": "Vì sao không lấy thành công NLP làm bằng chứng hiệu quả TSF?",
+          "answer": "Nhiệm vụ, tín hiệu, thang dữ liệu và cách đánh giá khác nhau. Một phép tổng hợp phù hợp quan hệ từ ngữ vẫn cần chứng minh tạo được dự báo số tốt hơn các đối chứng hợp lý."
+        },
+        {
+          "question": "Vì sao phải đi qua cột phải thay vì đọc tiếp hàng ngang trang?",
+          "answer": "PDF bố trí hai cột; đoạn Transformer bắt đầu ở cột trái và tiếp ở đầu cột phải. Đọc ngang qua hai cột dễ ghép nhầm câu, làm sai vị trí các giả thuyết và bằng chứng."
+        }
+      ]
+    },
+    {
+      "id": "introduction-attention-order",
+      "section": "introduction",
+      "original": "Introduction — attention và thứ tự",
+      "page": 1,
+      "column": "right",
+      "opening": "The main working power of Transformers is from its",
+      "sourceOpening": "The main working power of Transformers is from its",
+      "role": "Nêu cơ chế bị nghi vấn và câu hỏi nghiên cứu.",
+      "before": "Transformer được đưa sang TSF vì khả năng liên hệ những phần tử xa nhau.",
+      "narrative": "Tác giả cho rằng self-attention mạnh trong liên hệ các phần tử có ý nghĩa nhưng dự báo chuỗi cần biết diễn biến có thứ tự. Vì thế positional encoding và các thiết kế thời gian trở thành điểm cần kiểm, thay vì mặc định attention tự biết điểm nào trước/sau. Câu hỏi cuối đoạn chính là tên bài dưới dạng dự báo dài hạn.\n\nCó một chỉnh lý toán học cần giữ cạnh lời tác giả: self-attention thuần không vị trí thường đẳng biến hoán vị, nghĩa là đổi thứ tự vào làm thứ tự ra đổi theo. Điều này không giống đầu ra bất biến hoàn toàn. Và một mạng có positional/mask/thành phần thời gian không còn giống phép thuần đó; kết luận về nó cần thực nghiệm.",
+      "after": "Từ nghi vấn cơ chế, chuyển sang một nhiễu so sánh cụ thể: khác chiến lược dự báo.",
+      "qa": [
+        {
+          "question": "Đẳng biến hoán vị khác bất biến hoán vị thế nào?",
+          "answer": "Đẳng biến cho f(PX)=Pf(X): đầu ra đi theo hoán vị. Bất biến cho f(PX)=f(X): đầu ra giữ nguyên. Không được đánh tráo hai tính chất để nói mọi Transformer hoàn toàn không nhận biết thứ tự."
+        },
+        {
+          "question": "Positional encoding có giải quyết xong mọi vấn đề thời gian không?",
+          "answer": "Nó cung cấp thông tin vị trí nhưng cách mạng dùng thông tin ấy còn phụ thuộc attention, khối xử lý, huấn luyện và dữ liệu. Bài thử bỏ embedding hoặc đảo đầu vào để xem tác động trong cấu hình cụ thể, không chứng minh một quy tắc phổ quát."
+        }
+      ]
+    },
+    {
+      "id": "introduction-dms-confound",
+      "section": "introduction",
+      "original": "Introduction — đối chứng IMS/DMS",
+      "page": 1,
+      "column": "right",
+      "opening": "Moreover, while existing Transformer-based LTSF so-",
+      "sourceOpening": "Moreover, while existing Transformer-based LTSF so-",
+      "role": "Tách hiệu quả kiến trúc khỏi lợi thế của chiến lược đầu ra.",
+      "before": "Nếu chỉ bàn attention và thứ tự thì chưa biết nên thiết kế phép so sánh nào.",
+      "narrative": "Đoạn này chỉ ra rằng các đối chứng không Transformer trong những công trình tác giả đang xét thường dự báo lặp từng bước, còn Transformer phát cả đoạn tương lai. Khi sai số một bước được đưa vào bước sau, chất lượng dài hạn có thể suy giảm; vì thế phần lợi ích quan sát được chưa chắc đến riêng từ attention.\n\nĐối chứng tuyến tính cần dùng DMS để loại một phần chênh lệch chiến lược đó: cùng xuất T bước trực tiếp rồi mới so độ lỗi. Đây là lý do thực nghiệm của thiết kế baseline, không phải khẳng định mọi mô hình không Transformer đều chỉ có IMS. RNN/CNN vẫn có thể được thiết kế đầu ra trực tiếp.",
+      "after": "Đọc giả thuyết trend/periodicity để hiểu vì sao tác giả chọn một lớp tuyến tính.",
+      "qa": [
+        {
+          "question": "Nếu DMS giảm tích lũy lỗi, nó có phải không thể sai ở bước xa?",
+          "answer": "Không. Nó bỏ đường truyền từ dự báo trước sang đầu vào dự báo sau trong mô hình đang xét; vẫn có sai do nhiễu, shift, thiếu dữ liệu hoặc sai dạng hàm. Mỗi horizon vẫn phải so với nhãn thật."
+        },
+        {
+          "question": "Giữ cùng DMS đã làm mọi yếu tố so sánh công bằng chưa?",
+          "answer": "Chưa. Còn look-back, tiền xử lý, tuning, nguồn triển khai và ngân sách. Bảng 2 còn trộn nguồn kết quả công bố; vì vậy cùng chiến lược chỉ xử lý một nhiễu quan trọng, không kiểm soát toàn bộ giao thức."
+        }
+      ]
+    },
+    {
+      "id": "introduction-trend-hypothesis",
+      "section": "introduction",
+      "original": "Introduction — giả thuyết trend/periodicity",
+      "page": 1,
+      "column": "right → page 2 left",
+      "opening": "Not all time series are predictable, let alone long-term",
+      "sourceOpening": "Not all time series are predictable, let alone long-term",
+      "role": "Giải thích lựa chọn dung lượng mô hình thấp và giới hạn động cơ.",
+      "before": "Baseline DMS đã cần thiết; còn phải quyết định nó nên học cấu trúc gì.",
+      "narrative": "Câu cuối trang 1 nối đầu trang 2: tác giả giả thuyết dự báo xa hữu ích khi chuỗi có trend và chu kỳ tương đối rõ. Một lớp tuyến tính có thể phối hợp các lag để khai thác mẫu đó, nên trở thành phép thử rất tiết kiệm cho giá trị của kiến trúc phức tạp.\n\nĐây là giả thuyết tổ chức nghiên cứu. Một cửa sổ có đường tăng không bảo đảm tương lai vẫn tăng; thay chế độ có thể phá mẫu. Vì thế khi đọc các kết quả phía sau cần hỏi bộ nào có tín hiệu lặp, bộ nào nhiều nhiễu và kết quả còn giữ khi kéo dài lịch sử hay không. Không biến câu này thành định lý rằng mọi chuỗi phi chu kỳ đều không dự báo được.",
+      "after": "Sang danh sách đóng góp và phạm vi kết luận trước khi học ký hiệu.",
+      "qa": [
+        {
+          "question": "Linear biểu diễn chu kỳ bằng gì nếu không có hàm sin trong lớp?",
+          "answer": "Các hệ số theo vị trí có thể ưu tiên lag cùng pha hoặc phối hợp các giá trị quá khứ thành đầu ra dao động. Đó là khả năng của ánh xạ trên cửa sổ cố định, không bảo đảm học được chu kỳ mới chưa có trong dữ liệu."
+        },
+        {
+          "question": "Tại sao Exchange-Rate là đối chứng hữu ích cho giả thuyết này?",
+          "answer": "Nó ít thể hiện chu kỳ rõ và nhiều nhiễu hơn các chuỗi như điện/giao thông. Repeat mạnh và lịch sử dài không luôn giúp trong phần mở rộng, nhắc rằng thêm lịch sử hay thêm mô hình không tự tạo tín hiệu dự báo."
+        }
+      ]
+    },
+    {
+      "id": "introduction-contributions-scope",
+      "section": "introduction",
+      "original": "Introduction — đóng góp và phạm vi",
+      "page": 2,
+      "column": "left",
+      "opening": "To sum up, the contributions of this work include:",
+      "sourceOpening": "To sum up, the contributions of this work include:",
+      "role": "Lập bản đồ ba đóng góp và ngăn suy rộng ngoài benchmark.",
+      "before": "Tác giả đã có động cơ cơ chế, nhiễu so sánh và một giả thuyết về cấu trúc dễ dự báo.",
+      "narrative": "Ba đóng góp được nhóm thành đặt lại câu hỏi Transformer, đưa baseline tuyến tính và khảo sát các thiết kế bằng thực nghiệm. Đây là một công trình đánh giá lại bằng chứng, không chỉ giới thiệu một lớp Linear. Đoạn ngay sau danh sách nói baseline còn đơn giản và giới hạn kết luận ở những benchmark đang xét.\n\nKhi đọc tiếp, có thể đặt mỗi bảng vào một trong hai vai trò: cho biết toàn mô hình dự báo tốt đến đâu, hoặc chẩn đoán thành phần nào nhạy với thay đổi đầu vào. Lời kêu gọi xem xét anomaly detection là hướng tương lai, chưa có kết quả anomaly detection trong PDF. Giữ ranh giới đó khi thuyết trình.",
+      "after": "Preliminaries định nghĩa chính xác đầu vào, đầu ra và hai chiến lược dự báo.",
+      "qa": [
+        {
+          "question": "Nếu lớp Linear đã quen thuộc thì đóng góp bài này nằm đâu?",
+          "answer": "Ở cách dùng baseline DMS đơn giản để chất vấn các so sánh trước, cùng bộ benchmark và các thí nghiệm chẩn đoán. Tác giả kết luận rõ đóng góp không chỉ đến từ việc đề xuất một mô hình tuyến tính."
+        },
+        {
+          "question": "Bài có chứng minh Transformer kém ở phát hiện bất thường không?",
+          "answer": "Không. Đây là đề nghị nghiên cứu tiếp ở Introduction/Conclusion. Phải tách hướng được tác giả kêu gọi khỏi nhiệm vụ thực sự đã được chấm bằng MSE/MAE trong bài."
+        }
+      ]
+    },
+    {
+      "id": "preliminaries-problem",
+      "section": "preliminaries",
+      "original": "Preliminaries: TSF Problem Formulation",
+      "page": 2,
+      "column": "left → right",
+      "opening": "For time series containing C variates, given historical data",
+      "sourceOpening": "For time series containing C variates, given historical data",
+      "role": "Khóa ý nghĩa C, L, T và định nghĩa IMS/DMS.",
+      "before": "Muốn so mô hình phải biết cùng nhiệm vụ đầu vào–đầu ra nghĩa là gì.",
+      "narrative": "C là số biến, L là số mốc quá khứ, T là số mốc tương lai. Một mẫu vào L×C và nhãn T×C; paper dùng chỉ số tương lai L+1…L+T, không có nghĩa nhãn được đưa vào đầu vào mô hình. IMS học một bước rồi lặp, DMS tối ưu cả đoạn nhiều bước.\n\nĐoạn cuối đi qua cột: tác giả bàn đổi chác variance và tích lũy sai số. Đọc nó như lý do lựa chọn chiến lược trong bối cảnh mô hình và T, không định luật DMS luôn hơn IMS. Khi đối chiếu code thêm batch B; nó đếm số cửa sổ được xử lý đồng thời, không làm tăng chiều dài lịch sử của một mẫu.",
+      "after": "Dùng các ký hiệu này đọc các khối Transformer và phép chiếu tuyến tính.",
+      "qa": [
+        {
+          "question": "336 × 7→96 × 7 nói gì nếu dữ liệu theo giờ?",
+          "answer": "Một cửa sổ có 336 giờ=14 ngày của 7 biến, dự báo 96 giờ=4 ngày cho cùng 7 biến. Đây là shape một mẫu, không phải số mẫu train; hình chỉ một kênh vẫn không đổi nhiệm vụ đa biến."
+        },
+        {
+          "question": "L tăng có đồng nghĩa T tăng không?",
+          "answer": "Không. L điều khiển lịch sử được cấp, T điều khiển tương lai phải dự báo. Hình 4 giữ T=720 rồi đổi L=24…720, chính để hỏi thêm lịch sử có giảm lỗi của cùng tầm dự báo không."
+        }
+      ]
+    },
+    {
+      "id": "transformers-context",
+      "section": "transformers",
+      "original": "Transformer-Based LTSF Solutions — mở mục",
+      "page": 2,
+      "column": "right",
+      "opening": "Transformer-based models (Vaswani et al. 2017) have",
+      "sourceOpening": "Transformer-based models (Vaswani et al. 2017) have",
+      "role": "Đặt bản đồ thiết kế trước khi đi vào bốn loại thao tác.",
+      "before": "Bài toán đã xác định; cần hiểu các đối thủ thực sự thay đổi điều gì so Transformer gốc.",
+      "narrative": "Tác giả nêu hai khó khăn của Transformer nguyên bản khi kéo chuỗi dài: attention tạo ma trận quan hệ lớn, và decoder tự hồi quy có thể chậm/tích lũy lỗi. Các biến thể xử lý một hoặc cả hai bằng thiết kế attention, tiền xử lý, embedding hoặc đầu ra trực tiếp. Hình 1 là bản đồ để phân biệt chúng.\n\nHình dùng các nhánh màu cho các mô hình khác nhau, không phải một chuỗi encoder gồm mọi cơ chế nối tiếp. LogTrans trong hình có IMS; bốn Transformer được chấm ở Bảng 2 là những thiết kế DMS tác giả lựa chọn. Điểm này cần rõ để không gọi mọi hàng trong hình là cùng chiến lược dự báo.",
+      "after": "Đọc lần lượt decomposition, embedding, attention, decoder với câu hỏi chúng thay đổi thông tin nào.",
+      "qa": [
+        {
+          "question": "Hình 1 có phải sơ đồ một mô hình dùng tất cả khối không?",
+          "answer": "Không. Phần cuối liệt kê encoder/decoder khác nhau theo mô hình. Các hộp nét liền/nét đứt còn phân biệt thao tác thiết yếu/tùy chọn; ghép tất cả thành một pipeline cụ thể sẽ sai kiến trúc."
+        },
+        {
+          "question": "Vì sao nhắc LogTrans dù không chấm ở Bảng 2?",
+          "answer": "Nó giúp đọc bức tranh thiết kế ở Hình 1, đặc biệt decoder IMS. Nhưng phạm vi số liệu Bảng 2 chỉ bốn Transformer có cột; không tự thêm LogTrans hoặc các kết quả arXiv khác vào phép đếm 36 hàng của PDF này."
+        }
+      ]
+    },
+    {
+      "id": "decomposition",
+      "section": "transformers",
+      "original": "Time series decomposition:",
+      "page": 2,
+      "column": "right",
+      "opening": "Time series decomposition: For data preprocessing, nor-",
+      "sourceOpening": "Time series decomposition: For data preprocessing, nor-",
+      "role": "Giải thích tiền xử lý và cấu trúc trend/remainder của các baseline.",
+      "before": "Mô hình có thể đưa tri thức về cấu trúc thời gian vào trước hoặc trong các khối học.",
+      "narrative": "Đoạn này phân biệt chuẩn hóa mức với phân rã chuỗi. Autoformer dùng moving average để tách đường trend-cyclical và lấy phần chênh làm thành phần còn lại; FEDformer mở rộng bằng nhiều kernel và cơ chế trộn. DLinear về sau mượn ý tưởng phân rã đó nhưng thay khối xử lý bằng hai phép chiếu tuyến tính.\n\nTên 'seasonal' trong paper không chứng minh phần còn lại là mùa vụ thuần: phép trừ giữ mọi thứ không thuộc đường làm mượt, bao gồm nhiễu và đột biến. Cần hiểu chính phép lọc rồi mới diễn giải ý nghĩa của từng nhánh; đừng gán nhãn vật lý chắc chắn chỉ từ tên biến trong code.",
+      "after": "Embedding giải quyết việc biểu diễn vị trí/lịch, khác với việc làm mượt giá trị.",
+      "qa": [
+        {
+          "question": "Trend có phải giá trị thật ẩn được moving average khôi phục chính xác?",
+          "answer": "Không. Nó là đường làm mượt theo kernel đã chọn. Kernel và padding khác cho đường khác; muốn gọi nó là trend vật lý cần thêm giả định, không chỉ định nghĩa r=x−m."
+        },
+        {
+          "question": "Nếu r có tổng gần 0 thì đã chứng minh có chu kỳ chưa?",
+          "answer": "Chưa. Trung tâm hoặc lấy phần chênh không tạo tính tuần hoàn. Chu kỳ cần quan sát mẫu lặp theo lag và kiểm tính ổn định; residual có thể chỉ chứa spike hoặc nhiễu không dự báo được."
+        }
+      ]
+    },
+    {
+      "id": "embedding",
+      "section": "transformers",
+      "original": "Input embedding strategies:",
+      "page": 2,
+      "column": "right → page 3 left",
+      "opening": "Input embedding strategies: The self-attention layer in the",
+      "sourceOpening": "Input embedding strategies: The self-attention layer in the",
+      "role": "Phân biệt thông tin vị trí cục bộ và dấu thời gian toàn cục.",
+      "before": "Decomposition đổi cách nhìn giá trị; embedding còn cung cấp bối cảnh số đó nằm ở đâu và khi nào.",
+      "narrative": "Vị trí thứ 1 trong cửa sổ khác giờ 1 trong ngày: positional encoding mã hóa thứ tự tương đối, temporal encoding mã hóa lịch như giờ, thứ, tháng. Các phép chiếu kênh hoặc convolution còn biến số đầu vào thành biểu diễn token. Đoạn bắt đầu trang 2 và tiếp ngay dưới Hình 1 ở trang 3.\n\nHai cửa sổ có cùng vector vị trí vẫn có thể nằm ở hai ngày khác nhau; ngược lại một giờ trong tuần có thể xuất hiện ở nhiều vị trí. Vì thế bỏ positional và bỏ timestamp là hai can thiệp khác nhau trong Bảng 6. Dấu thời gian tương lai biết trước không tự là leakage; số đo tương lai chưa quan sát thì khác.",
+      "after": "Self-attention schemes bàn cách tổng hợp các biểu diễn đã chuẩn bị.",
+      "qa": [
+        {
+          "question": "Có temporal timestamp thì có thể bỏ mọi positional encoding không?",
+          "answer": "Tùy kiến trúc và dữ liệu. Autoformer/FEDformer còn có cơ chế thời gian khác; Informer phản ứng mạnh khi bỏ vị trí trong Bảng 6. Không thể từ một kết quả suy ra tất cả cách mã hóa thay thế được nhau."
+        },
+        {
+          "question": "Cung cấp thứ trong tuần của ngày cần dự báo có gian lận không?",
+          "answer": "Không nếu lịch đó đã biết tại thời điểm phát hành dự báo và giao thức cho phép. Leakage là dùng thông tin tương lai không sẵn có như nhiệt độ thật của ngày ấy, hoặc fit scaler bằng các số đo test."
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "section": "transformers",
+      "original": "Self-attention schemes:",
+      "page": 3,
+      "column": "left",
+      "opening": "Self-attention schemes: Transformers rely on the self-",
+      "sourceOpening": "Self-attention schemes: Transformers rely on the self-",
+      "role": "Phân biệt các cơ chế giảm chi phí và temporal bias.",
+      "before": "Sau embedding, mô hình phải quyết định các vị trí trao đổi thông tin như thế nào.",
+      "narrative": "Attention chuẩn tính quan hệ mọi cặp token nên phần ma trận có kích thước L×L. Paper nhóm các cách giảm chi phí: LogTrans/Pyraformer đưa cấu trúc thưa; Informer chọn truy vấn hiệu quả hơn; FEDformer làm việc miền tần số; Autoformer thay attention cặp điểm bằng auto-correlation theo chuỗi. Đây là các cơ chế khác nhau dù cùng được gọi họ Transformer.\n\nBig-O theo L luôn giữ một số chiều và giả định khác cố định. Đọc nó như mô tả tốc độ tăng của một thành phần, chưa phải thời gian chạy toàn mạng. Bảng 8 sau đó đo chi phí thực tế để kiểm xem các khối phụ có làm mất lợi ích lý thuyết ở cấu hình đang dùng không.",
+      "after": "Decoders quyết định từ thông tin đã tổng hợp tạo T bước ra bằng đường nào.",
+      "qa": [
+        {
+          "question": "O(L) có nghĩa tăng L không tốn thêm thời gian đáng kể?",
+          "answer": "Không. Nó vẫn tăng tuyến tính theo L dưới giả định nhất định; hằng số, chiều ẩn, T, batch và các khối khác còn ảnh hưởng. O(L) cũng không bảo đảm nhanh hơn O(Llog L) ở mọi kích thước thực tế."
+        },
+        {
+          "question": "Informer có phải chỉ giữ các giá trị số lớn nhất trong chuỗi không?",
+          "answer": "Không. ProbSparse liên quan chọn truy vấn có cấu trúc phân bố điểm attention nổi bật, không phải lấy top giá trị nhiệt độ hay điện tiêu thụ. Không nên thay cơ chế mô hình bằng một quy tắc chọn số lớn tùy tiện."
+        }
+      ]
+    },
+    {
+      "id": "decoders",
+      "section": "transformers",
+      "original": "Decoders:",
+      "page": 3,
+      "column": "left → right",
+      "opening": "Decoders: The vanilla Transformer decoder outputs se-",
+      "sourceOpening": "Decoders: The vanilla Transformer decoder outputs se-",
+      "role": "Nối chiến lược dự báo với thiết kế đầu ra và kết thúc phần phê bình kiến trúc.",
+      "before": "Encoder đã có biểu diễn; vẫn cần phân biệt dự báo lặp với tạo toàn đoạn.",
+      "narrative": "Decoder nguyên bản tạo chuỗi theo đường tự hồi quy, còn các biến thể LTSF được chấm dùng cách phát nhiều bước trực tiếp. Pyraformer có lớp fully connected nối các trục; Autoformer và FEDformer tổng hợp đầu ra từ các thành phần/khối riêng. Vì thế không nên vẽ chung một decoder rồi gán cho mọi baseline.\n\nĐoạn sau nhắc lại mối lo thứ tự để chuyển sang baseline. Nó là lập luận tác giả trước thực nghiệm; việc một thao tác attention thuần thiếu vị trí không đủ chứng minh toàn kiến trúc đã mất toàn bộ thời gian. Cần giữ vai trò của convolution, decomposition, timestamp và decoder khi giải thích.",
+      "after": "Baseline tuyến tính được đưa vào như một đối chứng DMS tối giản cho câu hỏi đó.",
+      "qa": [
+        {
+          "question": "DMS có buộc mỗi bước tương lai phải độc lập thống kê không?",
+          "answer": "Không. Nó nói cách mô hình xuất và tối ưu nhiều bước, không giả định phân phối tương lai độc lập. Các horizon có thể dùng cùng lịch sử và chung cấu trúc tham số, nhưng không đưa dự báo trước vào đầu vào bước sau như IMS."
+        },
+        {
+          "question": "Vì sao không so Linear DMS với decoder autoregressive rồi quy mọi lợi ích cho lớp tuyến tính?",
+          "answer": "Vì khác chiến lược phát đầu ra là nhiễu quan trọng bài đang muốn xử lý. Lợi thế có thể do bỏ đường tích lũy lỗi chứ chưa phải đặc tính tuyến tính. Do đó phải nêu cả decoder và kiến trúc khi so."
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "section": "baseline",
+      "original": "An Embarrassingly Simple Baseline for LTSF — Linear",
+      "page": 3,
+      "column": "right → page 4 left",
+      "opening": "To validate this hypothesis, we present the simplest DMS",
+      "sourceOpening": "To validate this hypothesis, we present the simplest DMS",
+      "role": "Biến giả thuyết đối chứng thành phép chiếu lịch sử→tương lai.",
+      "before": "Phần mở mục baseline nhắc lại khả năng lợi ích đến từ DMS; đoạn này dựng mô hình để thử.",
+      "narrative": "Mỗi biến có vector Lgiá trị. Ma trận W kích thước T×L lấy tổng có trọng số để tạo từng giá trị tương lai; mỗi hàng ứng với một horizon. Hình 2 cho các kết nối đó, không cho số trọng số đã học. Công thức paper là X̂_i=WX_i, không đánh số; code nn.Linear thêm bias theo horizon.\n\nDòng tiếp ở trang 4 nêu chia sẻ W giữa các biến và không mô hình hóa tương quan không gian. Chia sẻ nghĩa chung quy tắc cân các lag, còn đầu ra kênh c vẫn chỉ lấy lịch sử kênh c. Khi huấn luyện, các kênh cùng góp gradient cho W chung; lúc suy luận chúng không tự trao đổi giá trị đầu vào.",
+      "after": "Hai biến thể giữ phép chiếu thời gian nhưng đổi cách chuẩn bị đầu vào: phân rã hoặc trừ mốc cuối.",
+      "qa": [
+        {
+          "question": "W có phải học một hệ số duy nhất cho cả T bước không?",
+          "answer": "Không. W có T hàng, mỗi hàng Lhệ số; horizon khác có thể cân các lag khác. Shared theo kênh không có nghĩa shared một hàng cho mọi horizon."
+        },
+        {
+          "question": "Tại sao Linear có thể dự báo đường dao động thay vì đường thẳng?",
+          "answer": "Tuyến tính nói quan hệ đại số giữa toàn vector vào và ra khi tham số cố định. Từng horizon có hàng trọng số riêng nên dãy đầu ra có thể tăng, giảm hoặc lặp; không bắt buộc mọi điểm đầu ra nằm trên một đường thẳng theo thời gian."
+        }
+      ]
+    },
+    {
+      "id": "dlinear",
+      "section": "baseline",
+      "original": "DLinear — bullet trong mục baseline",
+      "page": 4,
+      "column": "right → page 5 left",
+      "opening": "Specifically, DLinear is a combination of a Decompo-",
+      "sourceOpening": "Specifically, DLinear is a combination of a Decompo-",
+      "role": "Tái tạo phép phân rã và hai nhánh chiếu tuyến tính.",
+      "before": "Một lớp Linear xử lý chung toàn lịch sử; DLinear đặt trước một cách phân tách chậm/nhanh.",
+      "narrative": "Moving average tạo m, phần dư r=x−m. Hai lớp học riêng trên m vàr tạo hai vector Tchiều rồi cộng từng vị trí. Hai nhánh song song từ lịch sử, không phải dự báo trend trước rồi dùng dự báo ấy làm đầu vào nhánh sau. Đoạn tiếp trang 5 giải thích kỳ vọng lợi ích khi trend rõ.\n\nPDF này không cho kernel cụ thể ngay mô tả; code local dùng 25 và lặp biên 12 mốc mỗi phía. Với kernel/padding cố định, m=Mx và toàn DLinear vẫn affine: W_m Mx+W_r(I−M)x cộng bias. Khác tham số hóa có thể ảnh hưởng học, nhưng phép phân rã không tự tạo phi tuyến hay chứng minh residual là chu kỳ thuần.",
+      "after": "NLinear xử lý một động cơ khác: thay đổi mức nền của cửa sổ.",
+      "qa": [
+        {
+          "question": "Trung bình centered có dùng tương lai trái phép không?",
+          "answer": "Trong code, nó chỉ dùng toàn cửa sổ lịch sử đã quan sát ở thời điểm phát hành. Mốc đứng sau một vị trí cũ vẫn là quá khứ đối với thời điểm đó. Tách trên toàn chuỗi gồm nhãn rồi cắt lại thì là quy trình khác và có thể leakage."
+        },
+        {
+          "question": "Nếu hai nhánh cùng trọng số W thì DLinear khác Linear về hàm không?",
+          "answer": "Không khi tổng bias khớp: Wm+Wr=W(m+r)=Wx. Với hai nhánh khác nhau có ánh xạ hiệu dụng khác, nhưng vẫn là affine; không suy từ đồng nhất hàm rằng quá trình tối ưu hay kết quả MSE phải giống nhau."
+        }
+      ]
+    },
+    {
+      "id": "nlinear",
+      "section": "baseline",
+      "original": "NLinear — bullet trong mục baseline",
+      "page": 5,
+      "column": "left",
+      "opening": "Meanwhile, to boost the performance of LTSF-Linear",
+      "sourceOpening": "Meanwhile, to boost the performance of LTSF-Linear",
+      "role": "Giải thích normalization theo mốc cuối và phạm vi shift được xử lý.",
+      "before": "DLinear chia các thành phần tín hiệu; NLinear giữ một nhánh nhưng đổi hệ quy chiếu mức.",
+      "narrative": "Lấy a là giá trị cuối từng biến, trừa khỏi mọi mốc lịch sử, chiếu phần chênh rồi cộnga vào mọi horizon. Mô hình vì thế học thay đổi quanh mức gần nhất. Đây không phải z-score: không dùng mean train cho phép trừ này, không chia độ lệch chuẩn. Z-score bên loader và phép trừmốc có thể cùng tồn tại.\n\nGiữ tham số cố định, nếu cộng k vào toàn cửa sổ thì a cũng tăngk, đầu vào sau trừ giữ nguyên và dự báo cuối tăng đúngk. Đây là đẳng thức cho dịch cộng đồng đều, không chứng minh chữa mọi distribution shift như thay đổi phương sai hoặc động lực chuỗi. Số cuối còn có thể nhiễu nên lợi ích phải được chấm thực nghiệm.",
+      "after": "Đọc Experimental Settings để biết các mô hình được thử ở đâu và chấm bằng gì.",
+      "qa": [
+        {
+          "question": "Vì sao cuối chuỗi sau trừ bằng 0 mà dự báo không bắt buộc 0?",
+          "answer": "Vì đó chỉ là một phần tử đầu vào. Các mốc trước có thể khác 0, và lớp có nhiều trọng số cùng bias. Đầu ra phần chênh được học rồi cộng lại mức a, không phải lặp duy nhất số 0."
+        },
+        {
+          "question": "Nếu x tăng thêm 10 mà chỉ mốc cuối không tăng thì tính dịch mức còn đúng không?",
+          "answer": "Không. Chứng minh yêu cầu toàn cửa sổ, tính cả mốc cuối, được cộng cùng hằng số. Chỉ sửa một nhóm mốc làm thay đổi hình dạng tương đối nên không thuộc phép dịch cộng đồng đều đã chứng minh."
+        }
+      ]
+    },
+    {
+      "id": "dataset",
+      "section": "settings",
+      "original": "Dataset.",
+      "page": 5,
+      "column": "left",
+      "opening": "Dataset. We conduct extensive experiments on nine",
+      "sourceOpening": "Dataset. We conduct extensive experiments on nine",
+      "role": "Khóa mẫu benchmark và phân biệt mô tả với giao thức tạo cửa sổ.",
+      "before": "Ba mô hình đã được định nghĩa, nhưng mạnh/yếu luôn phụ thuộc dữ liệu và đơn vị dự báo.",
+      "narrative": "Đoạn liệt kê 9 bộ đa biến; bốn ETT là bốn benchmark chứ không phải một. Bảng 1 được float lên trang 4 cho số mốc, số biến, tần suất. Số mốc không phải số cửa sổ huấn luyện: mỗi cửa sổ cần đủ L lịch sử và Tnhãn, và các cửa sổ chồng lấn.\n\nPhải giữ cảnh báo ETTm: bảng in 5 min nhưng loader và nguồn bổ sung B.1 nói 15 phút. Cùng T=96 vì thế là 4 ngày ở ETTh, 1 ngày ở ETTm. PDF chính dẫn Appendix nhưng không chứa nó; dữ liệu chi tiết từ arXiv phải gắn nhãn phiên bản riêng, không gọi là trang tiếp theo của PDF này.",
+      "after": "Hai đoạn kế tiếp xác định metric và tập đối thủ.",
+      "qa": [
+        {
+          "question": "Vì sao bảng chỉ 7 dòng mà nói 9 bộ?",
+          "answer": "ETTh1&ETTh2 được gộp một dòng, ETTm1&ETTm2 gộp một dòng; bốn bộ ETT cộng 5 bộkhác là 9. Khi đếm 36 cấu hình, phải tách từng bộ rồi nhân 4 horizon."
+        },
+        {
+          "question": "Một dataset có N mốc có N mẫu không?",
+          "answer": "Không. Trên đoạn độc lập biên, stride 1, cần đủ L+T nên có tối đa N−L−T+1 mẫu. Chia thời gian và việc loader mượn ngữ cảnh trước biên còn thay sốcửa sổ; mẫu chồng lấn cũng không là đơn vị thống kê độc lập."
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "section": "settings",
+      "original": "Evaluation metric.",
+      "page": 5,
+      "column": "left",
+      "opening": "Evaluation metric. Following previous works (Zhou",
+      "sourceOpening": "Evaluation metric. Following previous works (Zhou",
+      "role": "Xác định lỗi được tối ưu/so sánh và cách hiểu thang đo.",
+      "before": "Mỗi phương pháp phải được chấm trên cùng loại dự báo và nhãn tương ứng.",
+      "narrative": "Paper dùng MSE và MAE, cả hai thấp hơn là tốt hơn. Đoạn này chỉ nêu tên metric, còn công thức đầy đủ và các chiều trung bình được tài liệu học triển khai từ định nghĩa và code. Với test đa biến, mảng lỗi có trục cửa sổ, horizon, kênh; np.mean trung bình mọi phần tử trong cấu hình đang xét.\n\nMAE lấy trị tuyệt đối, MSE bình phương nên lỗi lớn đóng góp mạnh hơn. Nếu dữ liệu được z-score bằng thống kê train, điểm số nằm trên thang chuẩn hóa, không trực tiếp làk Wh hayđộ C. Không so điểm 0.4 của hai dataset như cùng độ khó, và không gọi giảm MSE là tăng accuracy theo điểm phần trăm.",
+      "after": "Đọc danh sách compared methods để giữ đúng tập mô hình trong từng phép min.",
+      "qa": [
+        {
+          "question": "Tại sao lỗi [1, 1, 1, 5] có MAE 2 nhưng MSE 7?",
+          "answer": "Tổng tuyệt đối là 8 chia 4 thành 2; tổng bình phương 1+1+1+25=28 chia 4 thành 7. Một lỗi 5 đóng góp 25 vào MSE; đó là lý do hai metric có thể xếp hạng mô hình khác nhau."
+        },
+        {
+          "question": "MAE²≤MSE kiểm được điều gì?",
+          "answer": "Khi cùng tập lỗi và cùng trọng số trung bình, phương sai của |e| không âm nên bình phương trung bình không lớn hơn trung bình bình phương. Nếu cặp số vi phạm mạnh, cần nghi vấn bảng/giao thức; bất đẳng thức không tự cho số thay thế đúng."
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "section": "settings",
+      "original": "Compared methods.",
+      "page": 5,
+      "column": "left",
+      "opening": "We include four recent Transformer-based methods:",
+      "sourceOpening": "We include four recent Transformer-based methods:",
+      "role": "Định nghĩa nhóm đối chứng chính và vai trò persistence.",
+      "before": "Metric đã xác định; một phát biểu 'thắng Transformer' còn cần biết so với mô hình nào.",
+      "narrative": "Bốn Transformer là FEDformer bản Fourier, Autoformer, Informer, Pyraformer. Thêm Repeat lặp giá trị cuối cho mọi bước, không học tham số. Cùng 3 Linear tạo 8 phương pháp trong Bảng 2. Repeat kiểm liệu việc học thực sự hơn một dự báo giữ nguyên mức gần nhất bao nhiêu.\n\nChú thích Bảng 2 cho biết Linear, NLinear, DLinear, Pyraformer, Repeat được tác giả triển khai; ba cột Transformer khác lấy từ FEDformer. Đây là điều kiện quan trọng của bằng chứng, không được kể như tất cả chạy lại trong cùng harness. LogTrans xuất hiện Hình 1 nhưng không thuộc bốn cột Transformer ở bản AAAI này.",
+      "after": "Sang quantitative results, giữ rõ metric, min theo họ và nguồn các cột.",
+      "qa": [
+        {
+          "question": "Repeat không học thì có đáng so không?",
+          "answer": "Có. Nó là mốc persistence cho biết chuỗi khó hơn việc giữ mức cuối bao nhiêu. Trên một số chuỗi nhiều nhiễu, baseline này rất mạnh; bỏ nó có thể làm mô hình phức tạp trông tốt hơn thực tế."
+        },
+        {
+          "question": "Kết quả ba cột lấy từ FEDformer có làm nghiên cứu vô giá trị không?",
+          "answer": "Không tự động. Chúng vẫn là dữ liệu so sánh công bố, nhưng giới hạn khả năng khẳng định kiểm soát cùng môi trường và tuning. Cần nêu nguồn, kèm yêu cầu chạy đồng nhất nếu muốn cô lập tác động kiến trúc chặt hơn."
+        }
+      ]
+    },
+    {
+      "id": "quantitative",
+      "section": "comparison",
+      "original": "Quantitative results.",
+      "page": 5,
+      "column": "left",
+      "opening": "Quantitative results. In Table 2, we extensively evaluate",
+      "sourceOpening": "Quantitative results. In Table 2, we extensively evaluate",
+      "role": "Nối bảng sai số với kết luận đúng đối chứng và đúng mẫu số.",
+      "before": "Đã có dữ liệu, metric và nhóm mô hình; giờ mới xem kết quả tổng thể.",
+      "narrative": "Bảng 2 nằm trang 4 vì float; lời diễn giải trang 5 cho rằng họ tuyến tính cạnh tranh mạnh và Repeat đáng chú ý trên Exchange. Muốn kiểm lời tác giả, đếm từng dataset×horizon, giữ MSE và MAE riêng, rồi chọn min 3 Linear và min 4 Transformer nếu đang phát biểu theo họ. Theo ô MSE in, có 35/36 hàng tuyến tính thấp hơn; ILI 24 là ngoại lệ.\n\nTraffic 96 giảm từ 0.587 của FEDformer xuống 0.410 là 30.15% với mẫu số 0.587. Exchange 720 DLinear 0.643 so FEDformer 1.195 giảm 46.19%. Không nói mọi Linear thắng: Repeat 0.823 còn tốt hơn Linear 0.964 và NLinear 1.033 trên Exchange 720. Riêng ô Pyraformer ILI 24 cần cảnh báo MSE/MAE bất nhất nội tại, chưa có artifact để sửa.",
+      "after": "Quan sát một ví dụ dạng sóng để hiểu điểm số che điều gì, nhưng không thay bảng tổng thể.",
+      "qa": [
+        {
+          "question": "Vì sao cột IMP 48% của ILI 24 không chứng minh thắng Transformer tốt nhất?",
+          "answer": "NLinear 1.683 giảm khoảng 47.86% so FEDformer 3.228, nhưng Pyraformer có MSE 1.420 in bảng. So với số 1.420, MSE tuyến tính cao hơn 18.52%. Cần nêu mốc so, không dùng IMP như phép min 4 Transformer tự động."
+        },
+        {
+          "question": "Chọn min theo test có phải cách chọn mô hình để triển khai?",
+          "answer": "Không. Ở đây chỉ tóm tắt một bảng công bố hậu nghiệm. Khi triển khai, cần chọn biến thể và siêu tham số bằng validation rồi giữ test để báo cáo cuối; không chọn theo test rồi coi đó là ước lượng không thiên lệch."
+        }
+      ]
+    },
+    {
+      "id": "qualitative",
+      "section": "comparison",
+      "original": "Qualitative results.",
+      "page": 5,
+      "column": "left → right",
+      "opening": "Qualitative results. As shown in Figure 3, we plot",
+      "sourceOpening": "Qualitative results. As shown in Figure 3, we plot",
+      "role": "Đọc mức nền, biên độ và phát hiện bất nhất chú thích.",
+      "before": "Sai số tổng hợp cho mức tốt/xấu nhưng chưa cho thấy dạng dự báo cụ thể.",
+      "narrative": "Hình 3 minh họa Electricity Sequence 1951, Variate 36 trong PDF này. Nhìn vạch chia lịch sử/tương lai, rồi tại cùng x xem khoảng cách dọc dự báo–groundtruth. DLinear bám mức nền/biên độ tốt hơn các đường đối chứng trong ví dụ chọn; đó không phải mọi cửa sổ, kênh hay dataset.\n\nLời văn nhắc ba dataset nhưng bản AAAI chỉ giữ một panel; caption ghi L=96, T=192 còn đoạn văn ghi T=336. Không lấy một số làm đúng bằng đoán. Khi thuyết trình có thể tránh nêu T của hình, chỉ nói vùng dự báo sau vạch và giữ cảnh báo trong đối chiếu. Bảng 2 vẫn là bằng chứng tổng hợp cần đọc cạnh hình.",
+      "after": "Hình 4 chuyển từ ví dụ đầu ra sang phép thử có chủ đích về chiều dài lịch sử.",
+      "qa": [
+        {
+          "question": "Nếu một hình forecast đẹp thì đã đủ chứng minh mô hình tốt hơn chưa?",
+          "answer": "Chưa. Một cửa sổ có thể được chọn vì dễ nhìn hoặc đặc biệt. Cần metric tổng hợp trên test và giao thức chọn ví dụ; hình hữu ích để hiểu hành vi, mức và biên độ chứ không thay thống kê."
+        },
+        {
+          "question": "Có nên sửa caption T=192 thành T=336 theo lời văn không?",
+          "answer": "Không khi thiếu mã/artifact vẽ hình. Hai phần nguồn mâu thuẫn; nhiệm vụ đọc phải ghi lại sự không thống nhất, không tự chữa bằng suy đoán hoặc nhập hình 3 panel của phiên bản arXiv vào bản AAAI."
+        }
+      ]
+    },
+    {
+      "id": "long-input",
+      "section": "analyses",
+      "original": "Can existing LTSF-Transformers extract temporal relations well from longer input sequences?",
+      "page": 5,
+      "column": "right",
+      "opening": "Can existing LTSF-Transformers extract temporal rela-",
+      "sourceOpening": "Can existing LTSF-Transformers extract temporal rela-",
+      "role": "Kiểm mô hình có tận dụng thêm lịch sử khi Tgiữ cố định không.",
+      "before": "Kết quả tổng thể đặt câu hỏi mô hình có thật dùng được quan hệ xa như kỳ vọng không.",
+      "narrative": "Tác giả đổi L từ 24 đến 720 để dự báo cùng T=720 trên Electricity; hình 4 nằm trang 6. Trục ngang là lịch sử, không là horizon. Ba đường tuyến tính giảm nhìn chung, còn Transformer khác nhau: có đường dao động, gần ổn định hoặc xấu đi. Cần theo từng ký hiệu và giữ cùng T khi so.\n\nKết quả phù hợp nghi vấn các cấu hình Transformer chưa khai thác tốt lịch sử dài; 'overfit nhiễu' là diễn giải tác giả, chưa là nguyên nhân được xác định duy nhất. Cũng không suy Linear luôn hưởng lợi tăng L: phần mở rộng arXiv có phản ví dụ Exchange. Đây là kết luận một bộ, cấu hình và phạm vi L cụ thể.",
+      "after": "Đổi vị trí lịch sử mà giữ cùng L trong Bảng 3 để hỏi vai trò của độ gần.",
+      "qa": [
+        {
+          "question": "L=24→720 có nghĩa dự báo 1 ngày→30 ngày không?",
+          "answer": "Không. Trong Hình 4, T luôn 720 giờ=30 ngày. L=24→720 chỉ đổi quá khứ được nhìn từ 1 ngày thành 30 ngày. L và T là hai lựa chọn khác nhau."
+        },
+        {
+          "question": "Tại sao không đọc hệ số góc từ độ nghiêng pixel của Hình 4?",
+          "answer": "Các nhãn L có khoảng cách số học không đều nhưng được bố trí gần đều trên hình. Nên đọc xu hướng theo các mốc thật, không lấy độ nghiêng theo pixel làm mức giảm MSE mỗi giờ hoặc tự dựng bảng số chưa có."
+        }
+      ]
+    },
+    {
+      "id": "close-far",
+      "section": "analyses",
+      "original": "What can be learned for long-term forecasting?",
+      "page": 5,
+      "column": "right → page 6 left",
+      "opening": "What can be learned for long-term forecasting?",
+      "sourceOpening": "What can be learned for long-term forecasting?",
+      "role": "Kiểm lịch sử gần/xa và giả thuyết đặc tính ổn định.",
+      "before": "Kéo L thay cả lượng thông tin lẫn số mốc; tác giả thử đổi khoảng lịch sử với cùng độ dài.",
+      "narrative": "Close lấy 96 mốc sát đích, Far lấy 96 mốc ngay trước đoạn Close; cùng dự báo tương lai 720 mốc. Electricity/FEDformer 0.251→0.265 cho chênh lệch không lớn; Traffic/Autoformer 0.677→0.675 thậm chí tốt hơn nhẹ. Đoạn bắt đầu sau Hình 3 và bảng 3 ở trang 5, tiếp bên dưới Hình 4 trang 6.\n\nTác giả diễn giải dự báo xa có thể phụ thuộc trend/chu kỳ hơn dao động gần sát. Nhưng hai đoạn liền nhau có thể vẫn chứa mẫu giống nhau; phép thử này không nói mọi dữ liệu gần nhất vô ích. Giữ đích cố định khác hẳn dịch cả đích sang quá khứ; khi trình bày phải chỉ đúng ba đoạn Far–Close–future.",
+      "after": "Bảng 4 thử độ cần thiết của các khối kiến trúc thay vì vị trí đầu vào.",
+      "qa": [
+        {
+          "question": "Far có phải dự báo một tương lai khác Close không?",
+          "answer": "Không. Đích 720 bước được giữ nguyên, chỉ đoạn 96 bước đầu vào bị lùi. Nếu đổi luôn đích thì không còn phép thử độ gần mô tả trong Bảng 3."
+        },
+        {
+          "question": "Chênh MSE nhỏ có chứng minh mô hình chỉ học chu kỳ không?",
+          "answer": "Không. Nó phù hợp giả thuyết sử dụng đặc tính ổn định, nhưng nhiều cơ chế khác có thể tạo độ nhạy nhỏ. Cần thêm đối chứng và artifact để xác định thông tin mô hình dùng, không đoán từ một bảng gần–xa."
+        }
+      ]
+    },
+    {
+      "id": "simplification",
+      "section": "analyses",
+      "original": "Are the self-attention scheme effective for LTSF?",
+      "page": 6,
+      "column": "left",
+      "opening": "Are the self-attention scheme effective for LTSF?",
+      "sourceOpening": "Are the self-attention scheme effective for LTSF?",
+      "role": "Kiểm chuỗi rút gọn Informer và giới hạn cô lập nguyên nhân.",
+      "before": "Nếu mô hình phức tạp không tận dụng thêm lịch sử, cần thử bỏ/thay từng nhóm thiết kế.",
+      "narrative": "Bảng 4 đi qua Informer→Att.-Linear→Embed+Linear→Linear. Với Exchange 96, các MSE là 0.847→1.003→0.173→0.084: điểm cuối tốt hơn nhiều nhưng bước đầu xấu đi. Vì vậy câu trong lời văn hàm ý tốt dần cần được hạn chế bằng ô số, không nói mọi bước đều cải thiện.\n\nPhép rút gọn thay dung lượng, đường tối ưu và các khối phụ; nó tạo đối chứng mạnh cho tính cần thiết của kiến trúc đang xét nhưng không cô lập riêng attention là nguồn gây lỗi. Cũng không nhập Linear 0.084 ở bảng 4 với 0.082 ở bảng 2 thành cùng một run; mỗi bảng thuộc thiết lập/thử nghiệm riêng.",
+      "after": "Bảng 5 tác động lên thứ tự dữ liệu để đo độ nhạy khác nhau giữa mô hình.",
+      "qa": [
+        {
+          "question": "Tại sao Att.-Linear xấu hơn nhưng Linear cuối tốt hơn không mâu thuẫn?",
+          "answer": "Các bước thay các thành phần khác nhau, có những tương tác giữa embedding, khối phụ và tối ưu. Hiệu ứng của một thay đổi không cộng độc lập; rút gọn dần không bảo đảm đường MSE đơn điệu."
+        },
+        {
+          "question": "Bảng 4 có chứng minh mọi attention là dư thừa không?",
+          "answer": "Không. Nó khảo sát các biến thể của Informer trên hai bộ và các horizon nêu trong bảng. Không bao phủ mọi attention, đầu vào, đặc trưng ngoại sinh hoặc mô hình thời điểm khác."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "section": "analyses",
+      "original": "Can existing LTSF-Transformers preserve temporal order well?",
+      "page": 6,
+      "column": "left → right",
+      "opening": "Can existing LTSF-Transformers preserve temporal or-",
+      "sourceOpening": "Can existing LTSF-Transformers preserve temporal or-",
+      "role": "Đo độ nhạy khi phá thứ tự và giữ khác biệt Exchange/ETTh1.",
+      "before": "Rút gọn khối xử lý chưa trực tiếp hỏi mô hình dùng vị trí đầu vào mạnh đến đâu.",
+      "narrative": "Shuf hoán vị toàn cửa sổ, Half-Ex đổi hai nửa trước embedding. Bảng 5 trang 7 báo Exchange và ETTh1. Exchange 96: Linear 0.080→0.133 tăng 66.25%, còn FEDformer 0.161→0.160 thay đổi rất ít. Điều đó cho độ nhạy khác nhau trong phép thử, không phải đo lượng thông tin thời gian bằng bit.\n\nETTh1 lại làm Autoformer/FEDformer xấu đi nhiều khi Shuffle, cho thấy temporal bias có tác dụng trên chuỗi có mẫu rõ. Đừng bỏ đoạn này để giữ câu chuyện 'Transformer không học thứ tự'. Một số Average Drop nhất là Informer không khớp ô in; dùng ô cụ thể đã đối chiếu thay vì gán mức trung bình có vấn đề thành giá trị xác nhận.",
+      "after": "Thử bỏ loại embedding để xem các thiết kế dựa vào vị trí/lịch ra sao.",
+      "qa": [
+        {
+          "question": "Mô hình ít đổi MSE khi Shuffle có chứng minh hoàn toàn không dùng thứ tự không?",
+          "answer": "Không. Mức nhạy còn tùy dữ liệu, mask, đường thông tin khác và Shift do hoán vị. Kếtquả phù hợp việc dùng ít một số quan hệ thứ tự nhưng không xác định toàn bộ cơ chế hoặc chứng minh tính bất biến của mạng."
+        },
+        {
+          "question": "Tăng 66.25% của Linear Exchange 96 có phải Average Drop 27.26% không?",
+          "answer": "Không. 66.25% tính riêng (0.133−0.080)/0.080; 27.26% là hàng tổng hợp qua horizon được in. Phải giữ mẫu số, phạm vi và cảnh báo những hàng trung bình không khớp số công bố."
+        }
+      ]
+    },
+    {
+      "id": "embedding-ablation",
+      "section": "analyses",
+      "original": "How effective are different embedding strategies?",
+      "page": 6,
+      "column": "right",
+      "opening": "How effective are different embedding strategies?",
+      "sourceOpening": "How effective are different embedding strategies?",
+      "role": "Kiểm vai trò vị trí và timestamp theo từng kiến trúc.",
+      "before": "Shuffle phá nhiều quan hệ; ablation embedding nhắm cụ thể cách cấp thông tin thời gian.",
+      "narrative": "Bảng 6 trang 7 dùng Traffic, L=96, bốn horizon. Informer T=96 tăng MSE 0.719→1.035 khi bỏ positional, và 0.754 khi bỏ temporal. Autoformer/FEDformer không phản ứng giống hệt; một số cấu hình bỏ positional còn tốt hơn, do chúng còn cơ chế phân rã, tương quan hoặc miền tần số.\n\nKhông lấy cột All của Bảng 6 làm nguyên cột ở Bảng 2: FEDformer 0.597 khác 0.587 và Autoformer 0.629 khác 0.613 ở T=96. Bảng chính khớp cấu hình không positional ở nhiều hàng. Bài học là một thành phần có giá trị phụ thuộc kiến trúc và giao thức, không phải positional luôn hại hoặc timestamp luôn đủ.",
+      "after": "Từ thiết kế, đổi sang giải thích khả dĩ về lượng dữ liệu huấn luyện.",
+      "qa": [
+        {
+          "question": "Bỏ positional khỏi FEDformer làm MSE thấp hơn có phủ nhận vai trò thời gian không?",
+          "answer": "Không. FEDformer còn những thiên kiến thời gian và khối miền tần số. Thí nghiệm chỉ cho biết loại mã vị trí cố định thêm vào không có lợi trong cấu hình đó, không xóa mọi thông tin thứ tự/lịch khỏi mô hình."
+        },
+        {
+          "question": "Vì sao phải nêu L=96 khi đọc bảng này?",
+          "answer": "Nó là điều kiện vào của phép ablation. Hiệu ứng bỏ embedding có thể đổi theo chiều dài cửa sổ; không lấy điểm L=96 làm kết luận về mọi L hoặc so trực tiếp với Linear ở L=336 mà không nêu khác biệt."
+        }
+      ]
+    },
+    {
+      "id": "data-size",
+      "section": "analyses",
+      "original": "Is training data size a limiting factor for existing LTSF-Transformers?",
+      "page": 6,
+      "column": "right → page 7 left",
+      "opening": "Is training data size a limiting factor for existing LTSF-",
+      "sourceOpening": "Is training data size a limiting factor for existing LTSF-",
+      "role": "Kiểm một lời giải thích vềquy mô train nhưng giữ nhiễu phân phối.",
+      "before": "Transformer có thể cần nhiều dữ liệu hơn; tác giả thử xem thêm phần dữ liệu hiện có có đang giúp không.",
+      "narrative": "Trên Traffic, tập Ori khoảng 70% của 17.544 giờ được so với Short 8.760 giờ, một năm. Bảng 7 cho FEDformer thường tốt hơn ở Short: T=96 từ 0.587 xuống 0.568. Autoformer có ngoại lệ T=192 từ 0.616 lên 0.621, không phải mọi ô đều giảm.\n\nTác giả không kết luận nên luôn dùng ít dữ liệu. Cắt thời gian vừa đổi số mốc vừa đổi mẫu chu kỳ, độ gần và phân phối, như diễn giải về năm tròn trong paper. Do đó kết quả thách thức lời giải thích đơn giản 'thiếu dữ liệu là lý do duy nhất', không phủ nhận khả năng scale lớn hoặc pretraining của những mô hình khác.",
+      "after": "Cuối cùng đọc chi phí đo thực để so với các lập luận Big-O.",
+      "qa": [
+        {
+          "question": "Short tốt hơn có nghĩa dùng nhiều dữ liệu gây overfit chắc chắn không?",
+          "answer": "Không xác định duy nhất được nguyên nhân. Short khác cả khoảng thời gian, cấu trúc chu kỳ và phân phối. Muốn tách riêng lượng dữ liệu cần thiết kế kiểm soát các yếu tố này và báo độ biến thiên."
+        },
+        {
+          "question": "Bảng 7 có bác bỏ việc Transformer hiện đại có thể scale tốt không?",
+          "answer": "Không. Nó chỉ so hai độ dài train của các mô hình và dataset đang khảo sát. Không kiểm scale tiền huấn luyện, thêm chuỗi khác hay những thiết kế sau 2023."
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "section": "analyses",
+      "original": "Is efficiency really a top-level priority?",
+      "page": 7,
+      "column": "left → right",
+      "opening": "Is efficiency really a top-level priority?",
+      "sourceOpening": "Is efficiency really a top-level priority?",
+      "role": "Đối chiếu tham số/MACs/thời gian/bộ nhớ và phạm vi đo.",
+      "before": "Giảm chi phí attention lý thuyết là động cơ của nhiều baseline, cần xem lợi ích khi chạy thật.",
+      "narrative": "Bảng 8 giữ Electricity, L=96, T=720, trên Titan Xp; thời gian trung bình 5 lần. DLinear 139.7 K tham số, 0.4 ms so FEDformer 20.68 M, 40.5 ms. Đọc đủ cả cột: Pyraformer 241.4 M tham số nhưng 3.4 ms, cho thấy tham số không tự xếp hạng độ trễ.\n\nBig-O đếm cách tài nguyên tăng theo kích thước với giả định giữ các chiều khác. GPU còn phụ thuộc kernels, song song, batch, truyền dữ liệu và khối phụ. Vì vậy kết quả là chi phí suy luận của harness này, không phải tốc độ train, điện năng, CPU hay GPU tối thiểu. Tham số DLinear khớp 2 T(L+1) trong code có bias, khác công thức bỏ bias ở nguồn bổ sung.",
+      "after": "Đọc Conclusion như tổng hợp bằng chứng có giới hạn, không lời phủ định toàn kiến trúc.",
+      "qa": [
+        {
+          "question": "40.5/0.4=101.25 có nên nói nhanh chính xác 101.25 lần không?",
+          "answer": "Tỷ lệ số in là đúng nhưng thời gian đã làm tròn và phụ thuộc phép đo. Nói 0.4 ms so 40.5 ms trong cấu hình được đo chính xác về phạm vi hơn một hệ số phổ quát cho mọi máy và batch."
+        },
+        {
+          "question": "Đường truyền O(1) của Linear có mâu thuẫn phép nhân O(BCTL) không?",
+          "answer": "Không. O(1) trong phần mở rộng nói số tầng/cạnh từ đầu vào tới đầu ra; tổng số phép nhân cộng vẫn tăng theo batch, kênh, T, L. Hai đại lượng đếm khác nhau, không thay thế lẫn nhau."
+        }
+      ]
+    },
+    {
+      "id": "conclusion-statement",
+      "section": "conclusion",
+      "original": "Conclusion.",
+      "page": 7,
+      "column": "right",
+      "opening": "Conclusion. This work questions the effectiveness of",
+      "sourceOpening": "Conclusion. This work questions the effectiveness of",
+      "role": "Khóa đóng góp đánh giá và kết luận hỗtrợ bởi benchmark.",
+      "before": "Đã đọc cả sai số, phép chẩn đoán và chi phí, cần trả lời lại câu hỏi mở đầu.",
+      "narrative": "Kết luận của tác giả nhấn công trình không chỉ đề xuất Linear, mà đặt câu hỏi, đưa so sánh bất ngờ và khảo sát nhiều góc để xét lời hứa của LTSF-Transformers. Baseline DMS đơn giản mạnh làm cho đối chứng và giao thức trở thành phần trung tâm của đánh giá kiến trúc.\n\nCách diễn đạt sau khi đối chiếu nguồn là 'trên các benchmark và cấu hình công bố, họ Linear là đối chứng rất mạnh'. Giữ ngoại lệ, khác look-back, nguồn kết quả và lỗi ô in cạnh phát biểu đó. Không biến nghiên cứu 2023 thành phán quyết cho tất cả Transformer hiện nay hoặc cho mọi tác vụ chuỗi thời gian.",
+      "after": "Future work nói rõ giới hạn dung lượng và phần còn mở.",
+      "qa": [
+        {
+          "question": "Có thể giữ giá trị bài ngay khi phát hiện lỗi bảng không?",
+          "answer": "Có. Đối chứng đơn giản và nhiều phép thử vẫn có giá trị, nhưng mức kết luận phải dựa trên số và điều kiện đọc được. Ghi rõ lỗi, không làm trơn câu chuyện, giúp tách đóng góp vững khỏi chi tiết chưa xác nhận."
+        },
+        {
+          "question": "Câu kết nào phù hợp để nói trước lớp?",
+          "answer": "'Các cấu hình được khảo sát cho thấy Linear DMS là đối chứng rất mạnh; vì thế lợi ích của kiến trúc phức tạp cần được kiểm trên cùng giao thức.' Câu này giữ phát hiện thực nghiệm mà không khẳng định định lý mọi mô hình."
+        }
+      ]
+    },
+    {
+      "id": "future-work",
+      "section": "conclusion",
+      "original": "Future work.",
+      "page": 7,
+      "column": "right",
+      "opening": "Future work. LTSF-Linear has a limited model capacity,",
+      "sourceOpening": "Future work. LTSF-Linear has a limited model capacity,",
+      "role": "Nêu điểm dừng của tác giả và mở câu hỏi thiết kế mới.",
+      "before": "Một đối chứng mạnh không có nghĩa nó bao phủ mọi quan hệ mà dữ liệu có thể đòi hỏi.",
+      "narrative": "Tác giả thừa nhận dung lượng LTSF-Linear hạn chế và xem nó như baseline dễ diễn giải; mô hình mới, xử lý dữ liệu và benchmark còn nhiều dư địa. Một phép affine không tự biểu diễn quan hệ phi tuyến tùy ý hoặc trao đổi thông tin giữa kênh khi cấu hình độc lập.\n\nĐây là điểm chuyển phù hợp từ paper sang cải tiến của nhóm: giữ rõ cái gì do Zeng đề xuất, cái gì là thiết kế dự án và đâu là kết quả mới cần log riêng. Tên 'cải tiến' là mục tiêu, không tự chứng minh đã tốt hơn; phải giữ ngoại lệ của thực nghiệm nhóm khi kể tiếp.",
+      "after": "Acknowledgments và References là phần nguồn/hành chính; phụ lục arXiv nếu đọc tiếp phải gắn phiên bản riêng.",
+      "qa": [
+        {
+          "question": "Thiếu dung lượng có nghĩa Linear sẽ luôn kém khi tăng dữ liệu không?",
+          "answer": "Không. Nó giới hạn họ hàm có thể biểu diễn, nhưng sai số tổng thể còn gồm độ nhiễu và ước lượng. Mô hình phức tạp chỉ hữu ích khi dữ liệu và giao thức cho phép học thêm cấu trúc có ích."
+        },
+        {
+          "question": "Có thể dùng Bảng 2 chứng minh phương án sửa DLinear của nhóm tốt hơn không?",
+          "answer": "Không. Bảng 2 chấm các mô hình của paper. Phương án nhóm cần benchmark, split, baseline, metric và log riêng; chỉ có thể dùng paper làm động cơ và đối chứng thiết kế, chứ không mượn kết quả như đã chấm mô hình mới."
+        }
+      ]
+    }
+  ]
+}

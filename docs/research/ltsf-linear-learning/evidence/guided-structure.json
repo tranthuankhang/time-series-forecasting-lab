@@ -1,0 +1,1010 @@
+{
+  "schema": "guided-reading/1",
+  "entries": [
+    {
+      "id": "paper-abstract",
+      "original": "Abstract",
+      "vi": "Tóm tắt",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        1
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [
+        1
+      ],
+      "breadcrumb": "Abstract",
+      "objects": []
+    },
+    {
+      "id": "paper-introduction",
+      "original": "Introduction",
+      "vi": "Mở đầu: từ thành công kiến trúc đến câu hỏi kiểm chứng",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        1,
+        2
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [
+        1
+      ],
+      "breadcrumb": "Introduction",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-context",
+      "original": "Time series are ubiquitous",
+      "vi": "Bối cảnh và ứng dụng",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        1
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [],
+      "breadcrumb": "Introduction → Bối cảnh và ứng dụng",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-attention",
+      "original": "The main working power",
+      "vi": "Lập luận về thứ tự",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        1
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [],
+      "breadcrumb": "Introduction → Lập luận về thứ tự",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-dms",
+      "original": "Moreover, while existing",
+      "vi": "Yếu tố chiến lược bị lẫn với kiến trúc",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        1
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [
+        3
+      ],
+      "breadcrumb": "Introduction → Yếu tố chiến lược bị lẫn với kiến trúc",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-hypothesis",
+      "original": "Not all time series are predictable",
+      "vi": "Giả thuyết và baseline kiểm chứng",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        1
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=1",
+      "slides": [],
+      "breadcrumb": "Introduction → Giả thuyết và baseline kiểm chứng",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-contributions",
+      "original": "To sum up, the contributions",
+      "vi": "Ba đóng góp được tuyên bố",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        2
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [],
+      "breadcrumb": "Introduction → Ba đóng góp được tuyên bố",
+      "objects": []
+    },
+    {
+      "id": "paper-intro-scope",
+      "original": "With the above, we conclude",
+      "vi": "Giới hạn và bước chuyển",
+      "level": 3,
+      "parent": "paper-introduction",
+      "pages": [
+        2
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [],
+      "breadcrumb": "Introduction → Giới hạn và bước chuyển",
+      "objects": []
+    },
+    {
+      "id": "paper-preliminaries",
+      "original": "Preliminaries: TSF Problem Formulation",
+      "vi": "Kiến thức chuẩn bị: phát biểu bài toán dự báo",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        2
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [
+        3,
+        4
+      ],
+      "breadcrumb": "Preliminaries: TSF Problem Formulation",
+      "objects": [
+        "Ký hiệu L×C→T×C; batch; IMS/DMS; hình ETTh2 của dự án"
+      ]
+    },
+    {
+      "id": "paper-transformers",
+      "original": "Transformer-Based LTSF Solutions",
+      "vi": "Các giải pháp LTSF dựa trên Transformer",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        2,
+        3
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [
+        6
+      ],
+      "breadcrumb": "Transformer-Based LTSF Solutions",
+      "objects": [
+        "Hình 1 (PDF tr.3)"
+      ]
+    },
+    {
+      "id": "paper-decomposition",
+      "original": "Time series decomposition:",
+      "vi": "Time series decomposition:",
+      "level": 3,
+      "parent": "paper-transformers",
+      "pages": [
+        2
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [],
+      "breadcrumb": "Transformer-Based LTSF Solutions → Time series decomposition:",
+      "objects": []
+    },
+    {
+      "id": "paper-embedding",
+      "original": "Input embedding strategies:",
+      "vi": "Input embedding strategies:",
+      "level": 3,
+      "parent": "paper-transformers",
+      "pages": [
+        2,
+        3
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=2",
+      "slides": [],
+      "breadcrumb": "Transformer-Based LTSF Solutions → Input embedding strategies:",
+      "objects": []
+    },
+    {
+      "id": "paper-attention",
+      "original": "Self-attention schemes:",
+      "vi": "Self-attention schemes:",
+      "level": 3,
+      "parent": "paper-transformers",
+      "pages": [
+        3
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+      "slides": [],
+      "breadcrumb": "Transformer-Based LTSF Solutions → Self-attention schemes:",
+      "objects": []
+    },
+    {
+      "id": "paper-decoders",
+      "original": "Decoders:",
+      "vi": "Decoders:",
+      "level": 3,
+      "parent": "paper-transformers",
+      "pages": [
+        3
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+      "slides": [
+        6
+      ],
+      "breadcrumb": "Transformer-Based LTSF Solutions → Decoders:",
+      "objects": [
+        "Hình1 (tr3), theo mục cha Transformer-Based LTSF Solutions"
+      ]
+    },
+    {
+      "id": "paper-baseline",
+      "original": "An Embarrassingly Simple Baseline for LTSF",
+      "vi": "Một đối chứng đơn giản đến bất ngờ cho LTSF",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+      "slides": [],
+      "breadcrumb": "An Embarrassingly Simple Baseline for LTSF",
+      "objects": [
+        "Hình 2 (PDF tr.3)"
+      ]
+    },
+    {
+      "id": "paper-linear",
+      "original": "To validate this hypothesis, we present the simplest DMS",
+      "vi": "To validate this hypothesis, we present the simplest DMS",
+      "level": 3,
+      "parent": "paper-baseline",
+      "pages": [
+        3,
+        4
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=3",
+      "slides": [
+        5
+      ],
+      "breadcrumb": "An Embarrassingly Simple Baseline for LTSF → To validate this hypothesis, we present the simplest DMS",
+      "objects": [
+        "Công thức không đánh số: X̂ᵢ=WXᵢ (PDF tr.3,4)",
+        "Hình2 (tr3), theo mục cha Baseline"
+      ]
+    },
+    {
+      "id": "paper-dlinear",
+      "original": "Specifically, DLinear is a combination of a Decompo-",
+      "vi": "Specifically, DLinear is a combination of a Decompo-",
+      "level": 3,
+      "parent": "paper-baseline",
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=4",
+      "slides": [
+        5
+      ],
+      "breadcrumb": "An Embarrassingly Simple Baseline for LTSF → Specifically, DLinear is a combination of a Decompo-",
+      "objects": [
+        "Diễn giải từ code: MA25, padding, hai nhánh; ví dụ giảng dạy K3; suy luận affine và tham số"
+      ]
+    },
+    {
+      "id": "paper-nlinear",
+      "original": "Meanwhile, to boost the performance of LTSF-Linear",
+      "vi": "Meanwhile, to boost the performance of LTSF-Linear",
+      "level": 3,
+      "parent": "paper-baseline",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        5
+      ],
+      "breadcrumb": "An Embarrassingly Simple Baseline for LTSF → Meanwhile, to boost the performance of LTSF-Linear",
+      "objects": [
+        "Diễn giải từ code: trừ/cộng mốc cuối; suy luận dịch mức"
+      ]
+    },
+    {
+      "id": "paper-experiments",
+      "original": "Experiments",
+      "vi": "Thực nghiệm",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [],
+      "breadcrumb": "Experiments",
+      "objects": []
+    },
+    {
+      "id": "paper-settings",
+      "original": "Experimental Settings",
+      "vi": "Thiết lập thực nghiệm",
+      "level": 2,
+      "parent": "paper-experiments",
+      "pages": [
+        5
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [],
+      "breadcrumb": "Experiments → Experimental Settings",
+      "objects": []
+    },
+    {
+      "id": "paper-dataset",
+      "original": "Dataset.",
+      "vi": "Dataset.",
+      "level": 3,
+      "parent": "paper-settings",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        7
+      ],
+      "breadcrumb": "Experiments → Experimental Settings → Dataset.",
+      "objects": [
+        "Bảng 1 (PDF tr.4)"
+      ]
+    },
+    {
+      "id": "paper-metrics",
+      "original": "Evaluation metric.",
+      "vi": "Evaluation metric.",
+      "level": 3,
+      "parent": "paper-settings",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        8
+      ],
+      "breadcrumb": "Experiments → Experimental Settings → Evaluation metric.",
+      "objects": [
+        "MAE/MSE, trung bình theo cửa sổ×horizon×kênh; z-score theo code"
+      ]
+    },
+    {
+      "id": "paper-methods",
+      "original": "Compared methods.",
+      "vi": "Compared methods.",
+      "level": 3,
+      "parent": "paper-settings",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        6
+      ],
+      "breadcrumb": "Experiments → Experimental Settings → Compared methods.",
+      "objects": []
+    },
+    {
+      "id": "paper-comparison",
+      "original": "Comparison with Transformers",
+      "vi": "So sánh với Transformer",
+      "level": 2,
+      "parent": "paper-experiments",
+      "pages": [
+        5
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [],
+      "breadcrumb": "Experiments → Comparison with Transformers",
+      "objects": []
+    },
+    {
+      "id": "paper-quantitative",
+      "original": "Quantitative results.",
+      "vi": "Quantitative results.",
+      "level": 3,
+      "parent": "paper-comparison",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        9
+      ],
+      "breadcrumb": "Experiments → Comparison with Transformers → Quantitative results.",
+      "objects": [
+        "Bảng 2 (PDF tr.4)"
+      ]
+    },
+    {
+      "id": "paper-qualitative",
+      "original": "Qualitative results.",
+      "vi": "Qualitative results.",
+      "level": 3,
+      "parent": "paper-comparison",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        8
+      ],
+      "breadcrumb": "Experiments → Comparison with Transformers → Qualitative results.",
+      "objects": [
+        "Hình 3 (PDF tr.5)"
+      ]
+    },
+    {
+      "id": "paper-analyses",
+      "original": "More Analyses on Transformer-Based Solutions",
+      "vi": "Phân tích sâu các giải pháp Transformer",
+      "level": 2,
+      "parent": "paper-experiments",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions",
+      "objects": []
+    },
+    {
+      "id": "paper-long-input",
+      "original": "Can existing LTSF-Transformers extract temporal relations well from longer input sequences?",
+      "vi": "Can existing LTSF-Transformers extract temporal relations well from longer input sequences?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        5
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        10
+      ],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → Can existing LTSF-Transformers extract temporal relations well from longer input sequences?",
+      "objects": [
+        "Hình 4 (PDF tr.6)"
+      ]
+    },
+    {
+      "id": "paper-close-far",
+      "original": "What can be learned for long-term forecasting?",
+      "vi": "What can be learned for long-term forecasting?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        5,
+        6
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=5",
+      "slides": [
+        10
+      ],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → What can be learned for long-term forecasting?",
+      "objects": [
+        "Bảng 3 (PDF tr.5)"
+      ]
+    },
+    {
+      "id": "paper-simplification",
+      "original": "Are the self-attention scheme effective for LTSF?",
+      "vi": "Are the self-attention scheme effective for LTSF?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        6
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+      "slides": [],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → Are the self-attention scheme effective for LTSF?",
+      "objects": [
+        "Bảng 4 (PDF tr.6)"
+      ]
+    },
+    {
+      "id": "paper-order",
+      "original": "Can existing LTSF-Transformers preserve temporal order well?",
+      "vi": "Can existing LTSF-Transformers preserve temporal order well?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        6
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+      "slides": [
+        10
+      ],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → Can existing LTSF-Transformers preserve temporal order well?",
+      "objects": [
+        "Bảng 5 (PDF tr.7)"
+      ]
+    },
+    {
+      "id": "paper-embedding-ablation",
+      "original": "How effective are different embedding strategies?",
+      "vi": "How effective are different embedding strategies?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        6
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+      "slides": [],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → How effective are different embedding strategies?",
+      "objects": [
+        "Bảng 6 (PDF tr.7)"
+      ]
+    },
+    {
+      "id": "paper-data-size",
+      "original": "Is training data size a limiting factor for existing LTSF-Transformers?",
+      "vi": "Is training data size a limiting factor for existing LTSF-Transformers?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        6,
+        7
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=6",
+      "slides": [],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → Is training data size a limiting factor for existing LTSF-Transformers?",
+      "objects": [
+        "Bảng 7 (PDF tr.7)"
+      ]
+    },
+    {
+      "id": "paper-efficiency",
+      "original": "Is efficiency really a top-level priority?",
+      "vi": "Is efficiency really a top-level priority?",
+      "level": 3,
+      "parent": "paper-analyses",
+      "pages": [
+        7
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+      "slides": [
+        10
+      ],
+      "breadcrumb": "Experiments → More Analyses on Transformer-Based Solutions → Is efficiency really a top-level priority?",
+      "objects": [
+        "Bảng 8 (PDF tr.7)"
+      ]
+    },
+    {
+      "id": "paper-conclusion",
+      "original": "Conclusion and Future Work",
+      "vi": "Kết luận và hướng tiếp theo",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        7
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+      "slides": [
+        1
+      ],
+      "breadcrumb": "Conclusion and Future Work",
+      "objects": []
+    },
+    {
+      "id": "paper-conclusion-statement",
+      "original": "Conclusion.",
+      "vi": "Conclusion.",
+      "level": 3,
+      "parent": "paper-conclusion",
+      "pages": [
+        7
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+      "slides": [],
+      "breadcrumb": "Conclusion and Future Work → Conclusion.",
+      "objects": []
+    },
+    {
+      "id": "paper-future-work",
+      "original": "Future work.",
+      "vi": "Future work.",
+      "level": 3,
+      "parent": "paper-conclusion",
+      "pages": [
+        7
+      ],
+      "kind": "paragraph",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+      "slides": [],
+      "breadcrumb": "Conclusion and Future Work → Future work.",
+      "objects": []
+    },
+    {
+      "id": "paper-acknowledgments",
+      "original": "Acknowledgments",
+      "vi": "Lời cảm ơn",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        7
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=7",
+      "slides": [],
+      "breadcrumb": "Acknowledgments",
+      "objects": []
+    },
+    {
+      "id": "paper-references",
+      "original": "References",
+      "vi": "Tài liệu tham khảo",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        8
+      ],
+      "kind": "heading",
+      "source": "PDF AAAI2023",
+      "pdfHref": "../../assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf#page=8",
+      "slides": [],
+      "breadcrumb": "References",
+      "objects": []
+    },
+    {
+      "id": "app-a",
+      "original": "A. Related Work: Non-Transformer-Based TSF Solutions",
+      "vi": "Công trình liên quan: Các cách dự báo không dùng Transformer",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        9
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → A. Related Work: Non-Transformer-Based TSF Solutions",
+      "objects": []
+    },
+    {
+      "id": "app-b",
+      "original": "B. Experimental Details",
+      "vi": "Chi tiết thực nghiệm",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        9
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → B. Experimental Details",
+      "objects": []
+    },
+    {
+      "id": "app-b1",
+      "original": "B.1. Data Descriptions",
+      "vi": "Mô tả dữ liệu",
+      "level": 2,
+      "parent": "app-b",
+      "pages": [
+        9
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+      "slides": [
+        7
+      ],
+      "breadcrumb": "Phụ lục arXivv3 → B.1. Data Descriptions",
+      "objects": []
+    },
+    {
+      "id": "app-b2",
+      "original": "B.2. Implementation Details",
+      "vi": "Chi tiết triển khai",
+      "level": 2,
+      "parent": "app-b",
+      "pages": [
+        9
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=9",
+      "slides": [
+        8
+      ],
+      "breadcrumb": "Phụ lục arXivv3 → B.2. Implementation Details",
+      "objects": []
+    },
+    {
+      "id": "app-c",
+      "original": "C. Additional Comparison with Transformers",
+      "vi": "So sánh bổ sung với Transformer",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        10,
+        11,
+        12
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → C. Additional Comparison with Transformers",
+      "objects": []
+    },
+    {
+      "id": "app-c1",
+      "original": "C.1. Comparison of Univariate Forecasting",
+      "vi": "So sánh dự báo đơn biến",
+      "level": 2,
+      "parent": "app-c",
+      "pages": [
+        10,
+        11
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → C.1. Comparison of Univariate Forecasting",
+      "objects": [
+        "Bảng9v3 (PDFv3 tr11)"
+      ]
+    },
+    {
+      "id": "app-c2",
+      "original": "C.2. Comparison under Different Look-back Windows",
+      "vi": "So sánh với các cửa sổ lịch sử khác nhau",
+      "level": 2,
+      "parent": "app-c",
+      "pages": [
+        10,
+        12
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → C.2. Comparison under Different Look-back Windows",
+      "objects": [
+        "Hình6v3 (PDFv3 tr12)"
+      ]
+    },
+    {
+      "id": "app-d",
+      "original": "D. Ablation study on the LTSF-Linear",
+      "vi": "Phân tích bóc tách họ LTSF-Linear",
+      "level": 1,
+      "parent": null,
+      "pages": [
+        10,
+        11,
+        13
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → D. Ablation study on the LTSF-Linear",
+      "objects": []
+    },
+    {
+      "id": "app-d1",
+      "original": "D.1. Motivation of NLinear",
+      "vi": "Động cơ của NLinear",
+      "level": 2,
+      "parent": "app-d",
+      "pages": [
+        10,
+        11
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → D.1. Motivation of NLinear",
+      "objects": [
+        "Hình5v3 (PDFv3 tr11)"
+      ]
+    },
+    {
+      "id": "app-d2",
+      "original": "D.2. The Features of LTSF-Linear",
+      "vi": "Các đặc tính của LTSF-Linear",
+      "level": 2,
+      "parent": "app-d",
+      "pages": [
+        10
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → D.2. The Features of LTSF-Linear",
+      "objects": []
+    },
+    {
+      "id": "app-d3",
+      "original": "D.3. Interpretability of LTSF-Linear",
+      "vi": "Khả năng diễn giải của LTSF-Linear",
+      "level": 2,
+      "parent": "app-d",
+      "pages": [
+        10,
+        11,
+        13
+      ],
+      "kind": "appendix-heading",
+      "source": "arXiv:2205.13504v3",
+      "pdfHref": "../../../tmp/arxiv/2205.13504v3/arxiv-v3.pdf#page=10",
+      "slides": [],
+      "breadcrumb": "Phụ lục arXivv3 → D.3. Interpretability of LTSF-Linear",
+      "objects": [
+        "Hình7v3 (PDFv3 tr13)"
+      ]
+    }
+  ],
+  "formalOrder": [
+    "paper-abstract",
+    "paper-introduction",
+    "paper-preliminaries",
+    "paper-transformers",
+    "paper-baseline",
+    "paper-experiments",
+    "paper-settings",
+    "paper-comparison",
+    "paper-analyses",
+    "paper-conclusion",
+    "paper-acknowledgments",
+    "paper-references",
+    "app-a",
+    "app-b",
+    "app-b1",
+    "app-b2",
+    "app-c",
+    "app-c1",
+    "app-c2",
+    "app-d",
+    "app-d1",
+    "app-d2",
+    "app-d3"
+  ],
+  "slideMap": {
+    "1": [
+      "paper-abstract",
+      "paper-introduction",
+      "paper-conclusion"
+    ],
+    "2": [
+      "paper-title-context"
+    ],
+    "3": [
+      "paper-intro-dms",
+      "paper-preliminaries"
+    ],
+    "4": [
+      "paper-preliminaries"
+    ],
+    "5": [
+      "paper-linear",
+      "paper-dlinear",
+      "paper-nlinear"
+    ],
+    "6": [
+      "paper-transformers",
+      "paper-decoders",
+      "paper-methods"
+    ],
+    "7": [
+      "paper-dataset",
+      "app-b1"
+    ],
+    "8": [
+      "paper-metrics",
+      "paper-qualitative",
+      "app-b2"
+    ],
+    "9": [
+      "paper-quantitative"
+    ],
+    "10": [
+      "paper-long-input",
+      "paper-close-far",
+      "paper-order",
+      "paper-efficiency"
+    ]
+  },
+  "orientation": [
+    {
+      "target": "paper-abstract",
+      "label": "Title và Abstract"
+    },
+    {
+      "target": "paper-conclusion",
+      "label": "Conclusion and Future Work"
+    },
+    {
+      "target": "paper-quantitative",
+      "label": "Bảng2"
+    },
+    {
+      "target": "paper-long-input",
+      "label": "Hình4"
+    },
+    {
+      "target": "paper-introduction",
+      "label": "Introduction"
+    }
+  ],
+  "pdfHash": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+  "sourceNumbering": "none",
+  "equationNumbering": "none"
+}

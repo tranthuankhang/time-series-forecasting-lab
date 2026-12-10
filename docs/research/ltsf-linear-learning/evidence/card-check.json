@@ -1,0 +1,120 @@
+{
+  "paper": "paper-pages.md",
+  "grade": "unknown",
+  "claims": {
+    "method-shared": {
+      "id": "method-shared",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "method-DLinear": {
+      "id": "method-DLinear",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "method-NLinear": {
+      "id": "method-NLinear",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "design-baselines": {
+      "id": "design-baselines",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "design-Repeat": {
+      "id": "design-Repeat",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "design-table-source": {
+      "id": "design-table-source",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "design-horizons": {
+      "id": "design-horizons",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-traffic": {
+      "id": "result-traffic",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "derived-traffic-reduction": {
+      "id": "derived-traffic-reduction",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-exchange": {
+      "id": "result-exchange",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "derived-exchange-reduction": {
+      "id": "derived-exchange-reduction",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-ILI-exception": {
+      "id": "result-ILI-exception",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-fig4-protocol": {
+      "id": "result-fig4-protocol",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-fig3-caption": {
+      "id": "result-fig3-caption",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "result-fig3-body": {
+      "id": "result-fig3-body",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "design-shuffle": {
+      "id": "design-shuffle",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "result-short-training": {
+      "id": "result-short-training",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    },
+    "design-efficiency": {
+      "id": "design-efficiency",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true
+    },
+    "limitation-capacity": {
+      "id": "limitation-capacity",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false
+    }
+  }
+}

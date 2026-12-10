@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-10",
+  "scope": "installation and tool smoke checks; no scientific deep reading or reproduction performed",
+  "checks": {
+    "agent_skills_frontmatter": "5/5 passed against current Agent Skills field constraints",
+    "provenance_hashes": "all installed source files match lock",
+    "paper_reading_doctor": "passed: Node 24.16.0, math, embedded fonts/images, offline HTML",
+    "paper_card_positive": "exit 0: matching synthetic evidence verified; independent review remains pending",
+    "paper_card_negative": "exit 1: altered metric detected as unsupported",
+    "citation_live_doi": "10.1609/aaai.v37i9.26317 verified, exit 0",
+    "git_ignore": "paper-reading/node_modules ignored"
+  },
+  "validator_note": "Bundled quick_validate.py accepts paper-reading and read-arxiv-paper; rejects compatibility on three untouched upstream skills. Current https://agentskills.io/specification explicitly permits compatibility; independent YAML validation passed. No upstream metadata removed.",
+  "supplemental_installation": {
+    "new_skills": [
+      "citation-management",
+      "literature-review",
+      "academic-research-suite",
+      "formula-derivation"
+    ],
+    "format": "4/4 passed YAML/name/description/compatibility checks",
+    "source_integrity": "All upstream files in 4 added skills match pinned Git blob identities; exact LF bytes restored.",
+    "ars_local_quality_gates": {
+      "single-root-skill": {
+        "exit_code": 0,
+        "result": {
+          "single-root-skill": {
+            "messages": [
+              "single root skill is the only Codex-discoverable skill",
+              "5 core workflows match disk, root router, and full-runtime manifest",
+              "1 separately sourced workflow(s) excluded from core parity"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      },
+      "root-router": {
+        "exit_code": 0,
+        "result": {
+          "root-router": {
+            "messages": [
+              "root router routing-core block is byte-identical to the canonical ARS core",
+              "root router description uses 912/1024 Unicode code points"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      },
+      "reviewer-fixture": {
+        "exit_code": 0,
+        "result": {
+          "reviewer-fixture": {
+            "messages": [
+              "paper-reviewer full-mode fixture preserves reviewer seat sections before synthesis"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      },
+      "upstream-lock": {
+        "exit_code": 0,
+        "result": {
+          "upstream-lock": {
+            "messages": [
+              "upstream lock pins academic-research-skills@74453f8"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      },
+      "hook-safety": {
+        "exit_code": 0,
+        "result": {
+          "hook-safety": {
+            "messages": [
+              "1 hook command(s) are disabled-by-default and pass static safety checks"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      },
+      "topology-experiment": {
+        "exit_code": 0,
+        "result": {
+          "topology-experiment": {
+            "messages": [
+              "topology experiment cohort freezes 10 tasks across reviewer and research/pipeline strata",
+              "26 task-arm plans have valid input digests and acyclic DAGs"
+            ],
+            "ok": true
+          }
+        },
+        "stderr": ""
+      }
+    },
+    "k_dense_functional_checks": {
+      "bibtex_deduplication": "PASS: 2 duplicate entries became 1",
+      "literature_record_deduplication": "PASS: DOI and DOI URL recognized as duplicate"
+    },
+    "ltsf_live_bibtex": "Fetched DOI 10.1609/aaai.v37i9.26317; local validation: 1 valid entry, zero errors/warnings/duplicates",
+    "not_tested": [
+      "Scientific output quality benchmark",
+      "Complete ARS upstream test suite",
+      "Desktop plugin packaging (direct skill install)",
+      "Optional PDF/AI-schematics/Google-Scholar toolchains"
+    ]
+  }
+}

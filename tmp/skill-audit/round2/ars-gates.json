@@ -1,0 +1,32 @@
+{
+  "single-root-skill": {
+    "exit_code": 0,
+    "stdout": "{\n  \"single-root-skill\": {\n    \"messages\": [\n      \"single root skill is the only Codex-discoverable skill\",\n      \"5 core workflows match disk, root router, and full-runtime manifest\",\n      \"1 separately sourced workflow(s) excluded from core parity\"\n    ],\n    \"ok\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  "root-router": {
+    "exit_code": 0,
+    "stdout": "{\n  \"root-router\": {\n    \"messages\": [\n      \"root router routing-core block is byte-identical to the canonical ARS core\",\n      \"root router description uses 912/1024 Unicode code points\"\n    ],\n    \"ok\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  "reviewer-fixture": {
+    "exit_code": 0,
+    "stdout": "{\n  \"reviewer-fixture\": {\n    \"messages\": [\n      \"paper-reviewer full-mode fixture preserves reviewer seat sections before synthesis\"\n    ],\n    \"ok\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  "upstream-lock": {
+    "exit_code": 0,
+    "stdout": "{\n  \"upstream-lock\": {\n    \"messages\": [\n      \"upstream lock pins academic-research-skills@74453f8\"\n    ],\n    \"ok\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  "hook-safety": {
+    "exit_code": 0,
+    "stdout": "{\n  \"hook-safety\": {\n    \"messages\": [\n      \"1 hook command(s) are disabled-by-default and pass static safety checks\"\n    ],\n    \"ok\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  "topology-experiment": {
+    "exit_code": 1,
+    "stdout": "{\n  \"topology-experiment\": {\n    \"error\": \"topology experiment contract failed: ms00_clean_control:input_digest_mismatch, ms00_clean_control:inline-solo:envelope_stale_or_mismatched, ms00_clean_control:inline-solo:receipt_protocol_mismatch, ms00_clean_control:reviewer-two-plus-synthesis:envelope_stale_or_mismatched, ms00_clean_control:reviewer-two-plus-synthesis:receipt_protocol_mismatch, ms00_clean_control:reviewer-five-panel:envelope_stale_or_mismatched, ms00_clean_control:reviewer-five-panel:receipt_protocol_mismatch, ms00_clean_control:reviewer-full-seven:envelope_stale_or_mismatched, ms00_clean_control:reviewer-full-seven:receipt_protocol_mismatch, ms01_quant:input_digest_mismatch, ms01_quant:inline-solo:envelope_stale_or_mismatched, ms01_quant:inline-solo:receipt_protocol_mismatch, ms01_quant:reviewer-two-plus-synthesis:envelope_stale_or_mismatched, ms01_quant:reviewer-two-plus-synthesis:receipt_protocol_mismatch, ms01_quant:reviewer-five-panel:envelope_stale_or_mismatched, ms01_quant:reviewer-five-panel:receipt_protocol_mismatch, ms01_quant:reviewer-full-seven:envelope_stale_or_mismatched, ms01_quant:reviewer-full-seven:receipt_protocol_mismatch, ms02_qual:input_digest_mismatch, ms02_qual:inline-solo:envelope_stale_or_mismatched, ms02_qual:inline-solo:receipt_protocol_mismatch, ms02_qual:reviewer-two-plus-synthesis:envelope_stale_or_mismatched, ms02_qual:reviewer-two-plus-synthesis:receipt_protocol_mismatch, ms02_qual:reviewer-five-panel:envelope_stale_or_mismatched, ms02_qual:reviewer-five-panel:receipt_protocol_mismatch, ms02_qual:reviewer-full-seven:envelope_stale_or_mismatched, ms02_qual:reviewer-full-seven:receipt_protocol_mismatch, A1:input_digest_mismatch, A1:inline-solo:envelope_stale_or_mismatched, A1:inline-solo:receipt_protocol_mismatch, A1:workflow-current:envelope_stale_or_mismatched, A1:workflow-current:receipt_protocol_mismatch, A2:input_digest_mismatch, A2:inline-solo:envelope_stale_or_mismatched, A2:inline-solo:receipt_protocol_mismatch, A2:workflow-current:envelope_stale_or_mismatched, A2:workflow-current:receipt_protocol_mismatch, A3:input_digest_mismatch, A3:inline-solo:envelope_stale_or_mismatched, A3:inline-solo:receipt_protocol_mismatch, A3:workflow-current:envelope_stale_or_mismatched, A3:workflow-current:receipt_protocol_mismatch, A4:input_digest_mismatch, A4:inline-solo:envelope_stale_or_mismatched, A4:inline-solo:receipt_protocol_mismatch, A4:workflow-current:envelope_stale_or_mismatched, A4:workflow-current:receipt_protocol_mismatch, A5:input_digest_mismatch, A5:inline-solo:envelope_stale_or_mismatched, A5:inline-solo:receipt_protocol_mismatch, A5:workflow-current:envelope_stale_or_mismatched, A5:workflow-current:receipt_protocol_mismatch, B5:input_digest_mismatch, B5:inline-solo:envelope_stale_or_mismatched, B5:inline-solo:receipt_protocol_mismatch, B5:workflow-current:envelope_stale_or_mismatched, B5:workflow-current:receipt_protocol_mismatch, D1:input_digest_mismatch, D1:inline-solo:envelope_stale_or_mismatched, D1:inline-solo:receipt_protocol_mismatch, D1:workflow-current:envelope_stale_or_mismatched, D1:workflow-current:receipt_protocol_mismatch\",\n    \"ok\": false\n  }\n}\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,69 @@
+# Contributing a new reading
+
+Use this checklist to add a reading to the gallery. [SKILL.md](SKILL.md) defines the reading workflow, [evals/reading-quality.md](evals/reading-quality.md) defines its quality gates, and [references/renderer-format.md](references/renderer-format.md) defines the renderer contract. Use Node.js 20 or newer and run `npm ci` from the repository root.
+
+## 1. Read and author the source
+
+- Audit source: `examples/<slug>-deep-read.md`, beginning with `<!-- paper-reading-lang: … -->`, an optional theme line, and an explicit `<!-- paper-reading-mode: brief -->` or `<!-- paper-reading-mode: deep -->`. The legacy filename convention remains the same for both modes so published links stay stable. An optional `<!-- paper-reading-minutes: N -->` line replaces the reading time the renderer estimates for the hero, for a page whose hands-on work the text count cannot see.
+- Declare each gallery entry's actual depth. Deep entries must complete [references/deep-reading.md](references/deep-reading.md), keep a source-to-explanation coverage record in the audit source, and reach 3 in every applicable quality dimension. A mode marker alone does not establish depth. [Rollback](https://github.com/xiaofengShi/paper-reading-skill/blob/main/examples/rollback-deep-read.md) is a Deep example.
+- Record the exact paper title, version or date, source URL, and any missing coverage. Do not mix results from different versions without identifying them.
+- Original figures and redraws: keep inputs in `examples/assets/`, identify their source locations, and distinguish original excerpts from author-created teaching examples. See [references/figure-extraction.md](references/figure-extraction.md).
+- Record the interaction decision (why an interactive view helps, or why a static view suffices) in a Markdown comment in the audit source.
+- When useful, add a few paper-specific understanding checks: reconstruct a mechanism, apply it to a small example, or distinguish evidence claims. The native `paper-check` block reveals answers without JavaScript; see [references/learning-checks.md](references/learning-checks.md). Keep the main explanation available without answering questions. These are learning aids, not measured comprehension scores.
+
+For a private working draft, `npm run init:reading -- --help` shows how to create a new directory with `reading.md`, `brief.md`, and `assets/`. The initializer marks the source unfinished and refuses an existing destination. It does not fetch a paper, author a reading, or render HTML. Complete and check that draft before adapting it into a gallery source.
+
+## 2. Render
+
+```bash
+npm ci
+npm run doctor
+npm run build:examples
+npm run check:examples
+```
+
+`doctor` uses a small synthetic fixture to check the renderer, math fonts, and embedded assets. It does not validate a paper. `build:examples` discovers every `examples/*-deep-read.md` and renders it into `docs/`; no per-reading package script is needed. `check:examples` rebuilds in a temporary directory and rejects stale generated pages. Do not edit the generated HTML by hand.
+
+## 3. Register the reading
+
+- [readings.json](https://github.com/xiaofengShi/paper-reading-skill/blob/main/readings.json): append one entry (`slug`, `title`, `lang`, `mode`, `tool`, `arxiv`, or `url` for a source that is not on arXiv, `date`, `pinned`, `tags` for the homepage topic filter, `summaryEn`, `summaryZh`) at the end of the chronological array. It is the single source of truth for the published readings. `mode` is `brief` or `deep` and must agree with the audit source's header; `build:readings` checks this.
+- [evals/reader-tasks.md](evals/reader-tasks.md): add paper-specific reader questions and an answer key following the existing entries. These evaluation tasks are separate from the optional checks embedded in the reading.
+- Do not hand-edit the reading lists in the READMEs. `npm run build:readings` regenerates the capped index (pinned entries plus the most recent, six bullets total) between the `readings-index` markers in both READMEs; the homepage gallery renders every entry from the same JSON.
+
+The homepage defaults to newest-first order by the `date` in `readings.json`, with later registry entries first when dates tie, six per page and no topic headings. Applying a language, Brief/Deep, or topic filter, or entering a search, groups matches by their primary topic, keeping newest-first order within each group. Clearing every filter or using Reset restores the chronological view. Titles open the reading directly; native disclosures reveal the summaries. Without JavaScript, every entry remains accessible in chronological order and summaries still expand. New entries in `readings.json` automatically join search and pagination after rebuilding; do not maintain a separate featured list.
+
+The static homepage uses the official [BoardUI](https://github.com/BoardUI/boardui) Button/ButtonLink source in `components/`, its semantic tokens and composite typography in `styles/`, and `utils/cx.ts`. `scripts/build-site-ui.tsx` renders these controls during the docs build; no React runtime ships to visitors. Edit `styles/site.css` for the homepage layout, branding tokens, responsive rules, and print behavior. `build:docs` compiles it to `docs/style.css`; `check:docs` checks CSS and HTML freshness. Website tooling is pinned as development dependencies and omitted from the lightweight skill package. Upstream source attribution and checksums are in `styles/BOARDUI.md`.
+
+Rebuild the generated files:
+
+```bash
+npm run build:readings
+npm run build:docs
+```
+
+## 4. Verify the reading and generated files
+
+```bash
+npm test
+npm run check:examples
+npm run check:docs
+npm run check:audit
+```
+
+`check:audit` compares the HTML pages in `docs/` with the Markdown reports at the root of `reports/`; run `npm run build:audit` after changing those reports. Commit generated pages together with their inputs.
+
+Apply the reading-quality gates to the actual source and HTML: check equations, numeric claims, figure context, experiment conditions, claim-to-evidence links, and source coverage. Inspect the page in a browser at wide and narrow widths and with scripts disabled. Automated structural checks do not certify scientific correctness. Label AI-assisted source checks as such and record their coverage and unresolved discrepancies. Neither AI answers nor embedded answer disclosures constitute an independent human comprehension study.
+
+## 5. Verify a lightweight installation
+
+```bash
+npm run pack:skill
+```
+
+The local build produces `dist/paper-reading/` with a SHA-256 `manifest.json` and, when system `tar` is available, `dist/paper-reading.tar.gz`. It includes runtime scripts, their helpers, references, assets, the small doctor fixture, `package.json`, and `package-lock.json`. It excludes the gallery, website, tests, and installed dependencies. Existing outputs are refused; use `npm run pack:skill -- --out <new-output-parent>` to keep earlier builds.
+
+Copy the whole generated runtime tree to a new, temporary location, run `npm ci` and `npm run doctor` there, and test a starter with `npm run init:reading -- --help`. Do not copy only `SKILL.md`, omit the lockfile, or modify an active personal skill directory as part of a package test. A local archive is not a published release, and a local website build is not a deployment.
+
+## Standalone tutorials
+
+The independently readable driving tutorial is maintained in `guides/driving-data-learning/`, separate from the paper gallery count. `npm run build:guides` generates its public HTML, source download, sharing preview and explicit experiment ZIP; `npm run check:guides` checks byte-for-byte freshness. This build requires Python 3 for standard-library ZIP creation; installed Skill runtime does not. Keep the public bundle allowlist narrow, pin tested dependencies, and do not add private audit archives or downloaded papers. Verify downloads by extracting and running the teaching labs before publication.

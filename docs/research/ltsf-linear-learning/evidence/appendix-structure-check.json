@@ -1,0 +1,71 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "id": "app-a",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-b",
+      "opening_found": true,
+      "opening_words": 5,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-b1",
+      "opening_found": true,
+      "opening_words": 5,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-b2",
+      "opening_found": true,
+      "opening_words": 5,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-c",
+      "opening_found": true,
+      "opening_words": 5,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-c1",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-c2",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-d",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-d1",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-d2",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    },
+    {
+      "id": "app-d3",
+      "opening_found": true,
+      "opening_words": 6,
+      "qa_pairs": 2
+    }
+  ]
+}

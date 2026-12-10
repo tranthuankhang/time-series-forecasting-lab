@@ -1,0 +1,18 @@
+{
+  "name": "paper-reading",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "doctor": "node scripts/doctor.cjs",
+    "init:reading": "node scripts/init-reading.cjs",
+    "render": "node scripts/render-reading.cjs"
+  },
+  "dependencies": {
+    "katex": "0.18.2",
+    "marked": "17.0.5"
+  },
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

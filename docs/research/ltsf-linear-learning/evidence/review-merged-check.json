@@ -1,0 +1,177 @@
+{
+  "paper": "paper-pages.md",
+  "grade": "unknown",
+  "claims": {
+    "method-shared": {
+      "id": "method-shared",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "PDF tr.4 phát biểu rõ chia sẻ trọng số giữa các biến và không mô hình hóa spatial correlations. Nhận định bám đúng thiết lập được tác giả mô tả; tùy chọn individual trong code là phạm vi khác.",
+      "final": "accepted"
+    },
+    "method-DLinear": {
+      "id": "method-DLinear",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "PDF tr.4 mô tả moving average tạo trend, remainder, hai lớp tuyến tính rồi cộng hai đầu ra. Không gán remainder thành mùa vụ thuần túy nên không nói quá.",
+      "final": "accepted"
+    },
+    "method-NLinear": {
+      "id": "method-NLinear",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "PDF tr.5 mô tả đúng trừ giá trị cuối, qua linear rồi cộng lại. Không nhập nhằng với z-score hoặc bảo đảm xử lý mọi distribution shift.",
+      "final": "accepted"
+    },
+    "design-baselines": {
+      "id": "design-baselines",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Compared methods tr.5 liệt kê đúng FEDformer Fourier, Autoformer, Informer, Pyraformer. Trong ngữ cảnh bảng chính, bốn tên và phiên bản Fourier đúng nguồn.",
+      "final": "accepted"
+    },
+    "design-Repeat": {
+      "id": "design-Repeat",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Định nghĩa Repeat tr.5 là lặp giá trị cuối look-back; nhận định không thêm giả thiết hoặc kết quả ngoài nguồn.",
+      "final": "accepted"
+    },
+    "design-table-source": {
+      "id": "design-table-source",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Chú thích Bảng2 tr.4 nói rõ Methods* implemented by us và các kết quả còn lại từ FEDformer. Hiểu trong phạm vi Bảng2, không áp tự động cho mọi thí nghiệm trong bài.",
+      "final": "accepted"
+    },
+    "design-horizons": {
+      "id": "design-horizons",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Chú thích Bảng2 tr.4 xác nhận ILI24/36/48/60 và các bộ khác96/192/336/720. Đây là số bước, chưa đổi thành ngày khi thiếu tần suất.",
+      "final": "accepted"
+    },
+    "result-traffic": {
+      "id": "result-traffic",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Đã xem trực tiếp hàng Traffic96 trên PDF tr.4: MSE Linear/NLinear/DLinear đều0.410 và FEDformer0.587. Đúng metric, dataset, horizon, hướng so sánh.",
+      "final": "accepted"
+    },
+    "derived-traffic-reduction": {
+      "id": "derived-traffic-reduction",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Cặp nguồn Traffic96 đúng Bảng2; (0.587−0.410)/0.587=0.301533... làm tròn0.30153 đúng. Đây là tỷ lệ phần một đơn vị tự tính, không phải điểm phần trăm tăng độ chính xác.",
+      "final": "accepted"
+    },
+    "result-exchange": {
+      "id": "result-exchange",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Đã xem trực tiếp hàng Exchange720: DLinear MSE0.643, FEDformer1.195, Repeat0.823; không gán sang MAE hoặc horizon khác.",
+      "final": "accepted"
+    },
+    "derived-exchange-reduction": {
+      "id": "derived-exchange-reduction",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "(1.195−0.643)/1.195=0.461924... làm tròn0.46192; baseline và mẫu số đúng hàng Exchange720 được trích.",
+      "final": "accepted"
+    },
+    "result-ILI-exception": {
+      "id": "result-ILI-exception",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Đúng các ô được IN trong Bảng2 tr.4: NLinear MSE1.683, Pyraformer MSE1.420. Chỉ chấp nhận như phát biểu về số công bố. Cặp Pyraformer cùng hàng MAE2.012 và MSE1.420 không thỏa MSE≥MAE² nếu cùng tập sai số và cách lấy trung bình; vì2.012²=4.048144>1.420. Không được xem đây là xác nhận tính đúng thực nghiệm hoặc tự sửa bảng. Cần công khai cảnh báo cạnh35/36.",
+      "final": "accepted"
+    },
+    "result-fig4-protocol": {
+      "id": "result-fig4-protocol",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Caption Hình4 tr.6 chỉ rõ Y=MSE, X=look-back, T720 cố định, Electricity. Nhận định không nhầm thayL với thayT và không nội suy số pixel.",
+      "final": "accepted"
+    },
+    "result-fig3-caption": {
+      "id": "result-fig3-caption",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Caption Hình3 tr.5 thực sự in L96,T192 trên Electricity. Đây là phát biểu về caption, không phán quyết cấu hình vẽ thực tế.",
+      "final": "accepted"
+    },
+    "result-fig3-body": {
+      "id": "result-fig3-body",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Đoạn Qualitative results tr.5 dẫn Figure3 và nêu output horizon336, khác caption192. Nhận định ghi nhận mâu thuẫn thay vì tự chọn một số.",
+      "final": "accepted"
+    },
+    "design-shuffle": {
+      "id": "design-shuffle",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Caption Bảng5 tr.7 định nghĩa Shuf. random shuffle, Half-Ex. đổi hai nửa và run five times. Nhận định không dùng độ nhạy để suy nguyên nhân chắc chắn.",
+      "final": "accepted"
+    },
+    "result-short-training": {
+      "id": "result-short-training",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Đoạn bàn Bảng7 tr.7 nói rõ cannot conclude should use fewer data. Nhận định giữ giới hạn, không biến quan sát thành quy luật ít dữ liệu tốt hơn.",
+      "final": "accepted"
+    },
+    "design-efficiency": {
+      "id": "design-efficiency",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": true,
+      "review": "supported",
+      "review_reason": "Caption Bảng8 tr.7 ghi Electricity,L96,T720 và inference time averages5runs. Ngữ cảnh trước bảng xác nhận bảng8; không nhầm thành thời gian train.",
+      "final": "accepted"
+    },
+    "limitation-capacity": {
+      "id": "limitation-capacity",
+      "status": "verified",
+      "problems": [],
+      "pdf_check": false,
+      "review": "supported",
+      "review_reason": "Future work tr.7 thừa nhận limited model capacity và simple yet competitive baseline. Nhận định giữ đúng mức độ và không thêm giới hạn định lượng chưa có.",
+      "final": "accepted"
+    }
+  }
+}

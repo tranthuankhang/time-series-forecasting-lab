@@ -1,0 +1,186 @@
+{
+  "scope": "exact source opening after whitespace normalization; not semantic validity",
+  "checks": [
+    {
+      "id": "abstract-opening",
+      "page": 1,
+      "opening": "Recently, there has been a surge of",
+      "found": true
+    },
+    {
+      "id": "introduction-context",
+      "page": 1,
+      "opening": "Time series are ubiquitous in today’s data-driven world.",
+      "found": true
+    },
+    {
+      "id": "introduction-transformer-wave",
+      "page": 1,
+      "opening": "Transformer (Vaswani et al. 2017) is arguably the most",
+      "found": true
+    },
+    {
+      "id": "introduction-attention-order",
+      "page": 1,
+      "opening": "The main working power of Transformers is from its",
+      "found": true
+    },
+    {
+      "id": "introduction-dms-confound",
+      "page": 1,
+      "opening": "Moreover, while existing Transformer-based LTSF so-",
+      "found": true
+    },
+    {
+      "id": "introduction-trend-hypothesis",
+      "page": 1,
+      "opening": "Not all time series are predictable, let alone long-term",
+      "found": true
+    },
+    {
+      "id": "introduction-contributions-scope",
+      "page": 2,
+      "opening": "To sum up, the contributions of this work include:",
+      "found": true
+    },
+    {
+      "id": "preliminaries-problem",
+      "page": 2,
+      "opening": "For time series containing C variates, given historical data",
+      "found": true
+    },
+    {
+      "id": "transformers-context",
+      "page": 2,
+      "opening": "Transformer-based models (Vaswani et al. 2017) have",
+      "found": true
+    },
+    {
+      "id": "decomposition",
+      "page": 2,
+      "opening": "Time series decomposition: For data preprocessing, nor-",
+      "found": true
+    },
+    {
+      "id": "embedding",
+      "page": 2,
+      "opening": "Input embedding strategies: The self-attention layer in the",
+      "found": true
+    },
+    {
+      "id": "attention",
+      "page": 3,
+      "opening": "Self-attention schemes: Transformers rely on the self-",
+      "found": true
+    },
+    {
+      "id": "decoders",
+      "page": 3,
+      "opening": "Decoders: The vanilla Transformer decoder outputs se-",
+      "found": true
+    },
+    {
+      "id": "linear",
+      "page": 3,
+      "opening": "To validate this hypothesis, we present the simplest DMS",
+      "found": true
+    },
+    {
+      "id": "dlinear",
+      "page": 4,
+      "opening": "Specifically, DLinear is a combination of a Decompo-",
+      "found": true
+    },
+    {
+      "id": "nlinear",
+      "page": 5,
+      "opening": "Meanwhile, to boost the performance of LTSF-Linear",
+      "found": true
+    },
+    {
+      "id": "dataset",
+      "page": 5,
+      "opening": "Dataset. We conduct extensive experiments on nine",
+      "found": true
+    },
+    {
+      "id": "metrics",
+      "page": 5,
+      "opening": "Evaluation metric. Following previous works (Zhou",
+      "found": true
+    },
+    {
+      "id": "methods",
+      "page": 5,
+      "opening": "We include four recent Transformer-based methods:",
+      "found": true
+    },
+    {
+      "id": "quantitative",
+      "page": 5,
+      "opening": "Quantitative results. In Table 2, we extensively evaluate",
+      "found": true
+    },
+    {
+      "id": "qualitative",
+      "page": 5,
+      "opening": "Qualitative results. As shown in Figure 3, we plot",
+      "found": true
+    },
+    {
+      "id": "long-input",
+      "page": 5,
+      "opening": "Can existing LTSF-Transformers extract temporal rela-",
+      "found": true
+    },
+    {
+      "id": "close-far",
+      "page": 5,
+      "opening": "What can be learned for long-term forecasting?",
+      "found": true
+    },
+    {
+      "id": "simplification",
+      "page": 6,
+      "opening": "Are the self-attention scheme effective for LTSF?",
+      "found": true
+    },
+    {
+      "id": "order",
+      "page": 6,
+      "opening": "Can existing LTSF-Transformers preserve temporal or-",
+      "found": true
+    },
+    {
+      "id": "embedding-ablation",
+      "page": 6,
+      "opening": "How effective are different embedding strategies?",
+      "found": true
+    },
+    {
+      "id": "data-size",
+      "page": 6,
+      "opening": "Is training data size a limiting factor for existing LTSF-",
+      "found": true
+    },
+    {
+      "id": "efficiency",
+      "page": 7,
+      "opening": "Is efficiency really a top-level priority?",
+      "found": true
+    },
+    {
+      "id": "conclusion-statement",
+      "page": 7,
+      "opening": "Conclusion. This work questions the effectiveness of",
+      "found": true
+    },
+    {
+      "id": "future-work",
+      "page": 7,
+      "opening": "Future work. LTSF-Linear has a limited model capacity,",
+      "found": true
+    }
+  ],
+  "status": "pass"
+}
