@@ -7,6 +7,8 @@ Repository bao gồm đầy đủ mã nguồn, quy trình cài đặt môi trư�
 2. **Tái lập DLinear trên ETTh1 & đánh giá trên bộ dữ liệu mới (Hanoi Air Quality):** Tái lập chính thức kết quả đa biến `336 → 96` giờ trên ETTh1 từ đúng commit mã nguồn tác giả và kiểm chứng khả năng tổng quát hóa của DLinear trên dữ liệu chất lượng không khí Hà Nội (`96, 192, 336, 720` giờ).
 3. **Đề xuất & đánh giá mô hình cải tiến (`SparseConvBypass`):** Giữ nguyên nhánh xu hướng của DLinear và thay phép chiếu tuyến tính đặc ở nhánh phần dư bằng khối `Conv1D` hai lớp, phép gập chiếu theo pha chu kỳ và nhánh bypass ngắn hạn — so sánh công bằng trên 9 bộ dữ liệu chuẩn, kiểm tra độ ổn định qua 3 seed, bóc tách thành phần (ablation), dự báo Hà Nội 4–30 ngày và đo thời gian suy luận trên CPU.
 
+- **Báo cáo cuối cùng (IEEE Conference PDF):** [report/main.pdf](report/main.pdf)
+
 ---
 
 ## Nguồn bài báo & Công trình tham khảo
@@ -35,7 +37,8 @@ Repository bao gồm đầy đủ mã nguồn, quy trình cài đặt môi trư�
 ```text
 time-series-forecasting-lab/
 ├── README.md                                  # Hướng dẫn cài đặt, dữ liệu và tái lập toàn bộ thí nghiệm
-├── REPORT_GUIDE.md                            # Bản đồ ánh xạ nội dung và bằng chứng cho báo cáo IEEE
+├── report/
+│   └── main.pdf                               # Báo cáo cuối cùng theo mẫu IEEE Conference
 ├── docs/
 │   ├── assignment-and-paper/
 │   │   ├── lab-03-guidelines.pdf              # Yêu cầu đồ án gốc
@@ -67,26 +70,10 @@ time-series-forecasting-lab/
 │   ├── test_forecast_models.py                # Kiểm thử đơn vị shape, số tham số và căn pha của SparseConvBypass
 │   ├── test_prepare_hanoi_air_quality.py      # Kiểm thử tiền xử lý dữ liệu Hà Nội
 │   └── test_analyze_hanoi_results.py          # Kiểm thử quy trình tính metric dữ liệu Hà Nội
-├── report/                                    # main.tex, references.bib, tables/, figures/, make_figures.py và main.pdf
 ├── presentation/                              # Nội dung slide thuyết trình và tài nguyên hình vẽ
 ├── LTSF-Linear/                               # (Không theo dõi trên git) Mã nguồn tác giả clone ở Bước 1 + thư mục dataset/
 └── outputs/                                   # (Không theo dõi trên git) Checkpoint sinh ra khi huấn luyện mô hình cải tiến
 ```
-
-### Biên dịch báo cáo IEEE
-
-[Bản PDF](report/main.pdf) dùng XeLaTeX và BibTeX (bộ TeX có IEEEtran và các gói LaTeX tiêu chuẩn). Các hình đã có trong [report/figures/](report/figures/). Để tái tạo cả ba hình, cài Matplotlib và Pillow vào môi trường Python. Chạy từ thư mục gốc của repo:
-
-~~~sh
-cd report
-python make_figures.py
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-~~~
-
-Script tính chênh lệch MSE và MAE từ JSON gốc của benchmark. Hình Hà Nội lấy các đường dự báo và đường CAMS từ ảnh bằng chứng đã lưu trong repo. Để vẽ lại từ mảng dự báo sau khi huấn luyện, dùng `scripts/analyze_hanoi_results.py` theo hướng dẫn đánh giá Hà Nội.
 
 ---
 
