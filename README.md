@@ -67,10 +67,26 @@ time-series-forecasting-lab/
 │   ├── test_forecast_models.py                # Kiểm thử đơn vị shape, số tham số và căn pha của SparseConvBypass
 │   ├── test_prepare_hanoi_air_quality.py      # Kiểm thử tiền xử lý dữ liệu Hà Nội
 │   └── test_analyze_hanoi_results.py          # Kiểm thử quy trình tính metric dữ liệu Hà Nội
+├── report/                                    # main.tex, references.bib, tables/, figures/, make_figures.py và main.pdf
 ├── presentation/                              # Nội dung slide thuyết trình và tài nguyên hình vẽ
 ├── LTSF-Linear/                               # (Không theo dõi trên git) Mã nguồn tác giả clone ở Bước 1 + thư mục dataset/
 └── outputs/                                   # (Không theo dõi trên git) Checkpoint sinh ra khi huấn luyện mô hình cải tiến
 ```
+
+### Biên dịch báo cáo IEEE
+
+[Bản PDF](report/main.pdf) dùng XeLaTeX và BibTeX (bộ TeX có IEEEtran và các gói LaTeX tiêu chuẩn). Các hình đã có trong [report/figures/](report/figures/). Để tái tạo cả ba hình, cài Matplotlib và Pillow vào môi trường Python. Chạy từ thư mục gốc của repo:
+
+~~~sh
+cd report
+python make_figures.py
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+~~~
+
+Script tính chênh lệch MSE và MAE từ JSON gốc của benchmark. Hình Hà Nội lấy các đường dự báo và đường CAMS từ ảnh bằng chứng đã lưu trong repo. Để vẽ lại từ mảng dự báo sau khi huấn luyện, dùng `scripts/analyze_hanoi_results.py` theo hướng dẫn đánh giá Hà Nội.
 
 ---
 
@@ -90,7 +106,7 @@ Toàn bộ thí nghiệm sử dụng **10 bộ dữ liệu chuỗi thời gian �
 | **ETTm2** | `ETTm2.csv` | 7 | 69.680 | 15 phút\* | [ETDataset (`zhouhaoyi/ETDataset`)](https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small) |
 | **Electricity** | `electricity.csv` | 321 | 26.304 | 1 giờ | [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) · [Lai et al. benchmark](https://github.com/laiguokun/multivariate-time-series-data) |
 | **Traffic** | `traffic.csv` | 862 | 17.544 | 1 giờ | [Caltrans PeMS](https://pems.dot.ca.gov/) · [Lai et al. benchmark](https://github.com/laiguokun/multivariate-time-series-data) |
-| **Exchange-Rate** | `exchange_rate.csv` | 8 | 7.588 | 1 ngày | [Lai et al. (2017) multivariate-time-series-data](https://github.com/laiguokun/multivariate-time-series-data) |
+| **Exchange-Rate** | `exchange_rate.csv` | 8 | 7.588 | 1 ngày | [Lai et al. (2018) multivariate-time-series-data](https://github.com/laiguokun/multivariate-time-series-data) |
 | **Weather** | `weather.csv` | 21 | 52.696 | 10 phút | [MPI-BGC Jena Weather Station](https://www.bgc-jena.mpg.de/wetter/) |
 | **ILI** | `national_illness.csv` | 7 | 966 | 1 tuần | [CDC FluView / ILINet](https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html) |
 | **Hanoi Air Quality** *(mới)* | `hanoi_air_quality.csv` | 7 | 35.064 | 1 giờ | [Open-Meteo Air Quality API (mô hình CAMS)](https://open-meteo.com/en/docs/air-quality-api) |
@@ -160,7 +176,8 @@ python -m pip check
 **Môi trường phần cứng đã kiểm chứng:**
 - Tái lập ETTh1: Ubuntu/WSL2 trên CPU Intel Core Ultra 5 245KF (và kiểm tra cài đặt trên AMD Ryzen 7 5800X).
 - Đánh giá DLinear trên Hà Nội: macOS arm64 CPU (`--num_workers 0`).
-- Toàn bộ thí nghiệm cải tiến (`benchmark`, `ablation`, `multi-seed`, `CPU latency`): Ubuntu/WSL2 trên CPU AMD Ryzen 7 5800X.
+- Benchmark chín bộ, thí nghiệm ba seed và độ trễ CPU: Ubuntu/WSL2 trên CPU AMD Ryzen 7 5800X.
+- Ablation và bốn horizon Hà Nội: CPU macOS arm64, một luồng PyTorch (Python 3.10.22, PyTorch 2.14.1, pandas 2.3.3). Kết quả nằm trong [unified-ablation-hanoi-34.json](docs/implementation/evidence/unified-ablation-hanoi-34.json).
 
 ---
 

@@ -6,3 +6,7 @@ __pycache__/
 
 !/presentation/
 !/presentation/**
+
+/report/*
+!/report/main.pdf
+/tmp/report-build/
