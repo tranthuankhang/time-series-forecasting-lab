@@ -1,0 +1,203 @@
+{
+  "pdf": "C:\\Users\\ADMIN\\Desktop\\Do_an\\time-series-forecasting-lab\\docs\\assignment-and-paper\\translated\\zeng-et-al-2023-ltsf-linear-vi-academic-v4.pdf",
+  "pages": 12,
+  "assets": [
+    {
+      "asset": "figure1",
+      "page": 3,
+      "rect": [
+        54,
+        54,
+        558,
+        179.501976284585
+      ]
+    },
+    {
+      "asset": "figure2",
+      "page": 4,
+      "rect": [
+        54,
+        197.4499969482422,
+        258.0,
+        308.4499969482422
+      ]
+    },
+    {
+      "asset": "table1",
+      "page": 5,
+      "rect": [
+        54,
+        54,
+        558,
+        109.05882352941177
+      ]
+    },
+    {
+      "asset": "table2",
+      "page": 5,
+      "rect": [
+        54,
+        174.11581420898438,
+        558,
+        582.9832840885024
+      ]
+    },
+    {
+      "asset": "figure3",
+      "page": 6,
+      "rect": [
+        319.5,
+        351.5,
+        557.5,
+        517.5
+      ]
+    },
+    {
+      "asset": "table3",
+      "page": 7,
+      "rect": [
+        54,
+        294.0,
+        225.0,
+        342.0
+      ]
+    },
+    {
+      "asset": "figure4",
+      "page": 7,
+      "rect": [
+        319.5,
+        54,
+        521.5,
+        223.0
+      ]
+    },
+    {
+      "asset": "table4",
+      "page": 7,
+      "rect": [
+        319.5,
+        446.0270080566406,
+        545.5,
+        539.0270080566406
+      ]
+    },
+    {
+      "asset": "table5",
+      "page": 9,
+      "rect": [
+        54,
+        54,
+        558,
+        178.20366598778003
+      ]
+    },
+    {
+      "asset": "table6",
+      "page": 9,
+      "rect": [
+        54,
+        236.1576690673828,
+        282.0,
+        380.1576690673828
+      ]
+    },
+    {
+      "asset": "table7",
+      "page": 9,
+      "rect": [
+        54,
+        479.06561279296875,
+        219.0,
+        547.0656127929688
+      ]
+    },
+    {
+      "asset": "table8",
+      "page": 9,
+      "rect": [
+        319.5,
+        321.65765380859375,
+        547.5,
+        412.65765380859375
+      ]
+    }
+  ],
+  "toc": [
+    [
+      1,
+      "Transformer có hiệu quả trong dự báo chuỗi thời gian không?",
+      1
+    ],
+    [
+      1,
+      "Tóm tắt",
+      1
+    ],
+    [
+      1,
+      "Giới thiệu",
+      1
+    ],
+    [
+      1,
+      "Kiến thức cơ sở: Phát biểu bài toán TSF",
+      2
+    ],
+    [
+      1,
+      "Các giải pháp LTSF dựa trên Transformer",
+      2
+    ],
+    [
+      2,
+      "Phân rã chuỗi thời gian",
+      3
+    ],
+    [
+      2,
+      "Các chiến lược biểu diễn nhúng đầu vào",
+      3
+    ],
+    [
+      1,
+      "Một mô hình cơ sở đơn giản đến bất ngờ choLTSF",
+      5
+    ],
+    [
+      1,
+      "Thí nghiệm",
+      7
+    ],
+    [
+      2,
+      "Thiết lập thí nghiệm",
+      7
+    ],
+    [
+      2,
+      "So sánh với Transformer",
+      7
+    ],
+    [
+      2,
+      "Phân tích thêm các giải pháp dựa trên Transformer",
+      7
+    ],
+    [
+      1,
+      "Kết luận và hướng nghiên cứu tương lai",
+      10
+    ],
+    [
+      1,
+      "Lời cảm ơn",
+      11
+    ],
+    [
+      1,
+      "Tài liệu tham khảo",
+      12
+    ]
+  ]
+}

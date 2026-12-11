@@ -1,0 +1,87 @@
+[
+  {
+    "chunk": 1,
+    "old": "mục tiêu của chúng ta là",
+    "new": "mục tiêu là"
+  },
+  {
+    "chunk": 1,
+    "old": "điều chúng ta chủ yếu quan tâm",
+    "new": "điều chủ yếu được quan tâm"
+  },
+  {
+    "chunk": 1,
+    "old": "ngay cả khi ta thay đổi",
+    "new": "ngay cả khi thay đổi"
+  },
+  {
+    "chunk": 1,
+    "old": "Theo hiểu biết tốt nhất của chúng tôi",
+    "new": "Theo hiểu biết của chúng tôi"
+  },
+  {
+    "chunk": 1,
+    "old": "LTSFLinear",
+    "new": "LTSF-Linear"
+  },
+  {
+    "chunk": 1,
+    "old": "các mốc thời gian",
+    "new": "các dấu thời gian"
+  },
+  {
+    "chunk": 1,
+    "old": "(T ≫1)1.",
+    "new": "(T ≫1)<sup>1</sup>."
+  },
+  {
+    "chunk": 1,
+    "old": "1Do giới hạn số trang",
+    "new": "<sup>1</sup>Do giới hạn số trang"
+  },
+  {
+    "chunk": 1,
+    "before_sha256": "69c0462ea061592796e6650829e68a13c3bcbd8f9af471143b1191d3abb088cf",
+    "after_sha256": "3c8337c385bd9b67aa35597fd5d25a1a62d9066da965988ffb79df0e1c81657a"
+  },
+  {
+    "chunk": 2,
+    "old": "một tập điểm liên tục",
+    "new": "một tập hợp các điểm liên tiếp"
+  },
+  {
+    "chunk": 2,
+    "old": "các thí nghiệm mở rộng",
+    "new": "các thí nghiệm sâu rộng"
+  },
+  {
+    "chunk": 2,
+    "old": "sai số bình phương trung bình (MSE) và sai số tuyệt đối trung bình (MAE)",
+    "new": "sai số bình phương trung bình (Mean Squared Error, MSE) và sai số tuyệt đối trung bình (Mean Absolute Error, MAE)"
+  },
+  {
+    "chunk": 2,
+    "old": "Electricity Transformer Temperature — nhiệt độ máy biến áp điện",
+    "new": "Electricity Transformer Temperature - nhiệt độ máy biến áp điện"
+  },
+  {
+    "chunk": 2,
+    "before_sha256": "570be5bd4a9be0a3986697f1214b606068b2ddf5ec201b5f65757fbdaf193a9e",
+    "after_sha256": "bfdf5f5bfea76b8b1253e0b75b80a184fd8e66e574d223fe1c6fa0c7ddffaf0e"
+  },
+  {
+    "chunk": 3,
+    "old": "với trọng số thay đổi linh hoạt",
+    "new": "với trọng số thay đổi động"
+  },
+  {
+    "chunk": 3,
+    "old": "mô-đun",
+    "new": "mô đun"
+  },
+  {
+    "chunk": 3,
+    "before_sha256": "cf1bbdbbe2c00c7ca46711378fe455f47aa190600584716f34a5bbdc77284882",
+    "after_sha256": "bee8b25904558a68f2a62a42cc06e81d7f7af79e9050f5dcaa30a150abd1c3da"
+  }
+]

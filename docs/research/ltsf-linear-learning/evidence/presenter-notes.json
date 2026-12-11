@@ -1,0 +1,52 @@
+[
+  {
+    "slide": 1,
+    "speech": "Bài báo kiểm tra lợi thế của Transformer bằng một đối chứng tuyến tính cũng dự báo trực tiếp nhiều bước.",
+    "note": "Không nói mọi Transformer hiện nay đều thua."
+  },
+  {
+    "slide": 2,
+    "speech": "Nhóm phân công phần phương pháp, thực nghiệm, dữ liệu mới và khả năng chạy lại như bảng thành viên.",
+    "note": "Không gán công việc nhóm cho Zeng và cộng sự."
+  },
+  {
+    "slide": 3,
+    "speech": "Cùng dự báo cả đoạn tương lai trong một lần giúp kiểm tra lợi ích của kiến trúc, giảm sự lẫn với chiến lược dự báo.",
+    "note": "Không nói DMS loại mọi sai số."
+  },
+  {
+    "slide": 4,
+    "speech": "336 giờ là 14 ngày và 96 giờ là 4 ngày. Mỗi giờ có 7 số đo nên 336 × 7 đi vào, 96 × 7 đi ra.",
+    "note": "Không gọi đường cam là dự báo."
+  },
+  {
+    "slide": 5,
+    "speech": "Ba mô hình khác ở cách xử lý lịch sử trước phép chiếu. Phần dư của DLinear có thể chứa chu kỳ lẫn nhiễu.",
+    "note": "Không nói NLinear làz-score, hay residual là mùa vụ thuần."
+  },
+  {
+    "slide": 6,
+    "speech": "Informer chọn truy vấn nổi bật; Autoformer tổng hợp theo độ trễ; FEDformer dùng miền tần số; Pyraformer dùng nhiều mức thời gian.",
+    "note": "Không nói mọi Transformer trong Hình 1 đều DMS hay đều xử lý giống nhau."
+  },
+  {
+    "slide": 7,
+    "speech": "Bảng gộp bốn bộ ETT thành hai dòng; 96 bước tương ứng 4 ngày ở ETTh nhưng 1 ngày ở ETTm.",
+    "note": "Không nói Bảng 1 gốc ghi 15 phút; nó in 5 phút."
+  },
+  {
+    "slide": 8,
+    "speech": "Ta chia dữ liệu theo thời gian và dùng thống kê train để chuẩn hóa. MSE nhạy với lỗi lớn hơn MAE.",
+    "note": "Không nói tám mô hình cùng chạy lại mọi điều kiện."
+  },
+  {
+    "slide": 9,
+    "speech": "Mô hình tốt nhất trong họ Linear thắng ở 35 trên 36 hàng MSE công bố. Traffic 96 giảm khoảng 30%so FEDformer; ILI 24 là ngoại lệ theo sốin.",
+    "note": "Không nói mọi Linear đều thắng hay accuracy tăng 30 điểm phần trăm."
+  },
+  {
+    "slide": 10,
+    "speech": "Ở đây luôn dự báo 30 ngày tiếp. Tác giả chỉ tăng lịch sử từ 1 đến 30 ngày. Ba đường dấu thoi giảm nhìn chung.",
+    "note": "Không nói mọi Transformer đều tăng đơn điệu hayL dài luôn tốt."
+  }
+]

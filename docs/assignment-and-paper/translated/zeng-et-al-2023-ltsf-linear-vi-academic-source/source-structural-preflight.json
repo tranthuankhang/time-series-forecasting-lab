@@ -1,0 +1,12 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "PASS",
+  "file": "docs\\assignment-and-paper\\zeng-et-al-2023-ltsf-linear.pdf",
+  "sha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+  "declared_page_count": 8,
+  "enumerated_page_count": 8,
+  "reader_page_count": 8,
+  "warnings": [],
+  "generated_at": "2026-12-11T00:41:29.520776+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

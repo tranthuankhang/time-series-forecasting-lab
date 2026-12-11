@@ -36,7 +36,7 @@ titles=re.findall(r'^## Slide (\d+) · (.+)$',slides,re.M)
 source_titles=re.findall(r'^### Slide (\d+) · (.+)$',original,re.M)[:10]
 assert titles==source_titles and len(titles)==10
 main=(root/'huong-dan-hoc.md').read_text(encoding='utf8')
-for n,_ in titles:assert '🎤 PHỤC VỤ SLIDE '+n+' —' in main
+for n,_ in titles:assert 'class="presenter-note" id="slide-'+n+'"' in main
 report={'status':'pass','scope':'arithmetic, title/label coverage, transcribed published cells; no training','teaching_example':{'Linear':list(map(str,lin)),'NLinear':list(map(str,nlin)),'DLinear':list(map(str,dlin))},'table2_rows':len(rows),'best_family_strict_wins':wins,'internal_metric_warnings':bad,'slide_titles_exactly_match':True,'slide_related_blocks':10,'parameters':{'one_branch_336_96':32352,'DLinear_336_96':64704,'DLinear_96_720':139680},'pdf_sha256':hashlib.sha256((root.parents[1]/'assignment-and-paper/zeng-et-al-2023-ltsf-linear.pdf').read_bytes()).hexdigest()}
 (root/'evidence/learning-check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps(report,ensure_ascii=False))

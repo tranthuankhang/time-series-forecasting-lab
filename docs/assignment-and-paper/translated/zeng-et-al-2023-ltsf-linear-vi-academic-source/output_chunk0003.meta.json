@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "new_entities": [],
+  "alias_hypotheses": [],
+  "attribute_hypotheses": [],
+  "used_term_sources": ["time series", "time series forecasting", "long-term time series forecasting", "look-back window", "self-attention", "permutation-invariant", "embedding", "temporal relation", "periodicity", "inductive bias", "overfitting", "baseline", "benchmark", "decoder", "inference"],
+  "conflicts": []
+}

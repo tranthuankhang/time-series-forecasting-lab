@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "new_entities": [],
+  "alias_hypotheses": [],
+  "attribute_hypotheses": [],
+  "used_term_sources": ["time series", "time series forecasting", "long-term time series forecasting", "look-back window", "variate", "self-attention", "multi-head self-attention", "permutation-invariant", "positional encoding", "embedding", "temporal relation", "trend", "seasonal component", "periodicity", "trend-cyclical component", "decomposition", "regression", "moving average kernel", "baseline", "benchmark", "iterated multi-step forecasting", "direct multi-step forecasting", "autoregressive", "decoder", "ablation study", "semantic correlation"],
+  "conflicts": []
+}

@@ -1,0 +1,238 @@
+6-0 [91.7864990234375, 208.92898559570312, 262.06396484375, 217.40399169921875]
+24
+48
+72
+96
+120
+144
+168
+192
+336
+504
+672
+720
+
+
+6-1 [72.21699523925781, 195.5784912109375, 83.34700012207031, 204.05349731445312]
+0.20
+
+
+6-2 [72.21699523925781, 170.1274871826172, 83.34700012207031, 178.6024932861328]
+0.25
+
+
+6-3 [72.21699523925781, 144.67599487304688, 83.34700012207031, 153.1510009765625]
+0.30
+
+
+6-4 [72.21699523925781, 119.22499084472656, 83.34700012207031, 127.69998931884766]
+0.35
+
+
+6-5 [72.21699523925781, 93.77348327636719, 83.34700012207031, 102.24848937988281]
+0.40
+
+
+6-6 [87.67250061035156, 58.200992584228516, 117.67719268798828, 74.01199340820312]
+Transformer
+Informer
+
+
+6-7 [141.6959991455078, 58.200992584228516, 170.09503173828125, 74.01199340820312]
+Autoformer
+FEDformer
+
+
+6-8 [194.1334991455078, 58.200992584228516, 222.01751708984375, 74.01199340820312]
+Pyraformer
+Linear
+
+
+6-9 [246.04750061035156, 58.200992584228516, 265.4375, 74.01199340820312]
+NLinear
+DLinear
+
+
+6-10 [54.0, 236.8771514892578, 292.5143127441406, 268.75811767578125]
+Figure 4: The MSE results (Y-axis) of models with different
+look-back window sizes (X-axis) of long-term forecasting
+(T=720) on Electricity.
+
+
+6-11 [53.99998474121094, 291.2101135253906, 292.5143127441406, 410.76202392578125]
+pare the forecasting accuracy for the same future 720 time
+steps with data from two different look-back windows: (i).
+the original input L=96 setting (called Close) and (ii). the
+far input L=96 setting (called Far) that is before the original
+96 time steps. The performance of the SOTA Transformers
+drops slightly, indicating these models only capture simi-
+lar temporal information from the adjacent time series se-
+quence. Since capturing the intrinsic characteristics of the
+dataset generally does not require a large number of param-
+eters, i,e. one parameter can represent the periodicity. Using
+too many parameters will even cause overfitting.
+
+
+6-12 [54.0, 411.6722106933594, 292.5143737792969, 553.2268676757812]
+Are the self-attention scheme effective for LTSF? We
+verify whether these complex designs in the existing Trans-
+former (e.g., Informer) are essential. In Table 4, we grad-
+ually transform Informer to Linear. First, we replace each
+self-attention layer with a linear layer, called Att.-Linear,
+since a self-attention layer can be regarded as a fully-
+connected layer where weights are dynamically changed.
+Furthermore, we discard other auxiliary designs (e.g., FFN)
+in Informer to leave embedding layers and linear layers,
+named Embed + Linear. Finally, we simplify the model to
+one linear layer. As can be observed, the performance of In-
+former grows with the gradual simplification, thereby chal-
+lenging the necessity of these modules.
+
+
+6-13 [65.08519744873047, 564.8406372070312, 281.831298828125, 573.4569702148438]
+Methods
+Informer
+Att.-Linear
+Embed + Linear
+Linear
+
+
+6-14 [64.02104187011719, 575.0811767578125, 72.48959350585938, 608.4725952148438]
+Exchange
+
+
+6-15 [82.43879699707031, 574.642822265625, 280.31182861328125, 611.0567626953125]
+96
+0.847
+1.003
+0.173
+0.084
+192
+1.204
+0.979
+0.443
+0.155
+336
+1.672
+1.498
+1.288
+0.301
+720
+2.478
+2.102
+2.026
+0.763
+
+
+6-16 [64.93734741210938, 617.3804931640625, 73.40589904785156, 641.3718872070312]
+ETTh1
+
+
+6-17 [82.4386978149414, 612.24169921875, 280.31182861328125, 648.6557006835938]
+96
+0.865
+0.613
+0.454
+0.400
+192
+1.008
+0.759
+0.686
+0.438
+336
+1.107
+0.921
+0.821
+0.479
+720
+1.181
+0.902
+1.051
+0.515
+
+
+6-18 [54.0, 659.8211669921875, 292.5143127441406, 680.7431640625]
+Table 4: The MSE comparisons of gradually transforming
+Informer to a Linear from the left to right columns.
+
+
+6-19 [63.9630012512207, 694.3583374023438, 292.514404296875, 704.3213500976562]
+Can existing LTSF-Transformers preserve temporal or-
+
+
+6-20 [319.5, 56.321380615234375, 558.0147705078125, 263.62994384765625]
+der well? Self-attention is inherently permutation-invariant,
+i.e., regardless of the order. However, in time-series forecast-
+ing, the sequence order often plays a crucial role. We argue
+that even with positional and temporal embeddings, existing
+Transformer-based methods still suffer from temporal infor-
+mation loss. In Table 5, we shuffle the raw input before
+the embedding strategies. Two shuffling strategies are pre-
+sented: Shuf. randomly shuffles the whole input sequences
+and Half-Ex. exchanges the first half of the input sequence
+with the second half. Interestingly, compared with the orig-
+inal setting (Ori.) on the Exchange Rate, the performance
+of all Transformer-based methods does not fluctuate even
+when the input sequence is randomly shuffled. By contrary,
+the performance of LTSF-Linear is damaged significantly.
+These indicate that LTSF-Transformers with different posi-
+tional and temporal embeddings preserve quite limited tem-
+poral relations and are prone to overfit on noisy financial
+data, while the simple LTSF-Linear can model the order nat-
+urally and avoid overfitting with fewer parameters.
+
+
+6-21 [319.4999084472656, 265.23095703125, 558.0146484375, 395.7418212890625]
+For the ETTh1 dataset, FEDformer and Autoformer in-
+troduce time series inductive bias into their models, mak-
+ing them can extract certain temporal information when the
+dataset has more clear temporal patterns (e.g., periodicity)
+than the Exchange Rate. Therefore, the average drops of
+the two Transformers are 73.28% and 56.91% under the
+Shuf. setting, where it loses the whole order information.
+Moreover, Informer still suffers less from both Shuf. and
+Half-Ex. settings due to its no such temporal inductive bias.
+Overall, the average drops of LTSF-Linear are larger than
+Transformer-based methods for all cases, indicating the ex-
+isting Transformers do not preserve temporal order well.
+
+
+6-22 [319.4999084472656, 397.25701904296875, 558.0145874023438, 473.05877685546875]
+How effective are different embedding strategies? In Ta-
+ble 6, the forecasting errors of Informer largely increase
+without positional embeddings (wo/Pos.). Without times-
+tamp embeddings (wo/Temp.) will gradually damage the
+performance of Informer as the forecasting lengths increase.
+Since Informer uses a single time step for each token, it is
+necessary to introduce temporal information in tokens.
+
+
+6-23 [319.4999084472656, 474.6607666015625, 558.0144653320312, 583.2537231445312]
+Rather than using a single time step in each token, FED-
+former and Autoformer input a sequence of timestamps to
+embed the temporal information. Hence, they can achieve
+comparable or even better performance without fixed po-
+sitional embeddings. However, without timestamp embed-
+dings, the performance of Autoformer declines rapidly be-
+cause of the loss of global temporal information. Instead,
+thanks to the frequency-enhanced module proposed in FED-
+former to introduce temporal inductive bias, it suffers less
+from removing any position/timestamp embeddings.
+
+
+6-24 [319.4999084472656, 584.7689208984375, 558.0145263671875, 704.40673828125]
+Is training data size a limiting factor for existing LTSF-
+Transformers? Some may argue that the poor performance
+of Transformer-based solutions is due to the small sizes of
+the benchmark datasets. Unlike computer vision or natural
+language processing tasks, TSF is performed on collected
+time series, and it is difficult to scale up the training data
+size. In fact, the size of the training data would indeed have a
+significant impact on the model performance. Accordingly,
+we conduct experiments on Traffic, comparing the perfor-
+mance of the model trained on a full dataset (17,544*0.7
+hours), named Ori., with that training on a shortened dataset
+
+
+6-25 [293.2449951171875, 726.2086791992188, 317.0049133300781, 735.1746826171875]
+11126

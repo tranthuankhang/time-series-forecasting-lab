@@ -1,0 +1,275 @@
+[
+  {
+    "id": "paper-abstract",
+    "start": "Recently, there has been a surge of Transformer-based",
+    "end": "other time series analysis tasks (e.g., anomaly detection) in the future.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-context",
+    "start": "Time series are ubiquitous in today’s data-driven world.",
+    "end": "(Bai, Kolter, and Koltun 2018; Liu et al. 2022).",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-attention",
+    "start": "The main working power of Transformers is from its",
+    "end": "Are Transformers really effective for long-term time series forecasting?",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-dms",
+    "start": "Moreover, while existing Transformer-based LTSF solutions have demonstrated",
+    "end": "strategies to validate their real performance.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-hypothesis",
+    "start": "Not all time series are predictable, let alone long-term",
+    "end": "the impact of various design elements in them.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-contributions",
+    "start": "To sum up, the contributions of this work include:",
+    "end": "Our findings would benefit future research in this area.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-intro-scope",
+    "start": "With the above, we conclude that the temporal modeling",
+    "end": "other time series analysis tasks (e.g., anomaly detection) in the future.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-preliminaries",
+    "start": "For time series containing C variates, given historical data",
+    "end": "or T is large.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-transformers",
+    "start": "Transformer-based models (Vaswani et al. 2017) have",
+    "end": "as follows (see Figure 1).",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-decomposition",
+    "start": "Time series decomposition: For data preprocessing, normalization",
+    "end": "moving average kernels with various kernel sizes.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-embedding",
+    "start": "Input embedding strategies: The self-attention layer",
+    "end": "or learnable timestamps (Xu et al. 2021) are introduced.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-attention",
+    "start": "Self-attention schemes: Transformers rely on the self-attention",
+    "end": "mechanism to replace the original self-attention layer.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-decoders",
+    "start": "Decoders: The vanilla Transformer decoder outputs sequences",
+    "end": "we are interested in revisiting the effectiveness of Transformer-based LTSF solutions.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-linear",
+    "start": "To validate this hypothesis, we present the simplest DMS",
+    "end": "methods, named DLinear and NLinear.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-dlinear",
+    "start": "Specifically, DLinear is a combination of a Decomposition",
+    "end": "when there is a clear trend in the data.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-nlinear",
+    "start": "Meanwhile, to boost the performance of LTSF-Linear",
+    "end": "are a simple normalization for the input sequence.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-dataset",
+    "start": "Dataset. We conduct extensive experiments on nine",
+    "end": "We leave data descriptions in the Appendix.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-metrics",
+    "start": "Evaluation metric. Following previous works",
+    "end": "Mean Squared Error (MSE) and Mean Absolute Error (MAE).",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-methods",
+    "start": "We include four recent Transformer-based methods:",
+    "end": "which repeats the last value in the look-back window.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-quantitative",
+    "start": "Quantitative results. In Table 2, we extensively evaluate",
+    "end": "resulting in significant accuracy degradation.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-qualitative",
+    "start": "Qualitative results. As shown in Figure 3, we plot",
+    "end": "Moreover, they can hardly predict a proper trend on aperiodic data.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-long-input",
+    "start": "Can existing LTSF-Transformers extract temporal relations",
+    "end": "the input size 96 is exactly suitable for most Transformers.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-close-far",
+    "start": "What can be learned for long-term forecasting?",
+    "end": "Using too many parameters will even cause overfitting.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-simplification",
+    "start": "Are the self-attention scheme effective for LTSF?",
+    "end": "thereby challenging the necessity of these modules.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-order",
+    "start": "Can existing LTSF-Transformers preserve temporal order well?",
+    "end": "the existing Transformers do not preserve temporal order well.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-embedding-ablation",
+    "start": "How effective are different embedding strategies?",
+    "end": "it suffers less from removing any position/timestamp embeddings.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-data-size",
+    "start": "Is training data size a limiting factor for existing LTSF-Transformers?",
+    "end": "the training data scale is not the limiting reason.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-efficiency",
+    "start": "Is efficiency really a top-level priority?",
+    "end": "additional design elements to make practical costs high.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-conclusion-statement",
+    "start": "Conclusion. This work questions the effectiveness of",
+    "end": "our comprehensive studies can benefit future work in this area.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "paper-future-work",
+    "start": "Future work. LTSF-Linear has a limited model capacity,",
+    "end": "new model designs, data processing, and benchmarks to tackle LTSF.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-a",
+    "start": "As a long-standing problem with a wide range of applications,",
+    "end": "for CNN-based TSF methods",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-b1",
+    "start": "We use nine wildly-used datasets in the main paper.",
+    "end": "from 2002 to 2021.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-b2",
+    "start": "For existing Transformer-based TSF solutions:",
+    "end": "For more hyper-parameters of LTSF-Linear, please refer to our code.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-c",
+    "start": "We further compare LTSF-Linear with LTSF-Transformer",
+    "end": "on all benchmarks.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-c1",
+    "start": "We present the univariate forecasting results",
+    "end": "the distribution shift problem.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-c2",
+    "start": "In Figure 6, we provide the MSE comparisons",
+    "end": "the low information-to-noise ratio in such financial data.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-d1",
+    "start": "If we normalize the test data by the mean and variance",
+    "end": "similar performance with NLinear and DLinear.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-d2",
+    "start": "Although LTSF-Linear is simple, it has some compelling characteristics:",
+    "end": "without tuning model hyper-parameters.",
+    "startFound": true,
+    "endFound": true
+  },
+  {
+    "id": "app-d3",
+    "start": "Because LTSF-Linear is a set of linear models,",
+    "end": "This indicates that Traffic has a daily periodicity and a weekly periodicity.",
+    "startFound": true,
+    "endFound": true
+  }
+]

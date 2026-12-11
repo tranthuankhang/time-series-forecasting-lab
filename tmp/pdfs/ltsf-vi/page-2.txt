@@ -1,0 +1,168 @@
+2-0 [53.99998092651367, 56.40718078613281, 292.514404296875, 263.62994384765625]
+long-term forecasting is only feasible for those time series
+with a relatively clear trend and periodicity. As linear mod-
+els can already extract such information, we introduce a set
+of embarrassingly simple models named LTSF-Linear as a
+new baseline for comparison. LTSF-Linear regresses histor-
+ical time series with a one-layer linear model to forecast fu-
+ture time series directly. We conduct extensive experiments
+on nine widely-used benchmark datasets that cover various
+real-life applications: traffic, energy, economics, weather,
+and disease predictions. Surprisingly, our results show that
+LTSF-Linear outperforms existing complex Transformer-
+based models in all cases, and often by a large margin (20%
+∼50%). Moreover, we find that, in contrast to the claims in
+existing Transformers, most of them fail to extract temporal
+relations from long sequences, i.e., the forecasting errors are
+not reduced (sometimes even increased) with the increase of
+look-back window sizes. Finally, we conduct various abla-
+tion studies on existing Transformer-based TSF solutions to
+study the impact of various design elements in them.
+
+
+2-1 [63.962982177734375, 264.72491455078125, 262.9541015625, 274.68792724609375]
+To sum up, the contributions of this work include:
+
+
+2-2 [58.48297882080078, 280.91290283203125, 292.5139465332031, 438.71978759765625]
+• To the best of our knowledge, this is the first work to
+challenge the effectiveness of the booming Transformers
+for the long-term time series forecasting task.
+• To validate our claims, we introduce a set of embar-
+rassingly simple one-layer linear models, named LTSF-
+Linear, and compare them with existing Transformer-
+based LTSF solutions on nine benchmarks. LTSF-Linear
+can be a new baseline for the LTSF problem.
+• We conduct comprehensive empirical studies on various
+aspects of existing Transformer-based solutions, includ-
+ing the capability of modeling long inputs, the sensitivity
+to time series order, the impact of positional encoding
+and sub-series embedding, and efficiency comparisons.
+Our findings would benefit future research in this area.
+
+
+2-3 [53.999969482421875, 444.7709045410156, 292.5143127441406, 542.5796508789062]
+With the above, we conclude that the temporal model-
+ing capabilities of Transformers for time series are exagger-
+ated, at least for the existing LTSF benchmarks. At the same
+time, while LTSF-Linear achieves a better prediction accu-
+racy compared to existing works, it merely serves as a sim-
+ple baseline for future research on the challenging long-term
+TSF problem. With our findings, we also advocate revisiting
+the validity of Transformer-based solutions for other time
+series analysis tasks (e.g., anomaly detection) in the future.
+
+
+2-4 [53.999969482421875, 554.2327880859375, 292.5054931640625, 590.7890625]
+Preliminaries: TSF Problem Formulation
+For time series containing C variates, given historical data
+X = {Xt
+
+
+2-5 [89.63497161865234, 579.5470581054688, 136.65863037109375, 592.8800659179688]
+1, ..., Xt
+C}L
+
+
+2-6 [53.999969482421875, 580.8260498046875, 292.5064392089844, 601.9786376953125]
+t=1, wherein L is the look-back window
+size and Xt
+
+
+2-7 [53.99993896484375, 591.7850952148438, 292.4995422363281, 627.364013671875]
+i is the value of the ith variate at the tth time step.
+The time series forecasting task is to predict the values ˆ
+X =
+{ ˆXt
+
+
+2-8 [67.23493957519531, 614.883056640625, 125.07525634765625, 629.4550170898438]
+1, ..., ˆXt
+C}L+T
+
+
+2-9 [53.99995422363281, 617.4010620117188, 292.51434326171875, 682.3895874023438]
+t=L+1 at the T future time steps. When T > 1,
+iterated multi-step (IMS) forecasting (Taieb, Hyndman et al.
+2012) learns a single-step forecaster and iteratively applies it
+to obtain multi-step predictions. Alternatively, direct multi-
+step (DMS) forecasting (Chevillon 2007) directly optimizes
+the multi-step forecasting objective at once.
+
+
+2-10 [53.99995422363281, 683.4845581054688, 292.5143127441406, 704.4066162109375]
+Compared to DMS forecasting results, IMS predictions
+have smaller variance thanks to the autoregressive estima-
+
+
+2-11 [319.49993896484375, 56.40559387207031, 558.0146484375, 121.16351318359375]
+tion procedure, but they inevitably suffer from error accu-
+mulation effects. Consequently, IMS forecasting is prefer-
+able when there is a highly-accurate single-step forecaster,
+and T is relatively small. In contrast, DMS forecasting gen-
+erates more accurate predictions when it is hard to obtain an
+unbiased single-step forecasting model, or T is large.
+
+
+2-12 [319.4999694824219, 133.06863403320312, 558.0145874023438, 279.6773681640625]
+Transformer-Based LTSF Solutions
+Transformer-based models (Vaswani et al. 2017) have
+achieved unparalleled performances in many long-standing
+AI tasks in natural language processing and computer vi-
+sion fields, thanks to the effectiveness of the multi-head
+self-attention mechanism. This has also triggered lots of re-
+search interest in Transformer-based time series modeling
+techniques (Wen et al. 2022). In particular, a large amount
+of research works are dedicated to the LTSF task (e.g., (Li
+et al. 2019; Liu et al. 2021a; Xu et al. 2021; Zhou et al. 2021,
+2022)). Considering the ability to capture long-range depen-
+dencies with Transformer models, most of them focus on the
+less-explored long-term forecasting problem (T ≫1)1.
+
+
+2-13 [319.49993896484375, 280.850341796875, 558.0146484375, 674.72705078125]
+When applying the vanilla Transformer model to the
+LTSF problem, it has some limitations, including the
+quadratic time/memory complexity with the original self-
+attention scheme and error accumulation caused by the au-
+toregressive decoder design. Informer (Zhou et al. 2021) ad-
+dresses these issues and proposes a novel Transformer ar-
+chitecture with reduced complexity and a DMS forecasting
+strategy. Later, more Transformer variants introduce various
+time series features into their models for performance or effi-
+ciency improvements (Liu et al. 2021a; Xu et al. 2021; Zhou
+et al. 2022). We summarize the design elements of existing
+Transformer-based LTSF solutions as follows (see Figure 1).
+Time series decomposition: For data preprocessing, nor-
+malization with zero-mean is common in TSF. Besides, Aut-
+oformer (Xu et al. 2021) first applies seasonal-trend de-
+composition behind each neural block, which is a standard
+method in time series analysis to make raw data more pre-
+dictable (Cleveland 1990; Hamilton 2020). Specifically, they
+use a moving average kernel on the input sequence to extract
+the trend-cyclical component of the time series. The differ-
+ence between the original sequence and the trend component
+is regarded as the seasonal component. On top of the de-
+composition scheme of Autoformer, FEDformer (Zhou et al.
+2022) further proposes the mixture of experts’ strategies to
+mix the trend components extracted by moving average ker-
+nels with various kernel sizes.
+Input embedding strategies: The self-attention layer in the
+Transformer architecture cannot preserve the positional in-
+formation of the time series. However, local positional infor-
+mation, i.e. the ordering of time series, is important. Besides,
+global temporal information, such as hierarchical times-
+tamps (week, month, year) and agnostic timestamps (holi-
+days and events), is also informative (Zhou et al. 2021). To
+enhance the temporal context of time-series inputs, a practi-
+cal design in the SOTA Transformer-based methods is inject-
+ing several embeddings, like a fixed positional encoding, a
+
+
+2-14 [319.5, 683.6943969726562, 557.9876708984375, 704.166259765625]
+1Due to page limit, we leave the discussion of non-Transformer
+forecasting solutions in the Appendix.
+
+
+2-15 [293.2449951171875, 726.2086791992188, 317.0049133300781, 735.1746826171875]
+11122

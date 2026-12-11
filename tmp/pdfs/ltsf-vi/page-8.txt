@@ -1,0 +1,100 @@
+8-0 [145.47799682617188, 54.78731918334961, 201.02090454101562, 66.74231719970703]
+References
+
+
+8-1 [53.99999237060547, 71.64515686035156, 292.5144958496094, 704.4067993164062]
+Ariyo, A. A.; Adewumi, A. O.; and Ayo, C. K. 2014. Stock
+price prediction using the ARIMA model. In 2014 UKSim-
+AMSS 16th International Conference on Computer Mod-
+elling and Simulation, 106–112. IEEE.
+Bahdanau, D.; Cho, K.; and Bengio, Y. 2014. Neural Ma-
+chine Translation by Jointly Learning to Align and Trans-
+late. arXiv: Computation and Language arXiv:1409.0473.
+Bai, S.; Kolter, J. Z.; and Koltun, V. 2018. An empirical
+evaluation of generic convolutional and recurrent networks
+for sequence modeling. arXiv preprint arXiv:1803.01271.
+Chevillon, G. 2007. Direct multi-step estimation and fore-
+casting. Journal of Economic Surveys, 21(4): 746–785.
+Cirstea, R.-G.; Guo, C.; Yang, B.; Kieu, T.; Dong, X.;
+and Pan, S. 2022. Triformer: Triangular, Variable-Specific
+Attentions for Long Sequence Multivariate Time Series
+Forecasting–Full Version. arXiv preprint arXiv:2204.13767.
+Cleveland, R. B. 1990. STL : A Seasonal-Trend Decomposi-
+tion Procedure Based on Loess. Journal of Office Statistics.
+Devlin, J.; Chang, M.-W.; Lee, K.; and Toutanova, K. 2018.
+Bert: Pre-training of deep bidirectional transformers for lan-
+guage understanding. arXiv preprint arXiv:1810.04805.
+Dong, L.; Xu, S.; and Xu, B. 2018.
+Speech-transformer:
+a no-recurrence sequence-to-sequence model for speech
+recognition.
+In 2018 IEEE International Conference on
+Acoustics, Speech and Signal Processing (ICASSP), 5884–
+5888. IEEE.
+Friedman, J. H. 2001.
+Greedy function approximation: a
+gradient boosting machine. Annals of statistics, 1189–1232.
+Hamilton, J. D. 2020. Time series analysis. Princeton uni-
+versity press.
+Lai, G.; Chang, W.-C.; Yang, Y.; and Liu, H. 2017. Modeling
+Long- and Short-Term Temporal Patterns with Deep Neural
+Networks. international acm sigir conference on research
+and development in information retrieval.
+Li, S.; Jin, X.; Xuan, Y.; Zhou, X.; Chen, W.; Wang, Y.-X.;
+and Yan, X. 2019. Enhancing the locality and breaking the
+memory bottleneck of transformer on time series forecast-
+ing. Advances in Neural Information Processing Systems,
+32.
+Liu, M.; Zeng, A.; Chen, M.; Xu, Z.; Lai, Q.; Ma, L.; and
+Xu, Q. 2022. SCINet: Time Series Modeling and Forecast-
+ing with Sample Convolution and Interaction. Thirty-sixth
+Conference on Neural Information Processing Systems.
+Liu, S.; Yu, H.; Liao, C.; Li, J.; Lin, W.; Liu, A. X.; and
+Dustdar, S. 2021a. Pyraformer: Low-complexity pyramidal
+attention for long-range time series modeling and forecast-
+ing. In International Conference on Learning Representa-
+tions.
+Liu, Z.; Lin, Y.; Cao, Y.; Hu, H.; Wei, Y.; Zhang, Z.; Lin,
+S.; and Guo, B. 2021b. Swin transformer: Hierarchical vi-
+sion transformer using shifted windows. In Proceedings of
+the IEEE/CVF International Conference on Computer Vi-
+sion, 10012–10022.
+
+
+8-2 [319.5, 56.40681457519531, 558.0146484375, 390.652587890625]
+Salinas, D.; Flunkert, V.; and Gasthaus, J. 2017. DeepAR:
+Probabilistic Forecasting with Autoregressive Recurrent
+Networks. International Journal of Forecasting.
+Taieb, S. B.; Hyndman, R. J.; et al. 2012. Recursive and
+direct multi-step forecasting: the best of both worlds, vol-
+ume 19. Citeseer.
+Taylor, S. J.; and Letham, B. 2017. Forecasting at Scale.
+PeerJ Prepr.
+Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones,
+L.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. At-
+tention is all you need. Advances in neural information pro-
+cessing systems, 30.
+Wen, Q.; Zhou, T.; Zhang, C.; Chen, W.; Ma, Z.; Yan, J.; and
+Sun, L. 2022. Transformers in Time Series: A Survey. arXiv
+preprint arXiv:2202.07125.
+Xu, J.; Wang, J.; Long, M.; et al. 2021. Autoformer: Decom-
+position transformers with auto-correlation for long-term se-
+ries forecasting. Advances in Neural Information Processing
+Systems, 34.
+Zhou, H.; Zhang, S.; Peng, J.; Zhang, S.; Li, J.; Xiong, H.;
+and Zhang, W. 2021.
+Informer: Beyond Efficient Trans-
+former for Long Sequence Time-Series Forecasting.
+In
+The Thirty-Fifth AAAI Conference on Artificial Intelligence,
+AAAI 2021, Virtual Conference, volume 35, 11106–11115.
+AAAI Press.
+Zhou, T.; Ma, Z.; Wen, Q.; Wang, X.; Sun, L.; and Jin, R.
+2022. FEDformer: Frequency enhanced decomposed trans-
+former for long-term series forecasting.
+In International
+Conference on Machine Learning.
+
+
+8-3 [293.2449951171875, 726.2086791992188, 317.0049133300781, 735.1746826171875]
+11128

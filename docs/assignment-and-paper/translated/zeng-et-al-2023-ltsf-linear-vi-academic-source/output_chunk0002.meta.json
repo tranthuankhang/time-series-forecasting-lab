@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "new_entities": [],
+  "alias_hypotheses": [],
+  "attribute_hypotheses": [],
+  "used_term_sources": ["time series", "time series forecasting", "long-term time series forecasting", "look-back window", "forecasting horizon", "variate", "multivariate", "univariate", "self-attention", "permutation-invariant", "positional encoding", "embedding", "temporal relation", "temporal dependency", "trend", "seasonal component", "periodicity", "trend-cyclical component", "decomposition", "regression", "moving average kernel", "distribution shift", "baseline", "benchmark", "iterated multi-step forecasting", "direct multi-step forecasting", "autoregressive", "overfitting", "mean squared error", "mean absolute error", "encoder", "decoder", "inference", "semantic correlation"],
+  "conflicts": []
+}

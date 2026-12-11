@@ -1,0 +1,1772 @@
+[
+  {
+    "page": 1,
+    "blocks": [
+      {
+        "id": "1-0",
+        "bbox": [
+          132.70700073242188,
+          97.87313842773438,
+          479.29205322265625,
+          112.2191390991211
+        ],
+        "text": "Are Transformers Effective for Time Series Forecasting?\n"
+      },
+      {
+        "id": "1-1",
+        "bbox": [
+          171.3419952392578,
+          127.39717102050781,
+          443.1460266113281,
+          140.74440002441406
+        ],
+        "text": "Ailing Zeng1,2*, Muxi Chen1*, Lei Zhang2, Qiang Xu1\n"
+      },
+      {
+        "id": "1-2",
+        "bbox": [
+          160.16796875,
+          145.8166961669922,
+          451.84503173828125,
+          179.20721435546875
+        ],
+        "text": "1The Chinese University of Hong Kong\n2International Digital Economy Academy\n{zengailing, leizhang}@idea.edu.cn,{mxchen21, qxu}@cse.cuhk.edu.hk\n"
+      },
+      {
+        "id": "1-3",
+        "bbox": [
+          154.7149658203125,
+          218.3162841796875,
+          191.7872772216797,
+          228.27928161621094
+        ],
+        "text": "Abstract\n"
+      },
+      {
+        "id": "1-4",
+        "bbox": [
+          63.96296691894531,
+          235.45333862304688,
+          282.5364685058594,
+          485.3355407714844
+        ],
+        "text": "Recently, there has been a surge of Transformer-based solu-\ntions for the long-term time series forecasting (LTSF) task.\nDespite the growing performance over the past few years,\nwe question the validity of this line of research in this work.\nSpecifically, Transformers is arguably the most successful so-\nlution to extract the semantic correlations among the elements\nin a long sequence. However, in time series modeling, we are\nto extract the temporal relations in an ordered set of contin-\nuous points. While employing positional encoding and using\ntokens to embed sub-series in Transformers facilitate preserv-\ning some ordering information, the nature of the permutation-\ninvariant self-attention mechanism inevitably results in tem-\nporal information loss.\nTo validate our claim, we introduce a set of embarrassingly\nsimple one-layer linear models named LTSF-Linear for com-\nparison. Experimental results on nine real-life datasets show\nthat LTSF-Linear surprisingly outperforms existing sophisti-\ncated Transformer-based LTSF models in all cases, and often\nby a large margin. Moreover, we conduct comprehensive em-\npirical studies to explore the impacts of various design ele-\nments of LTSF models on their temporal relation extraction\ncapability. We hope this surprising finding opens up new re-\nsearch directions for the LTSF task. We also advocate revisit-\ning the validity of Transformer-based solutions for other time\nseries analysis tasks (e.g., anomaly detection) in the future.\n"
+      },
+      {
+        "id": "1-5",
+        "bbox": [
+          53.999969482421875,
+          500.67156982421875,
+          292.514404296875,
+          624.4734497070312
+        ],
+        "text": "Introduction\nTime series are ubiquitous in today’s data-driven world.\nGiven historical data, time series forecasting (TSF) is a\nlong-standing task that has a wide range of applications,\nincluding but not limited to traffic flow estimation, energy\nmanagement, and financial investment. Over the past sev-\neral decades, TSF solutions have undergone a progression\nfrom traditional statistical methods (e.g., ARIMA (Ariyo,\nAdewumi, and Ayo 2014)) and machine learning techniques\n(e.g., GBRT (Friedman 2001)) to deep learning-based solu-\ntions, e.g., (Bai, Kolter, and Koltun 2018; Liu et al. 2022).\n"
+      },
+      {
+        "id": "1-6",
+        "bbox": [
+          53.999969482421875,
+          625.4694213867188,
+          292.5143737792969,
+          668.3093872070312
+        ],
+        "text": "Transformer (Vaswani et al. 2017) is arguably the most\nsuccessful sequence modeling architecture, demonstrating\nunparalleled performances in various applications, such as\nnatural language processing (NLP) (Devlin et al. 2018),\n"
+      },
+      {
+        "id": "1-7",
+        "bbox": [
+          54.0,
+          675.912353515625,
+          292.48675537109375,
+          704.166259765625
+        ],
+        "text": "*These authors contributed equally.\nCopyright © 2023, Association for the Advancement of Artificial\nIntelligence (www.aaai.org). All rights reserved.\n"
+      },
+      {
+        "id": "1-8",
+        "bbox": [
+          319.5,
+          218.4071807861328,
+          558.0147094726562,
+          337.95904541015625
+        ],
+        "text": "speech recognition (Dong, Xu, and Xu 2018), and computer\nvision (Liu et al. 2021b). Recently, there has also been a\nsurge of Transformer-based solutions for time series analy-\nsis, as surveyed in (Wen et al. 2022). Most notable mod-\nels, which focus on the less explored and challenging long-\nterm time series forecasting (LTSF) problem, include Log-\nTrans (Li et al. 2019) (NeurIPS 2019), Informer (Zhou et al.\n2021) (AAAI 2021 Best paper), Autoformer (Xu et al. 2021)\n(NeurIPS 2021), Pyraformer (Liu et al. 2021a) (ICLR 2022\nOral), Triformer (Cirstea et al. 2022) (IJCAI 2022) and the\nrecent FEDformer (Zhou et al. 2022) (ICML 2022).\n"
+      },
+      {
+        "id": "1-9",
+        "bbox": [
+          319.5,
+          340.5560302734375,
+          558.0147094726562,
+          547.6929931640625
+        ],
+        "text": "The main working power of Transformers is from its\nmulti-head self-attention mechanism, which has a remark-\nable capability of extracting semantic correlations among el-\nements in a long sequence (e.g., words in texts or 2D patches\nin images). However, self-attention is permutation-invariant\nand “anti-order” to some extent. While using various types\nof positional encoding techniques can preserve some order-\ning information, it is still inevitable to have temporal infor-\nmation loss after applying self-attention on top of them. This\nis usually not a serious concern for semantic-rich applica-\ntions such as NLP, e.g., the semantic meaning of a sentence\nis largely preserved even if we reorder some words in it.\nHowever, when analyzing time series data, there is usually\na lack of semantics in the numerical data itself, and we are\nmainly interested in modeling the temporal changes among\na continuous set of points. That is, the order itself plays\nthe most crucial role. Consequently, we pose the following\nintriguing question: Are Transformers really effective for\nlong-term time series forecasting?\n"
+      },
+      {
+        "id": "1-10",
+        "bbox": [
+          319.5,
+          550.3768310546875,
+          558.0146484375,
+          680.8878173828125
+        ],
+        "text": "Moreover, while existing Transformer-based LTSF so-\nlutions have demonstrated considerable prediction accu-\nracy improvements over traditional methods, in their exper-\niments, all the compared (non-Transformer) baselines per-\nform autoregressive or iterated multi-step (IMS) forecast-\ning (Ariyo, Adewumi, and Ayo 2014; Salinas, Flunkert, and\nGasthaus 2017; Bahdanau, Cho, and Bengio 2014; Taylor\nand Letham 2017), which are known to suffer from sig-\nnificant error accumulation effects for the LTSF problem.\nTherefore, in this work, we challenge Transformer-based\nLTSF solutions with direct multi-step (DMS) forecasting\nstrategies to validate their real performance.\n"
+      },
+      {
+        "id": "1-11",
+        "bbox": [
+          319.5,
+          683.4848022460938,
+          558.0145874023438,
+          704.4067993164062
+        ],
+        "text": "Not all time series are predictable, let alone long-term\nforecasting (e.g., for chaotic systems). We hypothesize that\n"
+      },
+      {
+        "id": "1-12",
+        "bbox": [
+          174.0260009765625,
+          35.95149230957031,
+          436.22332763671875,
+          44.06420135498047
+        ],
+        "text": "The Thirty-Seventh AAAI Conference on Artificial Intelligence (AAAI-23)\n"
+      },
+      {
+        "id": "1-13",
+        "bbox": [
+          293.2460021972656,
+          726.2086791992188,
+          317.00592041015625,
+          735.1746826171875
+        ],
+        "text": "11121\n"
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "blocks": [
+      {
+        "id": "2-0",
+        "bbox": [
+          53.99998092651367,
+          56.40718078613281,
+          292.514404296875,
+          263.62994384765625
+        ],
+        "text": "long-term forecasting is only feasible for those time series\nwith a relatively clear trend and periodicity. As linear mod-\nels can already extract such information, we introduce a set\nof embarrassingly simple models named LTSF-Linear as a\nnew baseline for comparison. LTSF-Linear regresses histor-\nical time series with a one-layer linear model to forecast fu-\nture time series directly. We conduct extensive experiments\non nine widely-used benchmark datasets that cover various\nreal-life applications: traffic, energy, economics, weather,\nand disease predictions. Surprisingly, our results show that\nLTSF-Linear outperforms existing complex Transformer-\nbased models in all cases, and often by a large margin (20%\n∼50%). Moreover, we find that, in contrast to the claims in\nexisting Transformers, most of them fail to extract temporal\nrelations from long sequences, i.e., the forecasting errors are\nnot reduced (sometimes even increased) with the increase of\nlook-back window sizes. Finally, we conduct various abla-\ntion studies on existing Transformer-based TSF solutions to\nstudy the impact of various design elements in them.\n"
+      },
+      {
+        "id": "2-1",
+        "bbox": [
+          63.962982177734375,
+          264.72491455078125,
+          262.9541015625,
+          274.68792724609375
+        ],
+        "text": "To sum up, the contributions of this work include:\n"
+      },
+      {
+        "id": "2-2",
+        "bbox": [
+          58.48297882080078,
+          280.91290283203125,
+          292.5139465332031,
+          438.71978759765625
+        ],
+        "text": "• To the best of our knowledge, this is the first work to\nchallenge the effectiveness of the booming Transformers\nfor the long-term time series forecasting task.\n• To validate our claims, we introduce a set of embar-\nrassingly simple one-layer linear models, named LTSF-\nLinear, and compare them with existing Transformer-\nbased LTSF solutions on nine benchmarks. LTSF-Linear\ncan be a new baseline for the LTSF problem.\n• We conduct comprehensive empirical studies on various\naspects of existing Transformer-based solutions, includ-\ning the capability of modeling long inputs, the sensitivity\nto time series order, the impact of positional encoding\nand sub-series embedding, and efficiency comparisons.\nOur findings would benefit future research in this area.\n"
+      },
+      {
+        "id": "2-3",
+        "bbox": [
+          53.999969482421875,
+          444.7709045410156,
+          292.5143127441406,
+          542.5796508789062
+        ],
+        "text": "With the above, we conclude that the temporal model-\ning capabilities of Transformers for time series are exagger-\nated, at least for the existing LTSF benchmarks. At the same\ntime, while LTSF-Linear achieves a better prediction accu-\nracy compared to existing works, it merely serves as a sim-\nple baseline for future research on the challenging long-term\nTSF problem. With our findings, we also advocate revisiting\nthe validity of Transformer-based solutions for other time\nseries analysis tasks (e.g., anomaly detection) in the future.\n"
+      },
+      {
+        "id": "2-4",
+        "bbox": [
+          53.999969482421875,
+          554.2327880859375,
+          292.5054931640625,
+          590.7890625
+        ],
+        "text": "Preliminaries: TSF Problem Formulation\nFor time series containing C variates, given historical data\nX = {Xt\n"
+      },
+      {
+        "id": "2-5",
+        "bbox": [
+          89.63497161865234,
+          579.5470581054688,
+          136.65863037109375,
+          592.8800659179688
+        ],
+        "text": "1, ..., Xt\nC}L\n"
+      },
+      {
+        "id": "2-6",
+        "bbox": [
+          53.999969482421875,
+          580.8260498046875,
+          292.5064392089844,
+          601.9786376953125
+        ],
+        "text": "t=1, wherein L is the look-back window\nsize and Xt\n"
+      },
+      {
+        "id": "2-7",
+        "bbox": [
+          53.99993896484375,
+          591.7850952148438,
+          292.4995422363281,
+          627.364013671875
+        ],
+        "text": "i is the value of the ith variate at the tth time step.\nThe time series forecasting task is to predict the values ˆ\nX =\n{ ˆXt\n"
+      },
+      {
+        "id": "2-8",
+        "bbox": [
+          67.23493957519531,
+          614.883056640625,
+          125.07525634765625,
+          629.4550170898438
+        ],
+        "text": "1, ..., ˆXt\nC}L+T\n"
+      },
+      {
+        "id": "2-9",
+        "bbox": [
+          53.99995422363281,
+          617.4010620117188,
+          292.51434326171875,
+          682.3895874023438
+        ],
+        "text": "t=L+1 at the T future time steps. When T > 1,\niterated multi-step (IMS) forecasting (Taieb, Hyndman et al.\n2012) learns a single-step forecaster and iteratively applies it\nto obtain multi-step predictions. Alternatively, direct multi-\nstep (DMS) forecasting (Chevillon 2007) directly optimizes\nthe multi-step forecasting objective at once.\n"
+      },
+      {
+        "id": "2-10",
+        "bbox": [
+          53.99995422363281,
+          683.4845581054688,
+          292.5143127441406,
+          704.4066162109375
+        ],
+        "text": "Compared to DMS forecasting results, IMS predictions\nhave smaller variance thanks to the autoregressive estima-\n"
+      },
+      {
+        "id": "2-11",
+        "bbox": [
+          319.49993896484375,
+          56.40559387207031,
+          558.0146484375,
+          121.16351318359375
+        ],
+        "text": "tion procedure, but they inevitably suffer from error accu-\nmulation effects. Consequently, IMS forecasting is prefer-\nable when there is a highly-accurate single-step forecaster,\nand T is relatively small. In contrast, DMS forecasting gen-\nerates more accurate predictions when it is hard to obtain an\nunbiased single-step forecasting model, or T is large.\n"
+      },
+      {
+        "id": "2-12",
+        "bbox": [
+          319.4999694824219,
+          133.06863403320312,
+          558.0145874023438,
+          279.6773681640625
+        ],
+        "text": "Transformer-Based LTSF Solutions\nTransformer-based models (Vaswani et al. 2017) have\nachieved unparalleled performances in many long-standing\nAI tasks in natural language processing and computer vi-\nsion fields, thanks to the effectiveness of the multi-head\nself-attention mechanism. This has also triggered lots of re-\nsearch interest in Transformer-based time series modeling\ntechniques (Wen et al. 2022). In particular, a large amount\nof research works are dedicated to the LTSF task (e.g., (Li\net al. 2019; Liu et al. 2021a; Xu et al. 2021; Zhou et al. 2021,\n2022)). Considering the ability to capture long-range depen-\ndencies with Transformer models, most of them focus on the\nless-explored long-term forecasting problem (T ≫1)1.\n"
+      },
+      {
+        "id": "2-13",
+        "bbox": [
+          319.49993896484375,
+          280.850341796875,
+          558.0146484375,
+          674.72705078125
+        ],
+        "text": "When applying the vanilla Transformer model to the\nLTSF problem, it has some limitations, including the\nquadratic time/memory complexity with the original self-\nattention scheme and error accumulation caused by the au-\ntoregressive decoder design. Informer (Zhou et al. 2021) ad-\ndresses these issues and proposes a novel Transformer ar-\nchitecture with reduced complexity and a DMS forecasting\nstrategy. Later, more Transformer variants introduce various\ntime series features into their models for performance or effi-\nciency improvements (Liu et al. 2021a; Xu et al. 2021; Zhou\net al. 2022). We summarize the design elements of existing\nTransformer-based LTSF solutions as follows (see Figure 1).\nTime series decomposition: For data preprocessing, nor-\nmalization with zero-mean is common in TSF. Besides, Aut-\noformer (Xu et al. 2021) first applies seasonal-trend de-\ncomposition behind each neural block, which is a standard\nmethod in time series analysis to make raw data more pre-\ndictable (Cleveland 1990; Hamilton 2020). Specifically, they\nuse a moving average kernel on the input sequence to extract\nthe trend-cyclical component of the time series. The differ-\nence between the original sequence and the trend component\nis regarded as the seasonal component. On top of the de-\ncomposition scheme of Autoformer, FEDformer (Zhou et al.\n2022) further proposes the mixture of experts’ strategies to\nmix the trend components extracted by moving average ker-\nnels with various kernel sizes.\nInput embedding strategies: The self-attention layer in the\nTransformer architecture cannot preserve the positional in-\nformation of the time series. However, local positional infor-\nmation, i.e. the ordering of time series, is important. Besides,\nglobal temporal information, such as hierarchical times-\ntamps (week, month, year) and agnostic timestamps (holi-\ndays and events), is also informative (Zhou et al. 2021). To\nenhance the temporal context of time-series inputs, a practi-\ncal design in the SOTA Transformer-based methods is inject-\ning several embeddings, like a fixed positional encoding, a\n"
+      },
+      {
+        "id": "2-14",
+        "bbox": [
+          319.5,
+          683.6943969726562,
+          557.9876708984375,
+          704.166259765625
+        ],
+        "text": "1Due to page limit, we leave the discussion of non-Transformer\nforecasting solutions in the Appendix.\n"
+      },
+      {
+        "id": "2-15",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11122\n"
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "blocks": [
+      {
+        "id": "3-0",
+        "bbox": [
+          101.7386703491211,
+          164.356201171875,
+          475.8020935058594,
+          174.41697692871094
+        ],
+        "text": "(d) Decoder\n(c) Encoder\n(b) Embedding\n(a) Preprocessing\n"
+      },
+      {
+        "id": "3-1",
+        "bbox": [
+          546.6094360351562,
+          99.7928237915039,
+          556.177001953125,
+          123.79383087158203
+        ],
+        "text": "Output\n"
+      },
+      {
+        "id": "3-2",
+        "bbox": [
+          54.34697341918945,
+          102.42571258544922,
+          63.914527893066406,
+          120.54962158203125
+        ],
+        "text": "Input\n"
+      },
+      {
+        "id": "3-3",
+        "bbox": [
+          112.76882934570312,
+          132.3603515625,
+          152.58627319335938,
+          147.3253631591797
+        ],
+        "text": "Seasonal-trend \ndecomposition\n"
+      },
+      {
+        "id": "3-4",
+        "bbox": [
+          113.0633773803711,
+          78.29704284667969,
+          150.15269470214844,
+          85.48756408691406
+        ],
+        "text": "Normalization\n"
+      },
+      {
+        "id": "3-5",
+        "bbox": [
+          115.81620025634766,
+          102.77374267578125,
+          145.17588806152344,
+          117.73870849609375
+        ],
+        "text": "Timestamp\npreparation\n"
+      },
+      {
+        "id": "3-6",
+        "bbox": [
+          192.28843688964844,
+          72.5001220703125,
+          241.58932495117188,
+          79.69064331054688
+        ],
+        "text": "Channel projection\n"
+      },
+      {
+        "id": "3-7",
+        "bbox": [
+          198.677734375,
+          95.40281677246094,
+          235.7021484375,
+          102.59333801269531
+        ],
+        "text": "Fixed position\n"
+      },
+      {
+        "id": "3-8",
+        "bbox": [
+          194.6483917236328,
+          118.20849609375,
+          238.03834533691406,
+          125.39901733398438
+        ],
+        "text": "Local timestamp\n"
+      },
+      {
+        "id": "3-9",
+        "bbox": [
+          193.96099853515625,
+          141.30718994140625,
+          240.208984375,
+          148.49771118164062
+        ],
+        "text": "Global timestamp\n"
+      },
+      {
+        "id": "3-10",
+        "bbox": [
+          295.2056884765625,
+          82.13395690917969,
+          362.41632080078125,
+          97.09695434570312
+        ],
+        "text": "ProbSparse and distilling \nself-attention @Informer\n"
+      },
+      {
+        "id": "3-11",
+        "bbox": [
+          288.8128967285156,
+          101.59574890136719,
+          367.6591491699219,
+          116.56071472167969
+        ],
+        "text": "Series auto-correlation with \ndecomposition @Autoformer\n"
+      },
+      {
+        "id": "3-12",
+        "bbox": [
+          294.6157531738281,
+          121.843505859375,
+          373.01654052734375,
+          136.80845642089844
+        ],
+        "text": "Multi-resolution pyramidal     \nattention @Pyraformer\n"
+      },
+      {
+        "id": "3-13",
+        "bbox": [
+          287.7358093261719,
+          141.30718994140625,
+          371.72265625,
+          156.2701873779297
+        ],
+        "text": "Frequency enhanced block with \ndecomposition @FEDformer\n"
+      },
+      {
+        "id": "3-14",
+        "bbox": [
+          291.3727722167969,
+          62.96516036987305,
+          368.4095764160156,
+          77.93016052246094
+        ],
+        "text": "LogSparse and convolutional \nself-attention @LogTrans\n"
+      },
+      {
+        "id": "3-15",
+        "bbox": [
+          430.55706787109375,
+          82.23094177246094,
+          482.0208740234375,
+          97.19595336914062
+        ],
+        "text": "Direct Multi-Step \n(DMS) @Informer\n"
+      },
+      {
+        "id": "3-16",
+        "bbox": [
+          414.043212890625,
+          101.39573669433594,
+          496.7310791015625,
+          116.36468505859375
+        ],
+        "text": "DMS with auto-correlation and \ndecomposition @Autoformer\n"
+      },
+      {
+        "id": "3-17",
+        "bbox": [
+          418.860107421875,
+          121.55043029785156,
+          492.3243713378906,
+          136.5134735107422
+        ],
+        "text": "DMS along spatio-temporal \ndimension @Pyraformer\n"
+      },
+      {
+        "id": "3-18",
+        "bbox": [
+          413.25726318359375,
+          141.11117553710938,
+          500.5069580078125,
+          156.07421875
+        ],
+        "text": "DMS with frequency attention \nand decomposition@FEDformer\n"
+      },
+      {
+        "id": "3-19",
+        "bbox": [
+          430.55902099609375,
+          62.57320785522461,
+          481.4189453125,
+          77.53623962402344
+        ],
+        "text": "Iterated Multi-Step \n(IMS) @LogTrans\n"
+      },
+      {
+        "id": "3-20",
+        "bbox": [
+          54.0,
+          190.22718811035156,
+          558.0186767578125,
+          222.107177734375
+        ],
+        "text": "Figure 1: The pipeline of existing Transformer-based TSF solutions. In (a) and (b), the solid boxes are essential operations, and\nthe dotted boxes are applied optionally. (c) and (d) are distinct for different methods (Li et al. 2019; Zhou et al. 2021; Xu et al.\n2021; Liu et al. 2021a; Zhou et al. 2022).\n"
+      },
+      {
+        "id": "3-21",
+        "bbox": [
+          54.0,
+          245.32020568847656,
+          292.5143737792969,
+          324.62615966796875
+        ],
+        "text": "channel projection embedding, and learnable temporal em-\nbeddings into the input sequence. Moreover, temporal em-\nbeddings with a temporal convolution layer (Li et al. 2019)\nor learnable timestamps (Xu et al. 2021) are introduced.\nSelf-attention schemes: Transformers rely on the self-\nattention mechanism to extract the semantic dependencies\nbetween paired elements. Motivated by reducing the O\n"
+      },
+      {
+        "id": "3-22",
+        "bbox": [
+          272.1180114746094,
+          313.52630615234375,
+          276.6810607910156,
+          323.4892883300781
+        ],
+        "text": "\u0000\n"
+      },
+      {
+        "id": "3-23",
+        "bbox": [
+          276.68402099609375,
+          313.152587890625,
+          292.4970703125,
+          324.3955993652344
+        ],
+        "text": "L2\u0001\n"
+      },
+      {
+        "id": "3-24",
+        "bbox": [
+          54.0000114440918,
+          325.62213134765625,
+          292.5144348144531,
+          656.9819946289062
+        ],
+        "text": "time and memory complexity of the vanilla Transformer, re-\ncent works propose two strategies for efficiency. On the one\nhand, LogTrans and Pyraformer explicitly introduce a spar-\nsity bias into the self-attention scheme. Specifically, Log-\nTrans uses a Logsparse mask to reduce the computational\ncomplexity to O (LlogL) while Pyraformer adopts pyrami-\ndal attention that captures hierarchically multi-scale tem-\nporal dependencies with an O (L) time and memory com-\nplexity. On the other hand, Informer and FEDformer use\nthe low-rank property in the self-attention matrix. Informer\nproposes a ProbSparse self-attention mechanism and a self-\nattention distilling operation to decrease the complexity to\nO (LlogL), and FEDformer designs a Fourier enhanced\nblock and a wavelet enhanced block with random selection\nto obtain O (L) complexity. Lastly, Autoformer designs a\nseries-wise auto-correlation mechanism to replace the origi-\nnal self-attention layer.\nDecoders: The vanilla Transformer decoder outputs se-\nquences in an autoregressive manner, resulting in a slow in-\nference speed and error accumulation effects, especially for\nlong-term predictions. Informer designs a generative-style\ndecoder for DMS forecasting. Other Transformer variants\nemploy similar DMS strategies. For instance, Pyraformer\nuses a fully-connected layer concatenating Spatio-temporal\naxes as the decoder. Autoformer sums up two refined de-\ncomposed features from trend-cyclical components and the\nstacked auto-correlation mechanism for seasonal compo-\nnents to get the final prediction. FEDformer also uses a de-\ncomposition scheme with the proposed frequency attention\nblock to decode the final results.\n"
+      },
+      {
+        "id": "3-25",
+        "bbox": [
+          54.0000114440918,
+          661.5669555664062,
+          292.514404296875,
+          704.406982421875
+        ],
+        "text": "The premise of Transformer models is the semantic cor-\nrelations between paired elements, while the self-attention\nmechanism itself is permutation-invariant, and its capabil-\nity of modeling temporal relations largely depends on posi-\n"
+      },
+      {
+        "id": "3-26",
+        "bbox": [
+          319.5,
+          245.31996154785156,
+          558.0145874023438,
+          386.789794921875
+        ],
+        "text": "tional encodings associated with input tokens. Considering\nthe raw numerical data in time series (e.g., stock prices or\nelectricity values), there are hardly any point-wise semantic\ncorrelations between them. In time series modeling, we are\nmainly interested in the temporal relations among a contin-\nuous set of points, and the order of these elements instead\nof the paired relationship plays the most crucial role. While\nemploying positional encoding and using tokens to embed\nsub-series facilitate preserving some ordering information,\nthe nature of the permutation-invariant self-attention mech-\nanism inevitably results in temporal information loss. Due\nto the above observations, we are interested in revisiting the\neffectiveness of Transformer-based LTSF solutions.\n"
+      },
+      {
+        "id": "3-27",
+        "bbox": [
+          319.5,
+          399.1569519042969,
+          558.0147094726562,
+          480.438720703125
+        ],
+        "text": "An Embarrassingly Simple Baseline for LTSF\nIn the experiments of existing Transformer-based LTSF so-\nlutions (T ≫1), all the compared (non-Transformer) base-\nlines are IMS forecasting techniques, which are known to\nsuffer from significant error accumulation effects. We hy-\npothesize that the performance improvements in these works\nare largely due to the DMS strategy used in them.\n"
+      },
+      {
+        "id": "3-28",
+        "bbox": [
+          345.7749938964844,
+          613.3361206054688,
+          531.7345581054688,
+          623.2991333007812
+        ],
+        "text": "Figure 2: Illustration of the basic linear model.\n"
+      },
+      {
+        "id": "3-29",
+        "bbox": [
+          319.4999694824219,
+          638.0181274414062,
+          558.0144653320312,
+          705.6705932617188
+        ],
+        "text": "To validate this hypothesis, we present the simplest DMS\nmodel via a temporal linear layer, named LTSF-Linear, as\na baseline for comparison. The basic formulation of LTSF-\nLinear directly regresses historical time series for future pre-\ndiction via a weighted sum operation (as illustrated in Fig-\nure 2). The mathematical expression is ˆXi = WXi, where\n"
+      },
+      {
+        "id": "3-30",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11123\n"
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "blocks": [
+      {
+        "id": "4-0",
+        "bbox": [
+          71.65200805664062,
+          54.283607482910156,
+          540.3621826171875,
+          97.75213623046875
+        ],
+        "text": "Datasets\nETTh1&ETTh2\nETTm1 &ETTm2\nTraffic\nElectricity\nExchange-Rate\nWeather\nILI\nVariates\n7\n7\n862\n321\n8\n21\n7\nTimesteps\n17,420\n69,680\n17,544\n26,304\n7,588\n52,696\n966\nGranularity\n1hour\n5min\n1hour\n1hour\n1day\n10min\n1week\n"
+      },
+      {
+        "id": "4-1",
+        "bbox": [
+          160.61700439453125,
+          114.09016418457031,
+          451.3974609375,
+          124.05316162109375
+        ],
+        "text": "Table 1: The statistics of the nine popular datasets for the LTSF problem.\n"
+      },
+      {
+        "id": "4-2",
+        "bbox": [
+          60.06999969482422,
+          137.30477905273438,
+          549.55859375,
+          156.7892608642578
+        ],
+        "text": "Methods IMP.\nLinear*\nNLinear*\nDLinear*\nFEDformer\nAutoformer\nInformer\nPyraformer*\nRepeat*\nMetric\nMSE MSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE MAE MSE MAE MSE MAE\n"
+      },
+      {
+        "id": "4-3",
+        "bbox": [
+          59.38528060913086,
+          158.01065063476562,
+          68.35128021240234,
+          195.36297607421875
+        ],
+        "text": "Electricity\n"
+      },
+      {
+        "id": "4-4",
+        "bbox": [
+          75.85399627685547,
+          158.10243225097656,
+          549.6837158203125,
+          197.0382843017578
+        ],
+        "text": "96\n27% 0.140 0.237\n0.141 0.237 0.140\n0.237\n0.193\n0.308\n0.201\n0.317 0.274 0.368 0.386 0.449 1.588 0.946\n192\n24% 0.153 0.250\n0.154 0.248 0.153\n0.249\n0.201\n0.315\n0.222\n0.334 0.296 0.386 0.386 0.443 1.595 0.950\n336\n21% 0.169 0.268\n0.171 0.265 0.169\n0.267\n0.214\n0.329\n0.231\n0.338 0.300 0.394 0.378 0.443 1.617 0.961\n720\n17% 0.203 0.301\n0.210 0.297 0.203\n0.301\n0.246\n0.355\n0.254\n0.361 0.373 0.439 0.376 0.445 1.647 0.975\n"
+      },
+      {
+        "id": "4-5",
+        "bbox": [
+          59.38528060913086,
+          199.0142059326172,
+          68.35128021240234,
+          234.36700439453125
+        ],
+        "text": "Exchange\n"
+      },
+      {
+        "id": "4-6",
+        "bbox": [
+          75.85399627685547,
+          198.3513946533203,
+          549.6874389648438,
+          237.28724670410156
+        ],
+        "text": "96\n45% 0.082 0.207\n0.089 0.208 0.081\n0.203\n0.148\n0.278\n0.197\n0.323 0.847 0.752 0.376 1.105 0.081 0.196\n192\n42% 0.167 0.304\n0.180 0.300 0.157\n0.293\n0.271\n0.380\n0.300\n0.369 1.204 0.895 1.748 1.151 0.167 0.289\n336\n34% 0.328 0.432\n0.331 0.415 0.305\n0.414\n0.460\n0.500\n0.509\n0.524 1.672 1.036 1.874 1.172 0.305 0.396\n720\n46% 0.964 0.750\n1.033 0.780 0.643\n0.601\n1.195\n0.841\n1.447\n0.941 2.478 1.310 1.943 1.206 0.823 0.681\n"
+      },
+      {
+        "id": "4-7",
+        "bbox": [
+          60.30427932739258,
+          245.0100555419922,
+          69.27027893066406,
+          268.8690185546875
+        ],
+        "text": "Traffic\n"
+      },
+      {
+        "id": "4-8",
+        "bbox": [
+          75.85399627685547,
+          238.6004180908203,
+          549.6837158203125,
+          277.5362854003906
+        ],
+        "text": "96\n30% 0.410 0.282\n0.410 0.279 0.410\n0.282\n0.587\n0.366\n0.613\n0.388 0.719 0.391 2.085 0.468 2.723 1.079\n192\n30% 0.423 0.287\n0.423 0.284 0.423\n0.287\n0.604\n0.373\n0.616\n0.382 0.696 0.379 0.867 0.467 2.756 1.087\n336\n30% 0.436 0.295\n0.435 0.290 0.436\n0.296\n0.621\n0.383\n0.622\n0.337 0.777 0.420 0.869 0.469 2.791 1.095\n720\n26% 0.466 0.315\n0.464 0.307 0.466\n0.315\n0.626\n0.382\n0.660\n0.408 0.864 0.472 0.881 0.473 2.811 1.097\n"
+      },
+      {
+        "id": "4-9",
+        "bbox": [
+          60.30427932739258,
+          282.3630676269531,
+          69.27027893066406,
+          312.0140075683594
+        ],
+        "text": "Weather\n"
+      },
+      {
+        "id": "4-10",
+        "bbox": [
+          75.85399627685547,
+          278.8493957519531,
+          549.6837158203125,
+          317.7852783203125
+        ],
+        "text": "96\n19% 0.176 0.236\n0.182 0.232 0.176\n0.237\n0.217\n0.296\n0.266\n0.336 0.300 0.384 0.896 0.556 0.259 0.254\n192\n21% 0.218 0.276\n0.225 0.269 0.220\n0.282\n0.276\n0.336\n0.307\n0.367 0.598 0.544 0.622 0.624 0.309 0.292\n336\n23% 0.262 0.312\n0.271 0.301 0.265\n0.319\n0.339\n0.380\n0.359\n0.395 0.578 0.523 0.739 0.753 0.377 0.338\n720\n20% 0.326 0.365\n0.338 0.348 0.323\n0.362\n0.403\n0.428\n0.419\n0.428 1.059 0.741 1.004 0.934 0.465 0.394\n"
+      },
+      {
+        "id": "4-11",
+        "bbox": [
+          60.29328536987305,
+          331.7123718261719,
+          69.25928497314453,
+          343.1619873046875
+        ],
+        "text": "ILI\n"
+      },
+      {
+        "id": "4-12",
+        "bbox": [
+          78.09600067138672,
+          319.0984191894531,
+          549.6837158203125,
+          358.0343017578125
+        ],
+        "text": "24\n48% 1.947 0.985\n1.683 0.858 2.215\n1.081\n3.228\n1.260\n3.483\n1.287 5.764 1.677 1.420 2.012 6.587 1.701\n36\n36% 2.182 1.036\n1.703 0.859 1.963\n0.963\n2.679\n1.080\n3.103\n1.148 4.755 1.467 7.394 2.031 7.130 1.884\n48\n34% 2.256 1.060\n1.719 0.884 2.130\n1.024\n2.622\n1.078\n2.669\n1.085 4.763 1.469 7.551 2.057 6.575 1.798\n60\n34% 2.390 1.104\n1.819 0.917 2.368\n1.096\n2.857\n1.157\n2.770\n1.125 5.264 1.564 7.662 2.100 5.893 1.677\n"
+      },
+      {
+        "id": "4-13",
+        "bbox": [
+          60.35628128051758,
+          364.986328125,
+          69.32228088378906,
+          390.3869934082031
+        ],
+        "text": "ETTh1\n"
+      },
+      {
+        "id": "4-14",
+        "bbox": [
+          75.85399627685547,
+          359.347412109375,
+          549.6837158203125,
+          398.2832946777344
+        ],
+        "text": "96\n1%\n0.375\n0.397 0.374 0.394\n0.375\n0.399\n0.376\n0.419\n0.449\n0.459 0.865 0.713 0.664 0.612 1.295 0.713\n192\n4%\n0.418 0.429\n0.408 0.415\n0.405\n0.416\n0.420\n0.448\n0.500\n0.482 1.008 0.792 0.790 0.681 1.325 0.733\n336\n7%\n0.479 0.476\n0.429 0.427\n0.439\n0.443\n0.459\n0.465\n0.521\n0.496 1.107 0.809 0.891 0.738 1.323 0.744\n720\n13% 0.624 0.592\n0.440 0.453\n0.472\n0.490\n0.506\n0.507\n0.514\n0.512 1.181 0.865 0.963 0.782 1.339 0.756\n"
+      },
+      {
+        "id": "4-15",
+        "bbox": [
+          60.35628128051758,
+          405.2353515625,
+          69.32228088378906,
+          430.635986328125
+        ],
+        "text": "ETTh2\n"
+      },
+      {
+        "id": "4-16",
+        "bbox": [
+          75.85399627685547,
+          399.5964050292969,
+          549.6837158203125,
+          438.53228759765625
+        ],
+        "text": "96\n20% 0.288 0.352\n0.277 0.338\n0.289\n0.353\n0.346\n0.388\n0.358\n0.397 3.755 1.525 0.645 0.597 0.432 0.422\n192\n20% 0.377 0.413\n0.344 0.381\n0.383\n0.418\n0.429\n0.439\n0.456\n0.452 5.602 1.931 0.788 0.683 0.534 0.473\n336\n26% 0.452 0.461\n0.357 0.400\n0.448\n0.465\n0.496\n0.487\n0.482\n0.486 4.721 1.835 0.907 0.747 0.591 0.508\n720\n14% 0.698 0.595\n0.394 0.436 0.605\n0.551\n0.463\n0.474\n0.515\n0.511 3.647 1.625 0.963 0.783 0.588 0.517\n"
+      },
+      {
+        "id": "4-17",
+        "bbox": [
+          60.35628128051758,
+          444.23779296875,
+          69.32228088378906,
+          472.1310119628906
+        ],
+        "text": "ETTm1\n"
+      },
+      {
+        "id": "4-18",
+        "bbox": [
+          75.85399627685547,
+          439.84539794921875,
+          549.6837158203125,
+          478.7812805175781
+        ],
+        "text": "96\n21% 0.308 0.352\n0.306 0.348\n0.299\n0.343\n0.379\n0.419\n0.505\n0.475 0.672 0.571 0.543 0.510 1.214 0.665\n192\n21% 0.340 0.369\n0.349 0.375\n0.335\n0.365\n0.426\n0.441\n0.553\n0.496 0.795 0.669 0.557 0.537 1.261 0.690\n336\n17% 0.376 0.393\n0.375 0.388 0.369\n0.386\n0.445\n0.459\n0.621\n0.537 1.212 0.871 0.754 0.655 1.283 0.707\n720\n22% 0.440 0.435\n0.433 0.422\n0.425\n0.421\n0.543\n0.490\n0.671\n0.561 1.166 0.823 0.908 0.724 1.319 0.729\n"
+      },
+      {
+        "id": "4-19",
+        "bbox": [
+          60.35628128051758,
+          484.48681640625,
+          69.32228088378906,
+          512.3800048828125
+        ],
+        "text": "ETTm2\n"
+      },
+      {
+        "id": "4-20",
+        "bbox": [
+          67.44999694824219,
+          480.09442138671875,
+          549.6837158203125,
+          532.3802490234375
+        ],
+        "text": "96\n18% 0.168 0.262\n0.167 0.255\n0.167\n0.260\n0.203\n0.287\n0.255\n0.339 0.365 0.453 0.435 0.507 0.266 0.328\n192\n18% 0.232 0.308\n0.221 0.293\n0.224\n0.303\n0.269\n0.328\n0.281\n0.340 0.533 0.563 0.730 0.673 0.340 0.371\n336\n16% 0.320 0.373\n0.274 0.327\n0.281\n0.342\n0.325\n0.366\n0.339\n0.372 1.363 0.887 1.201 0.845 0.412 0.410\n720\n13% 0.413 0.435\n0.368 0.384\n0.397 0.421\n0.421\n0.415\n0.433\n0.432 3.379 1.338 3.625 1.451 0.521 0.465\n- Methods* are implemented by us; Other results are from FEDformer (Zhou et al. 2022).\n"
+      },
+      {
+        "id": "4-21",
+        "bbox": [
+          53.999996185302734,
+          542.233154296875,
+          558.0186767578125,
+          585.0731811523438
+        ],
+        "text": "Table 2: Multivariate long-term forecasting errors in terms of MSE and MAE, the lower the better. Among them, ILI dataset is\nwith forecasting horizon T ∈{24, 36, 48, 60}. For the others, T ∈{96, 192, 336, 720}. The best results are highlighted in bold\nand the best results of Transformers are highlighted with an underline. IMP. is the best result of linear models compared to the\nresults of Transformer-based solutions.\n"
+      },
+      {
+        "id": "4-22",
+        "bbox": [
+          53.99998474121094,
+          604.6701049804688,
+          292.5058288574219,
+          651.1251831054688
+        ],
+        "text": "W ∈RT ×L is a linear layer along the temporal axis. ˆXi\nand Xi are the prediction and input for each ith variate.\nNote that LTSF-Linear shares weights across different vari-\nates and does not model any spatial correlations.\n"
+      },
+      {
+        "id": "4-23",
+        "bbox": [
+          54.00001525878906,
+          661.3932495117188,
+          292.51434326171875,
+          704.4071655273438
+        ],
+        "text": "LTSF-Linear is a set of linear models. Vanilla Linear is a\none-layer linear model. To handle time series across differ-\nent domains (e.g., finance, traffic, and energy domains), we\nfurther introduce two variants with two preprocessing meth-\n"
+      },
+      {
+        "id": "4-24",
+        "bbox": [
+          319.5,
+          608.1112670898438,
+          456.43743896484375,
+          618.2481689453125
+        ],
+        "text": "ods, named DLinear and NLinear.\n"
+      },
+      {
+        "id": "4-25",
+        "bbox": [
+          323.9830017089844,
+          628.5172729492188,
+          558.0137939453125,
+          704.4071655273438
+        ],
+        "text": "• Specifically, DLinear is a combination of a Decompo-\nsition scheme used in Autoformer and FEDformer with\nlinear layers. It first decomposes a raw data input into a\ntrend component by a moving average kernel and a re-\nmainder (seasonal) component. Then, two one-layer lin-\near layers are applied to each component, and we sum up\nthe two features to get the final prediction. By explicitly\n"
+      },
+      {
+        "id": "4-26",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11124\n"
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "blocks": [
+      {
+        "id": "5-0",
+        "bbox": [
+          58.483001708984375,
+          56.233299255371094,
+          292.51348876953125,
+          156.6220703125
+        ],
+        "text": "handling trend, DLinear enhances the performance of a\nvanilla linear when there is a clear trend in the data.\n• Meanwhile, to boost the performance of LTSF-Linear\nwhen there is a distribution shift in the dataset, NLin-\near first subtracts the input by the last value of the se-\nquence. Then, the input goes through a linear layer, and\nthe subtracted part is added back before making the final\nprediction. The subtraction and addition in NLinear are a\nsimple normalization for the input sequence.\n"
+      },
+      {
+        "id": "5-1",
+        "bbox": [
+          53.99999237060547,
+          168.10018920898438,
+          292.51434326171875,
+          263.63995361328125
+        ],
+        "text": "Experiments\nExperimental Settings\nDataset. We conduct extensive experiments on nine\nwidely-used real-world datasets, including ETT (Electric-\nity Transformer Temperature) (Zhou et al. 2021) (ETTh1,\nETTh2, ETTm1, ETTm2), Traffic, Electricity, Weather, ILI,\nExchange-Rate (Lai et al. 2017). All of them are multivariate\ntime series. We leave data descriptions in the Appendix.\n"
+      },
+      {
+        "id": "5-2",
+        "bbox": [
+          54.00000762939453,
+          264.59002685546875,
+          292.51446533203125,
+          296.56195068359375
+        ],
+        "text": "Evaluation metric. Following previous works (Zhou\net al. 2021; Xu et al. 2021; Zhou et al. 2022), we use Mean\nSquared Error (MSE) and Mean Absolute Error (MAE).\n"
+      },
+      {
+        "id": "5-3",
+        "bbox": [
+          54.00000762939453,
+          297.5119934082031,
+          292.51434326171875,
+          362.36090087890625
+        ],
+        "text": "Compared\nmethods.\nWe\ninclude\nfour\nrecent\nTransformer-based methods: FEDformer (Fourier) (Zhou\net al. 2022), Autoformer (Xu et al. 2021), Informer (Zhou\net al. 2021), Pyraformer (Liu et al. 2021a). Besides, we\ninclude a naive DMS method: Closest Repeat (Repeat),\nwhich repeats the last value in the look-back window.\n"
+      },
+      {
+        "id": "5-4",
+        "bbox": [
+          54.00001525878906,
+          372.64886474609375,
+          292.5144348144531,
+          649.5667114257812
+        ],
+        "text": "Comparison with Transformers\nQuantitative results. In Table 2, we extensively evaluate\nall mentioned Transformers on nine benchmarks, following\nthe experimental setting of previous work (Xu et al. 2021;\nZhou et al. 2022, 2021). Surprisingly, the performance of\nLTSF-Linear surpasses the SOTA FEDformer in most cases\nby 20% ∼50% improvements on the multivariate forecast-\ning, where LTSF-Linear even does not model correlations\namong variates. For different time series benchmarks, NLin-\near and DLinear show the superiority to handle the dis-\ntribution shift and trend-seasonality features. We also pro-\nvide results for univariate forecasting of ETT datasets in\nthe Appendix, where LTSF-Linear still consistently outper-\nforms Transformer-based LTSF solutions by a large mar-\ngin. In general, these results reveal that existing complex\nTransformer-based LTSF solutions are not seemingly effec-\ntive on the existing nine benchmarks while LTSF-Linear\ncan be a powerful baseline. Another interesting observa-\ntion is that even though the naive Repeat method shows\nworse results when predicting long-term seasonal data (e.g.,\nElectricity ), it surprisingly outperforms all Transformers on\nExchange-Rate (around 45%). This is mainly caused by the\nwrong prediction of trends in Transformer-based solutions,\nwhich may overfit toward sudden change noises in the train-\ning data, resulting in significant accuracy degradation.\n"
+      },
+      {
+        "id": "5-5",
+        "bbox": [
+          54.000022888183594,
+          650.5167846679688,
+          292.514404296875,
+          704.40673828125
+        ],
+        "text": "Qualitative results. As shown in Figure 3, we plot the\nprediction results on three selected time series datasets with\nTransformer-based solutions and LTSF-Linear: Electricity\n(Sequence 1951, Variate 36) , where it has different tem-\nporal patterns. When the input length is 96 steps, and the\n"
+      },
+      {
+        "id": "5-6",
+        "bbox": [
+          344.8065490722656,
+          206.27870178222656,
+          554.1204833984375,
+          213.87229919433594
+        ],
+        "text": "0\n50\n100\n150\n200\n250\n300\n"
+      },
+      {
+        "id": "5-7",
+        "bbox": [
+          327.1255798339844,
+          191.43582153320312,
+          334.248779296875,
+          199.0294189453125
+        ],
+        "text": "1.5\n"
+      },
+      {
+        "id": "5-8",
+        "bbox": [
+          327.1255798339844,
+          169.1903839111328,
+          334.248779296875,
+          176.7839813232422
+        ],
+        "text": "1.0\n"
+      },
+      {
+        "id": "5-9",
+        "bbox": [
+          327.1255798339844,
+          146.94493103027344,
+          334.248779296875,
+          154.5385284423828
+        ],
+        "text": "0.5\n"
+      },
+      {
+        "id": "5-10",
+        "bbox": [
+          327.1268615722656,
+          124.69917297363281,
+          334.25006103515625,
+          132.2927703857422
+        ],
+        "text": "0.0\n"
+      },
+      {
+        "id": "5-11",
+        "bbox": [
+          327.1268615722656,
+          102.45374298095703,
+          334.25006103515625,
+          110.04734802246094
+        ],
+        "text": "0.5\n"
+      },
+      {
+        "id": "5-12",
+        "bbox": [
+          327.1268615722656,
+          80.20831298828125,
+          334.25006103515625,
+          87.80191802978516
+        ],
+        "text": "1.0\n"
+      },
+      {
+        "id": "5-13",
+        "bbox": [
+          350.8280029296875,
+          55.98526382446289,
+          549.5275268554688,
+          63.57886505126953
+        ],
+        "text": "GrouthTruth\nAutoformer\nInformer\nFEDformer\nDLinear\n"
+      },
+      {
+        "id": "5-14",
+        "bbox": [
+          319.5,
+          225.1101837158203,
+          558.0145263671875,
+          256.99017333984375
+        ],
+        "text": "Figure 3: Illustration of the long-term forecasting outputs\n(Y-axis) of five models with an input length L=96 and output\nlength T=192 (X-axis) on Electricity.\n"
+      },
+      {
+        "id": "5-15",
+        "bbox": [
+          319.5,
+          279.2991638183594,
+          558.0147094726562,
+          311.18017578125
+        ],
+        "text": "output horizon is 336 steps, Transformers fail to capture the\nscale and bias of the future data . Moreover, they can hardly\npredict a proper trend on aperiodic data.\n"
+      },
+      {
+        "id": "5-16",
+        "bbox": [
+          319.5,
+          321.1181335449219,
+          558.0145874023438,
+          411.37310791015625
+        ],
+        "text": "More Analyses on Transformer-Based Solutions\nCan existing LTSF-Transformers extract temporal rela-\ntions well from longer input sequences? The size of the\nlook-back window greatly impacts forecasting accuracy as\nit determines how much we can learn from historical data.\nGenerally speaking, a powerful TSF model with a strong\ntemporal relation extraction capability should be able to\nachieve better results with larger look-back window sizes.\n"
+      },
+      {
+        "id": "5-17",
+        "bbox": [
+          319.4999694824219,
+          412.36907958984375,
+          558.0146484375,
+          608.6339721679688
+        ],
+        "text": "To study the impact of input look-back window sizes, we\nconduct experiments with L ∈{24, ..., 720} for long-term\nforecasting (T=720). Similar to the observations from pre-\nvious studies (Zhou et al. 2021; Wen et al. 2022), existing\nTransformers’ performance deteriorates or stays stable when\nthe look-back window size increases. In contrast, the perfor-\nmances of all LTSF-Linear are significantly boosted with the\nincrease of look-back window size. Thus, existing solutions\ntend to overfit temporal noises instead of extracting tempo-\nral information if given a longer sequence, and the input size\n96 is exactly suitable for most Transformers.\nWhat can be learned for long-term forecasting? While\nthe temporal dynamics in the look-back window signifi-\ncantly impact the forecasting accuracy of short-term time\nseries forecasting, we hypothesize that long-term forecasting\ndepends on whether models can capture the trend and peri-\nodicity well only. That is, the farther the forecasting horizon,\nthe less impact the look-back window itself has.\n"
+      },
+      {
+        "id": "5-18",
+        "bbox": [
+          357.9552001953125,
+          620.349365234375,
+          519.5463256835938,
+          659.6217651367188
+        ],
+        "text": "Methods\nFEDformer\nAutoformer\nInput\nClose\nFar\nClose\nFar\nElectricity\n0.251\n0.265\n0.255\n0.287\nTraffic\n0.631\n0.645\n0.677\n0.675\n"
+      },
+      {
+        "id": "5-19",
+        "bbox": [
+          319.5,
+          670.8511352539062,
+          558.0145874023438,
+          680.8141479492188
+        ],
+        "text": "Table 3: The MSE comparisons of different input sequences.\n"
+      },
+      {
+        "id": "5-20",
+        "bbox": [
+          329.4630126953125,
+          694.4441528320312,
+          558.0044555664062,
+          704.4071655273438
+        ],
+        "text": "To validate the above hypothesis, in Table 3, we com-\n"
+      },
+      {
+        "id": "5-21",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11125\n"
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "blocks": [
+      {
+        "id": "6-0",
+        "bbox": [
+          91.7864990234375,
+          208.92898559570312,
+          262.06396484375,
+          217.40399169921875
+        ],
+        "text": "24\n48\n72\n96\n120\n144\n168\n192\n336\n504\n672\n720\n"
+      },
+      {
+        "id": "6-1",
+        "bbox": [
+          72.21699523925781,
+          195.5784912109375,
+          83.34700012207031,
+          204.05349731445312
+        ],
+        "text": "0.20\n"
+      },
+      {
+        "id": "6-2",
+        "bbox": [
+          72.21699523925781,
+          170.1274871826172,
+          83.34700012207031,
+          178.6024932861328
+        ],
+        "text": "0.25\n"
+      },
+      {
+        "id": "6-3",
+        "bbox": [
+          72.21699523925781,
+          144.67599487304688,
+          83.34700012207031,
+          153.1510009765625
+        ],
+        "text": "0.30\n"
+      },
+      {
+        "id": "6-4",
+        "bbox": [
+          72.21699523925781,
+          119.22499084472656,
+          83.34700012207031,
+          127.69998931884766
+        ],
+        "text": "0.35\n"
+      },
+      {
+        "id": "6-5",
+        "bbox": [
+          72.21699523925781,
+          93.77348327636719,
+          83.34700012207031,
+          102.24848937988281
+        ],
+        "text": "0.40\n"
+      },
+      {
+        "id": "6-6",
+        "bbox": [
+          87.67250061035156,
+          58.200992584228516,
+          117.67719268798828,
+          74.01199340820312
+        ],
+        "text": "Transformer\nInformer\n"
+      },
+      {
+        "id": "6-7",
+        "bbox": [
+          141.6959991455078,
+          58.200992584228516,
+          170.09503173828125,
+          74.01199340820312
+        ],
+        "text": "Autoformer\nFEDformer\n"
+      },
+      {
+        "id": "6-8",
+        "bbox": [
+          194.1334991455078,
+          58.200992584228516,
+          222.01751708984375,
+          74.01199340820312
+        ],
+        "text": "Pyraformer\nLinear\n"
+      },
+      {
+        "id": "6-9",
+        "bbox": [
+          246.04750061035156,
+          58.200992584228516,
+          265.4375,
+          74.01199340820312
+        ],
+        "text": "NLinear\nDLinear\n"
+      },
+      {
+        "id": "6-10",
+        "bbox": [
+          54.0,
+          236.8771514892578,
+          292.5143127441406,
+          268.75811767578125
+        ],
+        "text": "Figure 4: The MSE results (Y-axis) of models with different\nlook-back window sizes (X-axis) of long-term forecasting\n(T=720) on Electricity.\n"
+      },
+      {
+        "id": "6-11",
+        "bbox": [
+          53.99998474121094,
+          291.2101135253906,
+          292.5143127441406,
+          410.76202392578125
+        ],
+        "text": "pare the forecasting accuracy for the same future 720 time\nsteps with data from two different look-back windows: (i).\nthe original input L=96 setting (called Close) and (ii). the\nfar input L=96 setting (called Far) that is before the original\n96 time steps. The performance of the SOTA Transformers\ndrops slightly, indicating these models only capture simi-\nlar temporal information from the adjacent time series se-\nquence. Since capturing the intrinsic characteristics of the\ndataset generally does not require a large number of param-\neters, i,e. one parameter can represent the periodicity. Using\ntoo many parameters will even cause overfitting.\n"
+      },
+      {
+        "id": "6-12",
+        "bbox": [
+          54.0,
+          411.6722106933594,
+          292.5143737792969,
+          553.2268676757812
+        ],
+        "text": "Are the self-attention scheme effective for LTSF? We\nverify whether these complex designs in the existing Trans-\nformer (e.g., Informer) are essential. In Table 4, we grad-\nually transform Informer to Linear. First, we replace each\nself-attention layer with a linear layer, called Att.-Linear,\nsince a self-attention layer can be regarded as a fully-\nconnected layer where weights are dynamically changed.\nFurthermore, we discard other auxiliary designs (e.g., FFN)\nin Informer to leave embedding layers and linear layers,\nnamed Embed + Linear. Finally, we simplify the model to\none linear layer. As can be observed, the performance of In-\nformer grows with the gradual simplification, thereby chal-\nlenging the necessity of these modules.\n"
+      },
+      {
+        "id": "6-13",
+        "bbox": [
+          65.08519744873047,
+          564.8406372070312,
+          281.831298828125,
+          573.4569702148438
+        ],
+        "text": "Methods\nInformer\nAtt.-Linear\nEmbed + Linear\nLinear\n"
+      },
+      {
+        "id": "6-14",
+        "bbox": [
+          64.02104187011719,
+          575.0811767578125,
+          72.48959350585938,
+          608.4725952148438
+        ],
+        "text": "Exchange\n"
+      },
+      {
+        "id": "6-15",
+        "bbox": [
+          82.43879699707031,
+          574.642822265625,
+          280.31182861328125,
+          611.0567626953125
+        ],
+        "text": "96\n0.847\n1.003\n0.173\n0.084\n192\n1.204\n0.979\n0.443\n0.155\n336\n1.672\n1.498\n1.288\n0.301\n720\n2.478\n2.102\n2.026\n0.763\n"
+      },
+      {
+        "id": "6-16",
+        "bbox": [
+          64.93734741210938,
+          617.3804931640625,
+          73.40589904785156,
+          641.3718872070312
+        ],
+        "text": "ETTh1\n"
+      },
+      {
+        "id": "6-17",
+        "bbox": [
+          82.4386978149414,
+          612.24169921875,
+          280.31182861328125,
+          648.6557006835938
+        ],
+        "text": "96\n0.865\n0.613\n0.454\n0.400\n192\n1.008\n0.759\n0.686\n0.438\n336\n1.107\n0.921\n0.821\n0.479\n720\n1.181\n0.902\n1.051\n0.515\n"
+      },
+      {
+        "id": "6-18",
+        "bbox": [
+          54.0,
+          659.8211669921875,
+          292.5143127441406,
+          680.7431640625
+        ],
+        "text": "Table 4: The MSE comparisons of gradually transforming\nInformer to a Linear from the left to right columns.\n"
+      },
+      {
+        "id": "6-19",
+        "bbox": [
+          63.9630012512207,
+          694.3583374023438,
+          292.514404296875,
+          704.3213500976562
+        ],
+        "text": "Can existing LTSF-Transformers preserve temporal or-\n"
+      },
+      {
+        "id": "6-20",
+        "bbox": [
+          319.5,
+          56.321380615234375,
+          558.0147705078125,
+          263.62994384765625
+        ],
+        "text": "der well? Self-attention is inherently permutation-invariant,\ni.e., regardless of the order. However, in time-series forecast-\ning, the sequence order often plays a crucial role. We argue\nthat even with positional and temporal embeddings, existing\nTransformer-based methods still suffer from temporal infor-\nmation loss. In Table 5, we shuffle the raw input before\nthe embedding strategies. Two shuffling strategies are pre-\nsented: Shuf. randomly shuffles the whole input sequences\nand Half-Ex. exchanges the first half of the input sequence\nwith the second half. Interestingly, compared with the orig-\ninal setting (Ori.) on the Exchange Rate, the performance\nof all Transformer-based methods does not fluctuate even\nwhen the input sequence is randomly shuffled. By contrary,\nthe performance of LTSF-Linear is damaged significantly.\nThese indicate that LTSF-Transformers with different posi-\ntional and temporal embeddings preserve quite limited tem-\nporal relations and are prone to overfit on noisy financial\ndata, while the simple LTSF-Linear can model the order nat-\nurally and avoid overfitting with fewer parameters.\n"
+      },
+      {
+        "id": "6-21",
+        "bbox": [
+          319.4999084472656,
+          265.23095703125,
+          558.0146484375,
+          395.7418212890625
+        ],
+        "text": "For the ETTh1 dataset, FEDformer and Autoformer in-\ntroduce time series inductive bias into their models, mak-\ning them can extract certain temporal information when the\ndataset has more clear temporal patterns (e.g., periodicity)\nthan the Exchange Rate. Therefore, the average drops of\nthe two Transformers are 73.28% and 56.91% under the\nShuf. setting, where it loses the whole order information.\nMoreover, Informer still suffers less from both Shuf. and\nHalf-Ex. settings due to its no such temporal inductive bias.\nOverall, the average drops of LTSF-Linear are larger than\nTransformer-based methods for all cases, indicating the ex-\nisting Transformers do not preserve temporal order well.\n"
+      },
+      {
+        "id": "6-22",
+        "bbox": [
+          319.4999084472656,
+          397.25701904296875,
+          558.0145874023438,
+          473.05877685546875
+        ],
+        "text": "How effective are different embedding strategies? In Ta-\nble 6, the forecasting errors of Informer largely increase\nwithout positional embeddings (wo/Pos.). Without times-\ntamp embeddings (wo/Temp.) will gradually damage the\nperformance of Informer as the forecasting lengths increase.\nSince Informer uses a single time step for each token, it is\nnecessary to introduce temporal information in tokens.\n"
+      },
+      {
+        "id": "6-23",
+        "bbox": [
+          319.4999084472656,
+          474.6607666015625,
+          558.0144653320312,
+          583.2537231445312
+        ],
+        "text": "Rather than using a single time step in each token, FED-\nformer and Autoformer input a sequence of timestamps to\nembed the temporal information. Hence, they can achieve\ncomparable or even better performance without fixed po-\nsitional embeddings. However, without timestamp embed-\ndings, the performance of Autoformer declines rapidly be-\ncause of the loss of global temporal information. Instead,\nthanks to the frequency-enhanced module proposed in FED-\nformer to introduce temporal inductive bias, it suffers less\nfrom removing any position/timestamp embeddings.\n"
+      },
+      {
+        "id": "6-24",
+        "bbox": [
+          319.4999084472656,
+          584.7689208984375,
+          558.0145263671875,
+          704.40673828125
+        ],
+        "text": "Is training data size a limiting factor for existing LTSF-\nTransformers? Some may argue that the poor performance\nof Transformer-based solutions is due to the small sizes of\nthe benchmark datasets. Unlike computer vision or natural\nlanguage processing tasks, TSF is performed on collected\ntime series, and it is difficult to scale up the training data\nsize. In fact, the size of the training data would indeed have a\nsignificant impact on the model performance. Accordingly,\nwe conduct experiments on Traffic, comparing the perfor-\nmance of the model trained on a full dataset (17,544*0.7\nhours), named Ori., with that training on a shortened dataset\n"
+      },
+      {
+        "id": "6-25",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11126\n"
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "blocks": [
+      {
+        "id": "7-0",
+        "bbox": [
+          72.50859832763672,
+          54.43691635131836,
+          547.0471801757812,
+          72.55970764160156
+        ],
+        "text": "Methods\nLinear\nFEDformer\nAutoformer\nInformer\nPredict Length\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\n"
+      },
+      {
+        "id": "7-1",
+        "bbox": [
+          64.3011474609375,
+          74.18319702148438,
+          72.76969909667969,
+          107.57452392578125
+        ],
+        "text": "Exchange\n"
+      },
+      {
+        "id": "7-2",
+        "bbox": [
+          82.71880340576172,
+          73.74465942382812,
+          544.9334716796875,
+          119.81208801269531
+        ],
+        "text": "96\n0.080\n0.133\n0.169\n0.161\n0.160\n0.162\n0.152\n0.158\n0.160\n0.952\n1.004\n0.959\n192\n0.162\n0.208\n0.243\n0.274\n0.275\n0.275\n0.278\n0.271\n0.277\n1.012\n1.023\n1.014\n336\n0.286\n0.320\n0.345\n0.439\n0.439\n0.439\n0.435\n0.430\n0.435\n1.177\n1.181\n1.177\n720\n0.806\n0.819\n0.836\n1.122\n1.122\n1.122\n1.113\n1.113\n1.113\n1.198\n1.210\n1.196\nAverage Drop\nN/A\n27.26%\n46.81%\nN/A\n-0.09%\n0.20%\nN/A\n0.09%\n1.12%\nN/A\n-0.12%\n-0.18%\n"
+      },
+      {
+        "id": "7-3",
+        "bbox": [
+          65.21744537353516,
+          126.13590240478516,
+          73.68599700927734,
+          150.127197265625
+        ],
+        "text": "ETTh1\n"
+      },
+      {
+        "id": "7-4",
+        "bbox": [
+          82.71880340576172,
+          120.99783325195312,
+          543.5193481445312,
+          167.06532287597656
+        ],
+        "text": "96\n0.395\n0.824\n0.431\n0.376\n0.753\n0.405\n0.455\n0.838\n0.458\n0.974\n0.971\n0.971\n192\n0.447\n0.824\n0.471\n0.419\n0.730\n0.436\n0.486\n0.774\n0.491\n1.233\n1.232\n1.231\n336\n0.490\n0.825\n0.505\n0.447\n0.736\n0.453\n0.496\n0.752\n0.497\n1.693\n1.693\n1.691\n720\n0.520\n0.846\n0.528\n0.468\n0.720\n0.470\n0.525\n0.696\n0.524\n2.720\n2.716\n2.715\nAverage Drop\nN/A\n81.06%\n4.78%\nN/A\n73.28%\n3.44%\nN/A\n56.91%\n0.46%\nN/A\n1.98%\n0.18%\n"
+      },
+      {
+        "id": "7-5",
+        "bbox": [
+          54.0,
+          178.05726623535156,
+          558.0110473632812,
+          199.15216064453125
+        ],
+        "text": "Table 5: The MSE comparisons of models when shuffling the raw input sequence. Shuf. randomly shuffles the input sequence.\nHalf-EX. randomly exchanges the first half of the input sequences with the second half. We run five times.\n"
+      },
+      {
+        "id": "7-6",
+        "bbox": [
+          69.38240051269531,
+          220.39535522460938,
+          279.11175537109375,
+          238.17909240722656
+        ],
+        "text": "Methods\nEmbedding\nTraffic\n96\n192\n336\n720\n"
+      },
+      {
+        "id": "7-7",
+        "bbox": [
+          64.68270111083984,
+          255.03115844726562,
+          103.72273254394531,
+          263.49969482421875
+        ],
+        "text": "FEDformer\n"
+      },
+      {
+        "id": "7-8",
+        "bbox": [
+          114.35250091552734,
+          241.05807495117188,
+          282.28759765625,
+          277.47210693359375
+        ],
+        "text": "All\n0.597\n0.606\n0.627\n0.649\nwo/Pos.\n0.587\n0.604\n0.621\n0.626\nwo/Temp.\n0.613\n0.623\n0.650\n0.677\nwo/Pos.-Temp.\n0.613\n0.622\n0.648\n0.663\n"
+      },
+      {
+        "id": "7-9",
+        "bbox": [
+          64.21260070800781,
+          294.3232421875,
+          104.19264221191406,
+          302.7917785644531
+        ],
+        "text": "Autoformer\n"
+      },
+      {
+        "id": "7-10",
+        "bbox": [
+          114.35250091552734,
+          280.2737121582031,
+          282.28759765625,
+          316.7649841308594
+        ],
+        "text": "All\n0.629\n0.647\n0.676\n0.638\nwo/Pos.\n0.613\n0.616\n0.622\n0.660\nwo/Temp.\n0.681\n0.665\n0.908\n0.769\nwo/Pos.-Temp.\n0.672\n0.811\n1.133\n1.300\n"
+      },
+      {
+        "id": "7-11",
+        "bbox": [
+          69.15370178222656,
+          333.6162414550781,
+          99.25094604492188,
+          342.08477783203125
+        ],
+        "text": "Informer\n"
+      },
+      {
+        "id": "7-12",
+        "bbox": [
+          114.35250091552734,
+          319.5666198730469,
+          282.28759765625,
+          356.05706787109375
+        ],
+        "text": "All\n0.719\n0.696\n0.777\n0.864\nwo/Pos.\n1.035\n1.186\n1.307\n1.472\nwo/Temp.\n0.754\n0.780\n0.903\n1.259\nwo/Pos.-Temp.\n1.038\n1.351\n1.491\n1.512\n"
+      },
+      {
+        "id": "7-13",
+        "bbox": [
+          54.0,
+          367.22314453125,
+          292.5143737792969,
+          399.1041259765625
+        ],
+        "text": "Table 6: The MSE comparisons of different embedding\nstrategies on Transformer-based methods with look-back\nwindow size 96 and forecasting lengths {96, 192, 336, 720}.\n"
+      },
+      {
+        "id": "7-14",
+        "bbox": [
+          53.99998474121094,
+          422.9092712402344,
+          292.5142822265625,
+          498.799072265625
+        ],
+        "text": "(8,760 hours, i.e., 1 year), called Short. Unexpectedly, Ta-\nble 7 presents that the prediction errors with reduced train-\ning data are usually lower. This might be because the whole-\nyear data maintain clearer temporal features than a longer\nbut incomplete data size. While we cannot conclude that we\nshould use fewer data for training, it demonstrates that the\ntraining data scale is not the limiting reason.\n"
+      },
+      {
+        "id": "7-15",
+        "bbox": [
+          95.69120025634766,
+          511.7332458496094,
+          250.81048583984375,
+          570.7327270507812
+        ],
+        "text": "Methods\nFEDformer\nAutoformer\nDataset\nOri.\nShort\nOri.\nShort\n96\n0.587\n0.568\n0.613\n0.594\n192\n0.604\n0.584\n0.616\n0.621\n336\n0.621\n0.601\n0.622\n0.621\n720\n0.626\n0.608\n0.660\n0.650\n"
+      },
+      {
+        "id": "7-16",
+        "bbox": [
+          57.75899887084961,
+          581.9611206054688,
+          288.75128173828125,
+          591.9241333007812
+        ],
+        "text": "Table 7: The MSE comparisons of two training data sizes.\n"
+      },
+      {
+        "id": "7-17",
+        "bbox": [
+          54.0,
+          606.6873168945312,
+          292.50640869140625,
+          627.6951293945312
+        ],
+        "text": "Is efficiency really a top-level priority? Existing LTSF-\nTransformers claim that the O\n"
+      },
+      {
+        "id": "7-18",
+        "bbox": [
+          189.4550018310547,
+          616.5953369140625,
+          194.01805114746094,
+          626.558349609375
+        ],
+        "text": "\u0000\n"
+      },
+      {
+        "id": "7-19",
+        "bbox": [
+          194.02099609375,
+          616.2216186523438,
+          209.83303833007812,
+          627.4645385742188
+        ],
+        "text": "L2\u0001\n"
+      },
+      {
+        "id": "7-20",
+        "bbox": [
+          53.99998474121094,
+          617.7321166992188,
+          292.5142822265625,
+          660.5711669921875
+        ],
+        "text": "complexity of the\nvanilla Transformer is unaffordable for the LTSF problem.\nAlthough they prove to be able to improve the theoretical\ntime and memory complexity from O\n"
+      },
+      {
+        "id": "7-21",
+        "bbox": [
+          211.0769805908203,
+          649.4722900390625,
+          215.64002990722656,
+          659.435302734375
+        ],
+        "text": "\u0000\n"
+      },
+      {
+        "id": "7-22",
+        "bbox": [
+          215.64398193359375,
+          649.0986328125,
+          231.45602416992188,
+          660.340576171875
+        ],
+        "text": "L2\u0001\n"
+      },
+      {
+        "id": "7-23",
+        "bbox": [
+          53.999969482421875,
+          650.3776245117188,
+          292.5142822265625,
+          704.4071655273438
+        ],
+        "text": "to O (L), it is\nunclear whether 1) the actual inference time and memory\ncost on devices are improved, and 2) the memory issue is\nunacceptable and urgent for today’s GPU (e.g., an NVIDIA\nTitan XP here). In Table 8, we compare the average prac-\n"
+      },
+      {
+        "id": "7-24",
+        "bbox": [
+          319.4999694824219,
+          222.3651885986328,
+          558.0146484375,
+          276.16412353515625
+        ],
+        "text": "tical efficiencies with 5 runs. Interestingly, compared with\nthe vanilla Transformer (with the same DMS decoder), most\nTransformer variants incur similar or worse inference time\nand parameters in practice. These follow-ups introduce more\nadditional design elements to make practical costs high.\n"
+      },
+      {
+        "id": "7-25",
+        "bbox": [
+          329.10308837890625,
+          289.16925048828125,
+          548.3997192382812,
+          372.54815673828125
+        ],
+        "text": "Method\nMACs\nParameter\nTime\nMemory\nDLinear\n0.04G\n139.7K\n0.4ms\n687MiB\nTransformer×\n4.03G\n13.61M\n26.8ms\n6091MiB\nInformer\n3.93G\n14.39M\n49.3ms\n3869MiB\nAutoformer\n4.41G\n14.91M\n164.1ms\n7607MiB\nPyraformer\n0.80G\n241.4M\n3.4ms\n7017MiB\nFEDformer\n4.41G\n20.68M\n40.5ms\n4143MiB\n× the same one-step decoder.\n"
+      },
+      {
+        "id": "7-26",
+        "bbox": [
+          319.5,
+          382.37615966796875,
+          558.0145263671875,
+          425.21612548828125
+        ],
+        "text": "Table 8: Comparison of practical efficiency of LTSF-\nTransformers under L=96 and T=720 on the Electricity.\nMACs are the number of multiply-accumulate operations.\nThe inference time averages 5 runs.\n"
+      },
+      {
+        "id": "7-27",
+        "bbox": [
+          364.0790100097656,
+          451.415283203125,
+          513.4207763671875,
+          463.3702697753906
+        ],
+        "text": "Conclusion and Future Work\n"
+      },
+      {
+        "id": "7-28",
+        "bbox": [
+          319.5,
+          468.1501770019531,
+          558.0147094726562,
+          587.7930908203125
+        ],
+        "text": "Conclusion. This work questions the effectiveness of\nemerging favored Transformer-based solutions for the long-\nterm time series forecasting problem. We use an embarrass-\ningly simple linear model LTSF-Linear as a DMS forecast-\ning baseline to verify our claims. Note that our contributions\ndo not come from proposing a linear model but rather from\nthrowing out an important question, showing surprising\ncomparisons, and demonstrating why LTSF-Transformers\nare not as effective as claimed in these works through var-\nious perspectives. We sincerely hope our comprehensive\nstudies can benefit future work in this area.\n"
+      },
+      {
+        "id": "7-29",
+        "bbox": [
+          319.5,
+          589.0341796875,
+          558.0145874023438,
+          643.0071411132812
+        ],
+        "text": "Future work. LTSF-Linear has a limited model capacity,\nand it merely serves a simple yet competitive baseline with\nstrong interpretability for future research. Consequently, we\nbelieve there is great potential for new model designs, data\nprocessing, and benchmarks to tackle LTSF.\n"
+      },
+      {
+        "id": "7-30",
+        "bbox": [
+          391.9880065917969,
+          655.7002563476562,
+          485.511962890625,
+          667.6552734375
+        ],
+        "text": "Acknowledgments\n"
+      },
+      {
+        "id": "7-31",
+        "bbox": [
+          319.5,
+          672.526123046875,
+          558.0147094726562,
+          704.4071044921875
+        ],
+        "text": "This work was supported in part by Alibaba Group Holding\nLtd. under Grant No. TA2015393. We thank the anonymous\nreviewers for their constructive comments and suggestions.\n"
+      },
+      {
+        "id": "7-32",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11127\n"
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "blocks": [
+      {
+        "id": "8-0",
+        "bbox": [
+          145.47799682617188,
+          54.78731918334961,
+          201.02090454101562,
+          66.74231719970703
+        ],
+        "text": "References\n"
+      },
+      {
+        "id": "8-1",
+        "bbox": [
+          53.99999237060547,
+          71.64515686035156,
+          292.5144958496094,
+          704.4067993164062
+        ],
+        "text": "Ariyo, A. A.; Adewumi, A. O.; and Ayo, C. K. 2014. Stock\nprice prediction using the ARIMA model. In 2014 UKSim-\nAMSS 16th International Conference on Computer Mod-\nelling and Simulation, 106–112. IEEE.\nBahdanau, D.; Cho, K.; and Bengio, Y. 2014. Neural Ma-\nchine Translation by Jointly Learning to Align and Trans-\nlate. arXiv: Computation and Language arXiv:1409.0473.\nBai, S.; Kolter, J. Z.; and Koltun, V. 2018. An empirical\nevaluation of generic convolutional and recurrent networks\nfor sequence modeling. arXiv preprint arXiv:1803.01271.\nChevillon, G. 2007. Direct multi-step estimation and fore-\ncasting. Journal of Economic Surveys, 21(4): 746–785.\nCirstea, R.-G.; Guo, C.; Yang, B.; Kieu, T.; Dong, X.;\nand Pan, S. 2022. Triformer: Triangular, Variable-Specific\nAttentions for Long Sequence Multivariate Time Series\nForecasting–Full Version. arXiv preprint arXiv:2204.13767.\nCleveland, R. B. 1990. STL : A Seasonal-Trend Decomposi-\ntion Procedure Based on Loess. Journal of Office Statistics.\nDevlin, J.; Chang, M.-W.; Lee, K.; and Toutanova, K. 2018.\nBert: Pre-training of deep bidirectional transformers for lan-\nguage understanding. arXiv preprint arXiv:1810.04805.\nDong, L.; Xu, S.; and Xu, B. 2018.\nSpeech-transformer:\na no-recurrence sequence-to-sequence model for speech\nrecognition.\nIn 2018 IEEE International Conference on\nAcoustics, Speech and Signal Processing (ICASSP), 5884–\n5888. IEEE.\nFriedman, J. H. 2001.\nGreedy function approximation: a\ngradient boosting machine. Annals of statistics, 1189–1232.\nHamilton, J. D. 2020. Time series analysis. Princeton uni-\nversity press.\nLai, G.; Chang, W.-C.; Yang, Y.; and Liu, H. 2017. Modeling\nLong- and Short-Term Temporal Patterns with Deep Neural\nNetworks. international acm sigir conference on research\nand development in information retrieval.\nLi, S.; Jin, X.; Xuan, Y.; Zhou, X.; Chen, W.; Wang, Y.-X.;\nand Yan, X. 2019. Enhancing the locality and breaking the\nmemory bottleneck of transformer on time series forecast-\ning. Advances in Neural Information Processing Systems,\n32.\nLiu, M.; Zeng, A.; Chen, M.; Xu, Z.; Lai, Q.; Ma, L.; and\nXu, Q. 2022. SCINet: Time Series Modeling and Forecast-\ning with Sample Convolution and Interaction. Thirty-sixth\nConference on Neural Information Processing Systems.\nLiu, S.; Yu, H.; Liao, C.; Li, J.; Lin, W.; Liu, A. X.; and\nDustdar, S. 2021a. Pyraformer: Low-complexity pyramidal\nattention for long-range time series modeling and forecast-\ning. In International Conference on Learning Representa-\ntions.\nLiu, Z.; Lin, Y.; Cao, Y.; Hu, H.; Wei, Y.; Zhang, Z.; Lin,\nS.; and Guo, B. 2021b. Swin transformer: Hierarchical vi-\nsion transformer using shifted windows. In Proceedings of\nthe IEEE/CVF International Conference on Computer Vi-\nsion, 10012–10022.\n"
+      },
+      {
+        "id": "8-2",
+        "bbox": [
+          319.5,
+          56.40681457519531,
+          558.0146484375,
+          390.652587890625
+        ],
+        "text": "Salinas, D.; Flunkert, V.; and Gasthaus, J. 2017. DeepAR:\nProbabilistic Forecasting with Autoregressive Recurrent\nNetworks. International Journal of Forecasting.\nTaieb, S. B.; Hyndman, R. J.; et al. 2012. Recursive and\ndirect multi-step forecasting: the best of both worlds, vol-\nume 19. Citeseer.\nTaylor, S. J.; and Letham, B. 2017. Forecasting at Scale.\nPeerJ Prepr.\nVaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones,\nL.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. At-\ntention is all you need. Advances in neural information pro-\ncessing systems, 30.\nWen, Q.; Zhou, T.; Zhang, C.; Chen, W.; Ma, Z.; Yan, J.; and\nSun, L. 2022. Transformers in Time Series: A Survey. arXiv\npreprint arXiv:2202.07125.\nXu, J.; Wang, J.; Long, M.; et al. 2021. Autoformer: Decom-\nposition transformers with auto-correlation for long-term se-\nries forecasting. Advances in Neural Information Processing\nSystems, 34.\nZhou, H.; Zhang, S.; Peng, J.; Zhang, S.; Li, J.; Xiong, H.;\nand Zhang, W. 2021.\nInformer: Beyond Efficient Trans-\nformer for Long Sequence Time-Series Forecasting.\nIn\nThe Thirty-Fifth AAAI Conference on Artificial Intelligence,\nAAAI 2021, Virtual Conference, volume 35, 11106–11115.\nAAAI Press.\nZhou, T.; Ma, Z.; Wen, Q.; Wang, X.; Sun, L.; and Jin, R.\n2022. FEDformer: Frequency enhanced decomposed trans-\nformer for long-term series forecasting.\nIn International\nConference on Machine Learning.\n"
+      },
+      {
+        "id": "8-3",
+        "bbox": [
+          293.2449951171875,
+          726.2086791992188,
+          317.0049133300781,
+          735.1746826171875
+        ],
+        "text": "11128\n"
+      }
+    ]
+  }
+]

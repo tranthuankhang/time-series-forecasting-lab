@@ -1,0 +1,321 @@
+{
+  "status": "pass",
+  "layout": "Continuous reading replaces the previous two-route guided interface at user request.",
+  "offline": true,
+  "javaScriptEnabled": false,
+  "duplicateIds": [],
+  "missingAnchors": [],
+  "formalSections": [
+    {
+      "id": "paper-abstract",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-introduction",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-preliminaries",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-transformers",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-baseline",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-experiments",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-settings",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-comparison",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-analyses",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-conclusion",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-acknowledgments",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "paper-references",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-a",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-b",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-b1",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-b2",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-c",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-c1",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-c2",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-d",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-d1",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-d2",
+      "exists": true,
+      "heading": true
+    },
+    {
+      "id": "app-d3",
+      "exists": true,
+      "heading": true
+    }
+  ],
+  "tocCount": 23,
+  "tocCollapsed": true,
+  "paragraphTocCount": 0,
+  "readingCues": 42,
+  "unwantedLabels": [],
+  "images": [
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    },
+    {
+      "loaded": true,
+      "embedded": true
+    }
+  ],
+  "math": 244,
+  "mathErrors": 0,
+  "slideNotes": [
+    {
+      "id": "slide-1",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-3",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-4",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-6",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-5",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-7",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-8",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-9",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-10",
+      "bold": true,
+      "note": true
+    },
+    {
+      "id": "slide-2",
+      "bold": true,
+      "note": true
+    }
+  ],
+  "bigSlideCallouts": 0,
+  "tables": 1,
+  "questionsAtEnd": true,
+  "scripts": 0,
+  "widths": [
+    {
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "overflow": 0
+    }
+  ],
+  "slideRoutes": [
+    {
+      "slide": 1,
+      "visible": true
+    },
+    {
+      "slide": 2,
+      "visible": true
+    },
+    {
+      "slide": 3,
+      "visible": true
+    },
+    {
+      "slide": 4,
+      "visible": true
+    },
+    {
+      "slide": 5,
+      "visible": true
+    },
+    {
+      "slide": 6,
+      "visible": true
+    },
+    {
+      "slide": 7,
+      "visible": true
+    },
+    {
+      "slide": 8,
+      "visible": true
+    },
+    {
+      "slide": 9,
+      "visible": true
+    },
+    {
+      "slide": 10,
+      "visible": true
+    }
+  ],
+  "networkRequests": [],
+  "rangePairsVerified": 39,
+  "limits": "This checks layout, anchors, source-section presence and previously verified boundary receipts. No forecasting experiments were run."
+}

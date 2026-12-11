@@ -1,0 +1,196 @@
+5-0 [58.483001708984375, 56.233299255371094, 292.51348876953125, 156.6220703125]
+handling trend, DLinear enhances the performance of a
+vanilla linear when there is a clear trend in the data.
+• Meanwhile, to boost the performance of LTSF-Linear
+when there is a distribution shift in the dataset, NLin-
+ear first subtracts the input by the last value of the se-
+quence. Then, the input goes through a linear layer, and
+the subtracted part is added back before making the final
+prediction. The subtraction and addition in NLinear are a
+simple normalization for the input sequence.
+
+
+5-1 [53.99999237060547, 168.10018920898438, 292.51434326171875, 263.63995361328125]
+Experiments
+Experimental Settings
+Dataset. We conduct extensive experiments on nine
+widely-used real-world datasets, including ETT (Electric-
+ity Transformer Temperature) (Zhou et al. 2021) (ETTh1,
+ETTh2, ETTm1, ETTm2), Traffic, Electricity, Weather, ILI,
+Exchange-Rate (Lai et al. 2017). All of them are multivariate
+time series. We leave data descriptions in the Appendix.
+
+
+5-2 [54.00000762939453, 264.59002685546875, 292.51446533203125, 296.56195068359375]
+Evaluation metric. Following previous works (Zhou
+et al. 2021; Xu et al. 2021; Zhou et al. 2022), we use Mean
+Squared Error (MSE) and Mean Absolute Error (MAE).
+
+
+5-3 [54.00000762939453, 297.5119934082031, 292.51434326171875, 362.36090087890625]
+Compared
+methods.
+We
+include
+four
+recent
+Transformer-based methods: FEDformer (Fourier) (Zhou
+et al. 2022), Autoformer (Xu et al. 2021), Informer (Zhou
+et al. 2021), Pyraformer (Liu et al. 2021a). Besides, we
+include a naive DMS method: Closest Repeat (Repeat),
+which repeats the last value in the look-back window.
+
+
+5-4 [54.00001525878906, 372.64886474609375, 292.5144348144531, 649.5667114257812]
+Comparison with Transformers
+Quantitative results. In Table 2, we extensively evaluate
+all mentioned Transformers on nine benchmarks, following
+the experimental setting of previous work (Xu et al. 2021;
+Zhou et al. 2022, 2021). Surprisingly, the performance of
+LTSF-Linear surpasses the SOTA FEDformer in most cases
+by 20% ∼50% improvements on the multivariate forecast-
+ing, where LTSF-Linear even does not model correlations
+among variates. For different time series benchmarks, NLin-
+ear and DLinear show the superiority to handle the dis-
+tribution shift and trend-seasonality features. We also pro-
+vide results for univariate forecasting of ETT datasets in
+the Appendix, where LTSF-Linear still consistently outper-
+forms Transformer-based LTSF solutions by a large mar-
+gin. In general, these results reveal that existing complex
+Transformer-based LTSF solutions are not seemingly effec-
+tive on the existing nine benchmarks while LTSF-Linear
+can be a powerful baseline. Another interesting observa-
+tion is that even though the naive Repeat method shows
+worse results when predicting long-term seasonal data (e.g.,
+Electricity ), it surprisingly outperforms all Transformers on
+Exchange-Rate (around 45%). This is mainly caused by the
+wrong prediction of trends in Transformer-based solutions,
+which may overfit toward sudden change noises in the train-
+ing data, resulting in significant accuracy degradation.
+
+
+5-5 [54.000022888183594, 650.5167846679688, 292.514404296875, 704.40673828125]
+Qualitative results. As shown in Figure 3, we plot the
+prediction results on three selected time series datasets with
+Transformer-based solutions and LTSF-Linear: Electricity
+(Sequence 1951, Variate 36) , where it has different tem-
+poral patterns. When the input length is 96 steps, and the
+
+
+5-6 [344.8065490722656, 206.27870178222656, 554.1204833984375, 213.87229919433594]
+0
+50
+100
+150
+200
+250
+300
+
+
+5-7 [327.1255798339844, 191.43582153320312, 334.248779296875, 199.0294189453125]
+1.5
+
+
+5-8 [327.1255798339844, 169.1903839111328, 334.248779296875, 176.7839813232422]
+1.0
+
+
+5-9 [327.1255798339844, 146.94493103027344, 334.248779296875, 154.5385284423828]
+0.5
+
+
+5-10 [327.1268615722656, 124.69917297363281, 334.25006103515625, 132.2927703857422]
+0.0
+
+
+5-11 [327.1268615722656, 102.45374298095703, 334.25006103515625, 110.04734802246094]
+0.5
+
+
+5-12 [327.1268615722656, 80.20831298828125, 334.25006103515625, 87.80191802978516]
+1.0
+
+
+5-13 [350.8280029296875, 55.98526382446289, 549.5275268554688, 63.57886505126953]
+GrouthTruth
+Autoformer
+Informer
+FEDformer
+DLinear
+
+
+5-14 [319.5, 225.1101837158203, 558.0145263671875, 256.99017333984375]
+Figure 3: Illustration of the long-term forecasting outputs
+(Y-axis) of five models with an input length L=96 and output
+length T=192 (X-axis) on Electricity.
+
+
+5-15 [319.5, 279.2991638183594, 558.0147094726562, 311.18017578125]
+output horizon is 336 steps, Transformers fail to capture the
+scale and bias of the future data . Moreover, they can hardly
+predict a proper trend on aperiodic data.
+
+
+5-16 [319.5, 321.1181335449219, 558.0145874023438, 411.37310791015625]
+More Analyses on Transformer-Based Solutions
+Can existing LTSF-Transformers extract temporal rela-
+tions well from longer input sequences? The size of the
+look-back window greatly impacts forecasting accuracy as
+it determines how much we can learn from historical data.
+Generally speaking, a powerful TSF model with a strong
+temporal relation extraction capability should be able to
+achieve better results with larger look-back window sizes.
+
+
+5-17 [319.4999694824219, 412.36907958984375, 558.0146484375, 608.6339721679688]
+To study the impact of input look-back window sizes, we
+conduct experiments with L ∈{24, ..., 720} for long-term
+forecasting (T=720). Similar to the observations from pre-
+vious studies (Zhou et al. 2021; Wen et al. 2022), existing
+Transformers’ performance deteriorates or stays stable when
+the look-back window size increases. In contrast, the perfor-
+mances of all LTSF-Linear are significantly boosted with the
+increase of look-back window size. Thus, existing solutions
+tend to overfit temporal noises instead of extracting tempo-
+ral information if given a longer sequence, and the input size
+96 is exactly suitable for most Transformers.
+What can be learned for long-term forecasting? While
+the temporal dynamics in the look-back window signifi-
+cantly impact the forecasting accuracy of short-term time
+series forecasting, we hypothesize that long-term forecasting
+depends on whether models can capture the trend and peri-
+odicity well only. That is, the farther the forecasting horizon,
+the less impact the look-back window itself has.
+
+
+5-18 [357.9552001953125, 620.349365234375, 519.5463256835938, 659.6217651367188]
+Methods
+FEDformer
+Autoformer
+Input
+Close
+Far
+Close
+Far
+Electricity
+0.251
+0.265
+0.255
+0.287
+Traffic
+0.631
+0.645
+0.677
+0.675
+
+
+5-19 [319.5, 670.8511352539062, 558.0145874023438, 680.8141479492188]
+Table 3: The MSE comparisons of different input sequences.
+
+
+5-20 [329.4630126953125, 694.4441528320312, 558.0044555664062, 704.4071655273438]
+To validate the above hypothesis, in Table 3, we com-
+
+
+5-21 [293.2449951171875, 726.2086791992188, 317.0049133300781, 735.1746826171875]
+11125

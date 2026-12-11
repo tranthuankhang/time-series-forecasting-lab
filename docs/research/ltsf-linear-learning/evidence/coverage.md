@@ -1,3 +1,5 @@
+> Cập nhật bản đọc liền mạch: bảng này là hồ sơ đối chiếu nguồn; các mã và trang không còn in lặp trong nội dung học. Vị trí neo và thứ tự mục gốc vẫn giữ nguyên. Lượt định hướng cũ đã được bỏ theo yêu cầu mới nhất; kiểm tra giao diện hiện tại xem `continuous-html-check.json`.
+
 # Bao phủ và bản đồ cấu trúc của bản đọc có hướng dẫn
 
 Nguồn chính: PDF AAAI8trang; hash và preflight không đổi. Số trang là trang vật lý PDF. Tất cả mục/phương trình trong PDF chính không đánh số. Mã paper-.../app-... là mã tài liệu học. Cấp dưới đây lấy từ cây đã trích `paper-structure.json`; kind=paragraph là mốc đoạn, không phải heading chính thức. Phụ lục arXivv3 có cây riêng ở `appendix-structure.json`.

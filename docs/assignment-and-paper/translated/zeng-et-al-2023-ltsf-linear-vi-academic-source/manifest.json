@@ -1,0 +1,28 @@
+{
+  "source_sha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+  "workflow": "Native Windows PDF fallback; translate-book conversion/build not executed",
+  "chunks": [
+    {
+      "id": "chunk0001",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "chunk0002",
+      "pages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "chunk0003",
+      "pages": [
+        6,
+        7
+      ]
+    }
+  ]
+}

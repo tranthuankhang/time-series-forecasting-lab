@@ -1,0 +1,135 @@
+1-0 [132.70700073242188, 97.87313842773438, 479.29205322265625, 112.2191390991211]
+Are Transformers Effective for Time Series Forecasting?
+
+
+1-1 [171.3419952392578, 127.39717102050781, 443.1460266113281, 140.74440002441406]
+Ailing Zeng1,2*, Muxi Chen1*, Lei Zhang2, Qiang Xu1
+
+
+1-2 [160.16796875, 145.8166961669922, 451.84503173828125, 179.20721435546875]
+1The Chinese University of Hong Kong
+2International Digital Economy Academy
+{zengailing, leizhang}@idea.edu.cn,{mxchen21, qxu}@cse.cuhk.edu.hk
+
+
+1-3 [154.7149658203125, 218.3162841796875, 191.7872772216797, 228.27928161621094]
+Abstract
+
+
+1-4 [63.96296691894531, 235.45333862304688, 282.5364685058594, 485.3355407714844]
+Recently, there has been a surge of Transformer-based solu-
+tions for the long-term time series forecasting (LTSF) task.
+Despite the growing performance over the past few years,
+we question the validity of this line of research in this work.
+Specifically, Transformers is arguably the most successful so-
+lution to extract the semantic correlations among the elements
+in a long sequence. However, in time series modeling, we are
+to extract the temporal relations in an ordered set of contin-
+uous points. While employing positional encoding and using
+tokens to embed sub-series in Transformers facilitate preserv-
+ing some ordering information, the nature of the permutation-
+invariant self-attention mechanism inevitably results in tem-
+poral information loss.
+To validate our claim, we introduce a set of embarrassingly
+simple one-layer linear models named LTSF-Linear for com-
+parison. Experimental results on nine real-life datasets show
+that LTSF-Linear surprisingly outperforms existing sophisti-
+cated Transformer-based LTSF models in all cases, and often
+by a large margin. Moreover, we conduct comprehensive em-
+pirical studies to explore the impacts of various design ele-
+ments of LTSF models on their temporal relation extraction
+capability. We hope this surprising finding opens up new re-
+search directions for the LTSF task. We also advocate revisit-
+ing the validity of Transformer-based solutions for other time
+series analysis tasks (e.g., anomaly detection) in the future.
+
+
+1-5 [53.999969482421875, 500.67156982421875, 292.514404296875, 624.4734497070312]
+Introduction
+Time series are ubiquitous in today’s data-driven world.
+Given historical data, time series forecasting (TSF) is a
+long-standing task that has a wide range of applications,
+including but not limited to traffic flow estimation, energy
+management, and financial investment. Over the past sev-
+eral decades, TSF solutions have undergone a progression
+from traditional statistical methods (e.g., ARIMA (Ariyo,
+Adewumi, and Ayo 2014)) and machine learning techniques
+(e.g., GBRT (Friedman 2001)) to deep learning-based solu-
+tions, e.g., (Bai, Kolter, and Koltun 2018; Liu et al. 2022).
+
+
+1-6 [53.999969482421875, 625.4694213867188, 292.5143737792969, 668.3093872070312]
+Transformer (Vaswani et al. 2017) is arguably the most
+successful sequence modeling architecture, demonstrating
+unparalleled performances in various applications, such as
+natural language processing (NLP) (Devlin et al. 2018),
+
+
+1-7 [54.0, 675.912353515625, 292.48675537109375, 704.166259765625]
+*These authors contributed equally.
+Copyright © 2023, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+
+1-8 [319.5, 218.4071807861328, 558.0147094726562, 337.95904541015625]
+speech recognition (Dong, Xu, and Xu 2018), and computer
+vision (Liu et al. 2021b). Recently, there has also been a
+surge of Transformer-based solutions for time series analy-
+sis, as surveyed in (Wen et al. 2022). Most notable mod-
+els, which focus on the less explored and challenging long-
+term time series forecasting (LTSF) problem, include Log-
+Trans (Li et al. 2019) (NeurIPS 2019), Informer (Zhou et al.
+2021) (AAAI 2021 Best paper), Autoformer (Xu et al. 2021)
+(NeurIPS 2021), Pyraformer (Liu et al. 2021a) (ICLR 2022
+Oral), Triformer (Cirstea et al. 2022) (IJCAI 2022) and the
+recent FEDformer (Zhou et al. 2022) (ICML 2022).
+
+
+1-9 [319.5, 340.5560302734375, 558.0147094726562, 547.6929931640625]
+The main working power of Transformers is from its
+multi-head self-attention mechanism, which has a remark-
+able capability of extracting semantic correlations among el-
+ements in a long sequence (e.g., words in texts or 2D patches
+in images). However, self-attention is permutation-invariant
+and “anti-order” to some extent. While using various types
+of positional encoding techniques can preserve some order-
+ing information, it is still inevitable to have temporal infor-
+mation loss after applying self-attention on top of them. This
+is usually not a serious concern for semantic-rich applica-
+tions such as NLP, e.g., the semantic meaning of a sentence
+is largely preserved even if we reorder some words in it.
+However, when analyzing time series data, there is usually
+a lack of semantics in the numerical data itself, and we are
+mainly interested in modeling the temporal changes among
+a continuous set of points. That is, the order itself plays
+the most crucial role. Consequently, we pose the following
+intriguing question: Are Transformers really effective for
+long-term time series forecasting?
+
+
+1-10 [319.5, 550.3768310546875, 558.0146484375, 680.8878173828125]
+Moreover, while existing Transformer-based LTSF so-
+lutions have demonstrated considerable prediction accu-
+racy improvements over traditional methods, in their exper-
+iments, all the compared (non-Transformer) baselines per-
+form autoregressive or iterated multi-step (IMS) forecast-
+ing (Ariyo, Adewumi, and Ayo 2014; Salinas, Flunkert, and
+Gasthaus 2017; Bahdanau, Cho, and Bengio 2014; Taylor
+and Letham 2017), which are known to suffer from sig-
+nificant error accumulation effects for the LTSF problem.
+Therefore, in this work, we challenge Transformer-based
+LTSF solutions with direct multi-step (DMS) forecasting
+strategies to validate their real performance.
+
+
+1-11 [319.5, 683.4848022460938, 558.0145874023438, 704.4067993164062]
+Not all time series are predictable, let alone long-term
+forecasting (e.g., for chaotic systems). We hypothesize that
+
+
+1-12 [174.0260009765625, 35.95149230957031, 436.22332763671875, 44.06420135498047]
+The Thirty-Seventh AAAI Conference on Artificial Intelligence (AAAI-23)
+
+
+1-13 [293.2460021972656, 726.2086791992188, 317.00592041015625, 735.1746826171875]
+11121

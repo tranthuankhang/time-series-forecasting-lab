@@ -2,70 +2,9 @@
   "language": "vi",
   "mode": "deep",
   "equationsAndInlineMath": 244,
-  "headings": 139,
-  "slideHeadings": [
-    {
-      "id": "slide-1",
-      "level": 2,
-      "text": "Slide 1 · Dự báo chuỗi thời gian dài hạn",
-      "source": "slides"
-    },
-    {
-      "id": "slide-2",
-      "level": 2,
-      "text": "Slide 2 · Thành viên nhóm",
-      "source": "slides"
-    },
-    {
-      "id": "slide-3",
-      "level": 2,
-      "text": "Slide 3 · Bài toán dự báo chuỗi thời gian dài hạn",
-      "source": "slides"
-    },
-    {
-      "id": "slide-4",
-      "level": 2,
-      "text": "Slide 4 · Đầu vào và đầu ra của một dự báo",
-      "source": "slides"
-    },
-    {
-      "id": "slide-5",
-      "level": 2,
-      "text": "Slide 5 · Ba kiến trúc của họ LTSF-Linear",
-      "source": "slides"
-    },
-    {
-      "id": "slide-6",
-      "level": 2,
-      "text": "Slide 6 · Các mô hình đối chứng trong bài báo",
-      "source": "slides"
-    },
-    {
-      "id": "slide-7",
-      "level": 2,
-      "text": "Slide 7 · Quy mô và đặc điểm của chín bộ dữ liệu",
-      "source": "slides"
-    },
-    {
-      "id": "slide-8",
-      "level": 2,
-      "text": "Slide 8 · Quy trình đánh giá và ý nghĩa của sai số",
-      "source": "slides"
-    },
-    {
-      "id": "slide-9",
-      "level": 2,
-      "text": "Slide 9 · Kết quả so sánh các phương pháp trong bài báo",
-      "source": "slides"
-    },
-    {
-      "id": "slide-10",
-      "level": 2,
-      "text": "Slide 10 · Nhìn lại nhiều ngày hơn có giúp dự báo điện tốt hơn?",
-      "source": "slides"
-    }
-  ],
-  "bytes": 9152123,
+  "headings": 35,
+  "slideHeadings": [],
+  "bytes": 8921640,
   "networkDependencies": 0,
   "embeddedImages": 16,
   "manifestEntries": 50,
@@ -94,5 +33,5 @@
     "app-d2",
     "app-d3"
   ],
-  "renderer": "Localized marked + embedded KaTeX/fonts/images; manifest hierarchy; progressive current-location JS; all reading content and static navigation usable without scripts"
+  "renderer": "Localized marked + embedded KaTeX/fonts/images; continuous paper-order reading; formal headings in collapsed TOC; compact bold slide notes; no scripts required"
 }

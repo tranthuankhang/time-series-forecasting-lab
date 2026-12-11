@@ -1,0 +1,13 @@
+{
+  "change": "Continuous paper-order reading; source and navigation boilerplate removed; slide points reduced to bold sentence and short note; questions moved after full reading.",
+  "boundariesVerified": 39,
+  "questionBlocksMoved": 93,
+  "boldSlideNotes": 10,
+  "sourcePdfUnchanged": true,
+  "markdownSha256": "d132b1c56aab4f0b92108a0f58ae7a8b184acb6c0dceadadece100a3aaf694af",
+  "sourceLabelsVisible": false,
+  "sidebar": "formal headings only, collapsed by default",
+  "slides": "bold sentences and short notes at relevant locations; full script remains in separate Markdown",
+  "scriptRequired": false,
+  "verification": "continuous-html-check.json"
+}

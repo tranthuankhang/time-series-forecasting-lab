@@ -1,0 +1,191 @@
+{
+  "pages": 12,
+  "page_sizes": [
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ],
+    [
+      0.0,
+      0.0,
+      612.0,
+      792.0
+    ]
+  ],
+  "text_lengths": [
+    5031,
+    5900,
+    2968,
+    5521,
+    1295,
+    5528,
+    4795,
+    4307,
+    3562,
+    5102,
+    566,
+    4194
+  ],
+  "replacement_characters": 0,
+  "raw_tex": [],
+  "assets": [
+    {
+      "name": "figure1",
+      "source_numeric_tokens": 0,
+      "target_numeric_tokens": 0,
+      "numeric_sequence_exact": true,
+      "source_text": "(d) Decoder\n(c) Encoder\n(b) Embedding\n(a) Preprocessing\nOutput\nInput\nSeasonal-trend \ndecomposition\nNormalization\nTimestamp\npreparation\nChannel projection\nFixed position\nLocal timestamp\nGlobal timestamp\nProbSparseand distilling \nself-attention @Informer\nSeries auto-correlation with \ndecomposition @Autoformer\nMulti-resolution pyramidal     \nattention @Pyraformer\nFrequency enhanced block with \ndecomposition@ FEDformer\nLogSparseand convolutional \nself-attention @LogTrans\nDirect Multi-Step \n(DMS) @Informer\nDMS with auto-correlation and \ndecomposition @Autoformer\nDMS along spatio-temporal \ndimension @Pyraformer\nDMS with frequency attention \nanddecomposition@ FEDformer\nIterated Multi-Step \n(IMS)@ LogTrans\n",
+      "target_text": "(d) Decoder\n(c) Encoder\n(b) Embedding\n(a) Preprocessing\nOutput\nInput\nSeasonal-trend \ndecomposition\nNormalization\nTimestamp\npreparation\nChannel projection\nFixed position\nLocal timestamp\nGlobal timestamp\nProbSparseand distilling \nself-attention @Informer\nSeries auto-correlation with \ndecomposition @Autoformer\nMulti-resolution pyramidal     \nattention @Pyraformer\nFrequency enhanced block with \ndecomposition@ FEDformer\nLogSparseand convolutional \nself-attention @LogTrans\nDirect Multi-Step \n(DMS) @Informer\nDMS with auto-correlation and \ndecomposition @Autoformer\nDMS along spatio-temporal \ndimension @Pyraformer\nDMS with frequency attention \nanddecomposition@ FEDformer\nIterated Multi-Step \n(IMS)@ LogTrans\n"
+    },
+    {
+      "name": "figure2",
+      "source_numeric_tokens": 0,
+      "target_numeric_tokens": 0,
+      "numeric_sequence_exact": true,
+      "source_text": "",
+      "target_text": ""
+    },
+    {
+      "name": "table1",
+      "source_numeric_tokens": 21,
+      "target_numeric_tokens": 21,
+      "numeric_sequence_exact": true,
+      "source_text": "Datasets\nETTh1&ETTh2\nETTm1 &ETTm2\nTraffic\nElectricity\nExchange-Rate\nWeather\nILI\nVariates\n7\n7\n862\n321\n8\n21\n7\nTimesteps\n17,420\n69,680\n17,544\n26,304\n7,588\n52,696\n966\nGranularity\n1hour\n5min\n1hour\n1hour\n1day\n10min\n1week\n",
+      "target_text": "Datasets\nETTh1&ETTh2\nETTm1 &ETTm2\nTraffic\nElectricity\nExchange-Rate\nWeather\nILI\nVariates\n7\n7\n862\n321\n8\n21\n7\nTimesteps\n17,420\n69,680\n17,544\n26,304\n7,588\n52,696\n966\nGranularity\n1hour\n5min\n1hour\n1hour\n1day\n10min\n1week\n"
+    },
+    {
+      "name": "table2",
+      "source_numeric_tokens": 649,
+      "target_numeric_tokens": 649,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods IMP.\nLinear*\nNLinear*\nDLinear*\nFEDformer\nAutoformer\nInformer\nPyraformer*\nRepeat*\nMetric\nMSE MSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE MAE MSE MAE MSE MAE\nElectricity\n96\n27% 0.140 0.237\n0.141 0.237 0.140\n0.237\n0.193\n0.308\n0.201\n0.317 0.274 0.368 0.386 0.449 1.588 0.946\n192\n24% 0.153 0.250\n0.154 0.248 0.153\n0.249\n0.201\n0.315\n0.222\n0.334 0.296 0.386 0.386 0.443 1.595 0.950\n336\n21% 0.169 0.268\n0.171 0.265 0.169\n0.267\n0.214\n0.329\n0.231\n0.338 0.300 0.394 0.378 0.443 1.617 0.961\n720\n17% 0.203 0.301\n0.210 0.297 0.203\n0.301\n0.246\n0.355\n0.254\n0.361 0.373 0.439 0.376 0.445 1.647 0.975\nExchange\n96\n45% 0.082 0.207\n0.089 0.208 0.081\n0.203\n0.148\n0.278\n0.197\n0.323 0.847 0.752 0.376 1.105 0.081 0.196\n192\n42% 0.167 0.304\n0.180 0.300 0.157\n0.293\n0.271\n0.380\n0.300\n0.369 1.204 0.895 1.748 1.151 0.167 0.289\n336\n34% 0.328 0.432\n0.331 0.415 0.305\n0.414\n0.460\n0.500\n0.509\n0.524 1.672 1.036 1.874 1.172 0.305 0.396\n720\n46% 0.964 0.750\n1.033 0.780 0.643\n0.601\n1.195\n0.841\n1.447\n0.941 2.478 1.310 1.943 1.206 0.823 0.681\nTraffic\n96\n30% 0.410 0.282\n0.410 0.279 0.410\n0.282\n0.587\n0.366\n0.613\n0.388 0.719 0.391 2.085 0.468 2.723 1.079\n192\n30% 0.423 0.287\n0.423 0.284 0.423\n0.287\n0.604\n0.373\n0.616\n0.382 0.696 0.379 0.867 0.467 2.756 1.087\n336\n30% 0.436 0.295\n0.435 0.290 0.436\n0.296\n0.621\n0.383\n0.622\n0.337 0.777 0.420 0.869 0.469 2.791 1.095\n720\n26% 0.466 0.315\n0.464 0.307 0.466\n0.315\n0.626\n0.382\n0.660\n0.408 0.864 0.472 0.881 0.473 2.811 1.097\nWeather\n96\n19% 0.176 0.236\n0.182 0.232 0.176\n0.237\n0.217\n0.296\n0.266\n0.336 0.300 0.384 0.896 0.556 0.259 0.254\n192\n21% 0.218 0.276\n0.225 0.269 0.220\n0.282\n0.276\n0.336\n0.307\n0.367 0.598 0.544 0.622 0.624 0.309 0.292\n336\n23% 0.262 0.312\n0.271 0.301 0.265\n0.319\n0.339\n0.380\n0.359\n0.395 0.578 0.523 0.739 0.753 0.377 0.338\n720\n20% 0.326 0.365\n0.338 0.348 0.323\n0.362\n0.403\n0.428\n0.419\n0.428 1.059 0.741 1.004 0.934 0.465 0.394\nILI\n24\n48% 1.947 0.985\n1.683 0.858 2.215\n1.081\n3.228\n1.260\n3.483\n1.287 5.764 1.677 1.420 2.012 6.587 1.701\n36\n36% 2.182 1.036\n1.703 0.859 1.963\n0.963\n2.679\n1.080\n3.103\n1.148 4.755 1.467 7.394 2.031 7.130 1.884\n48\n34% 2.256 1.060\n1.719 0.884 2.130\n1.024\n2.622\n1.078\n2.669\n1.085 4.763 1.469 7.551 2.057 6.575 1.798\n60\n34% 2.390 1.104\n1.819 0.917 2.368\n1.096\n2.857\n1.157\n2.770\n1.125 5.264 1.564 7.662 2.100 5.893 1.677\nETTh1\n96\n1%\n0.375\n0.397 0.374 0.394\n0.375\n0.399\n0.376\n0.419\n0.449\n0.459 0.865 0.713 0.664 0.612 1.295 0.713\n192\n4%\n0.418 0.429\n0.408 0.415\n0.405\n0.416\n0.420\n0.448\n0.500\n0.482 1.008 0.792 0.790 0.681 1.325 0.733\n336\n7%\n0.479 0.476\n0.429 0.427\n0.439\n0.443\n0.459\n0.465\n0.521\n0.496 1.107 0.809 0.891 0.738 1.323 0.744\n720\n13% 0.624 0.592\n0.440 0.453\n0.472\n0.490\n0.506\n0.507\n0.514\n0.512 1.181 0.865 0.963 0.782 1.339 0.756\nETTh2\n96\n20% 0.288 0.352\n0.277 0.338\n0.289\n0.353\n0.346\n0.388\n0.358\n0.397 3.755 1.525 0.645 0.597 0.432 0.422\n192\n20% 0.377 0.413\n0.344 0.381\n0.383\n0.418\n0.429\n0.439\n0.456\n0.452 5.602 1.931 0.788 0.683 0.534 0.473\n336\n26% 0.452 0.461\n0.357 0.400\n0.448\n0.465\n0.496\n0.487\n0.482\n0.486 4.721 1.835 0.907 0.747 0.591 0.508\n720\n14% 0.698 0.595\n0.394 0.436 0.605\n0.551\n0.463\n0.474\n0.515\n0.511 3.647 1.625 0.963 0.783 0.588 0.517\nETTm1\n96\n21% 0.308 0.352\n0.306 0.348\n0.299\n0.343\n0.379\n0.419\n0.505\n0.475 0.672 0.571 0.543 0.510 1.214 0.665\n192\n21% 0.340 0.369\n0.349 0.375\n0.335\n0.365\n0.426\n0.441\n0.553\n0.496 0.795 0.669 0.557 0.537 1.261 0.690\n336\n17% 0.376 0.393\n0.375 0.388 0.369\n0.386\n0.445\n0.459\n0.621\n0.537 1.212 0.871 0.754 0.655 1.283 0.707\n720\n22% 0.440 0.435\n0.433 0.422\n0.425\n0.421\n0.543\n0.490\n0.671\n0.561 1.166 0.823 0.908 0.724 1.319 0.729\nETTm2\n96\n18% 0.168 0.262\n0.167 0.255\n0.167\n0.260\n0.203\n0.287\n0.255\n0.339 0.365 0.453 0.435 0.507 0.266 0.328\n192\n18% 0.232 0.308\n0.221 0.293\n0.224\n0.303\n0.269\n0.328\n0.281\n0.340 0.533 0.563 0.730 0.673 0.340 0.371\n336\n16% 0.320 0.373\n0.274 0.327\n0.281\n0.342\n0.325\n0.366\n0.339\n0.372 1.363 0.887 1.201 0.845 0.412 0.410\n720\n13% 0.413 0.435\n0.368 0.384\n0.397 0.421\n0.421\n0.415\n0.433\n0.432 3.379 1.338 3.625 1.451 0.521 0.465\n- Methods* are implemented by us; Other results are from FEDformer (Zhou et al. 2022).\n",
+      "target_text": "Methods IMP.\nLinear*\nNLinear*\nDLinear*\nFEDformer\nAutoformer\nInformer\nPyraformer*\nRepeat*\nMetric\nMSE MSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE\nMAE\nMSE MAE MSE MAE MSE MAE\nElectricity\n96\n27% 0.140 0.237\n0.141 0.237 0.140\n0.237\n0.193\n0.308\n0.201\n0.317 0.274 0.368 0.386 0.449 1.588 0.946\n192\n24% 0.153 0.250\n0.154 0.248 0.153\n0.249\n0.201\n0.315\n0.222\n0.334 0.296 0.386 0.386 0.443 1.595 0.950\n336\n21% 0.169 0.268\n0.171 0.265 0.169\n0.267\n0.214\n0.329\n0.231\n0.338 0.300 0.394 0.378 0.443 1.617 0.961\n720\n17% 0.203 0.301\n0.210 0.297 0.203\n0.301\n0.246\n0.355\n0.254\n0.361 0.373 0.439 0.376 0.445 1.647 0.975\nExchange\n96\n45% 0.082 0.207\n0.089 0.208 0.081\n0.203\n0.148\n0.278\n0.197\n0.323 0.847 0.752 0.376 1.105 0.081 0.196\n192\n42% 0.167 0.304\n0.180 0.300 0.157\n0.293\n0.271\n0.380\n0.300\n0.369 1.204 0.895 1.748 1.151 0.167 0.289\n336\n34% 0.328 0.432\n0.331 0.415 0.305\n0.414\n0.460\n0.500\n0.509\n0.524 1.672 1.036 1.874 1.172 0.305 0.396\n720\n46% 0.964 0.750\n1.033 0.780 0.643\n0.601\n1.195\n0.841\n1.447\n0.941 2.478 1.310 1.943 1.206 0.823 0.681\nTraffic\n96\n30% 0.410 0.282\n0.410 0.279 0.410\n0.282\n0.587\n0.366\n0.613\n0.388 0.719 0.391 2.085 0.468 2.723 1.079\n192\n30% 0.423 0.287\n0.423 0.284 0.423\n0.287\n0.604\n0.373\n0.616\n0.382 0.696 0.379 0.867 0.467 2.756 1.087\n336\n30% 0.436 0.295\n0.435 0.290 0.436\n0.296\n0.621\n0.383\n0.622\n0.337 0.777 0.420 0.869 0.469 2.791 1.095\n720\n26% 0.466 0.315\n0.464 0.307 0.466\n0.315\n0.626\n0.382\n0.660\n0.408 0.864 0.472 0.881 0.473 2.811 1.097\nWeather\n96\n19% 0.176 0.236\n0.182 0.232 0.176\n0.237\n0.217\n0.296\n0.266\n0.336 0.300 0.384 0.896 0.556 0.259 0.254\n192\n21% 0.218 0.276\n0.225 0.269 0.220\n0.282\n0.276\n0.336\n0.307\n0.367 0.598 0.544 0.622 0.624 0.309 0.292\n336\n23% 0.262 0.312\n0.271 0.301 0.265\n0.319\n0.339\n0.380\n0.359\n0.395 0.578 0.523 0.739 0.753 0.377 0.338\n720\n20% 0.326 0.365\n0.338 0.348 0.323\n0.362\n0.403\n0.428\n0.419\n0.428 1.059 0.741 1.004 0.934 0.465 0.394\nILI\n24\n48% 1.947 0.985\n1.683 0.858 2.215\n1.081\n3.228\n1.260\n3.483\n1.287 5.764 1.677 1.420 2.012 6.587 1.701\n36\n36% 2.182 1.036\n1.703 0.859 1.963\n0.963\n2.679\n1.080\n3.103\n1.148 4.755 1.467 7.394 2.031 7.130 1.884\n48\n34% 2.256 1.060\n1.719 0.884 2.130\n1.024\n2.622\n1.078\n2.669\n1.085 4.763 1.469 7.551 2.057 6.575 1.798\n60\n34% 2.390 1.104\n1.819 0.917 2.368\n1.096\n2.857\n1.157\n2.770\n1.125 5.264 1.564 7.662 2.100 5.893 1.677\nETTh1\n96\n1%\n0.375\n0.397 0.374 0.394\n0.375\n0.399\n0.376\n0.419\n0.449\n0.459 0.865 0.713 0.664 0.612 1.295 0.713\n192\n4%\n0.418 0.429\n0.408 0.415\n0.405\n0.416\n0.420\n0.448\n0.500\n0.482 1.008 0.792 0.790 0.681 1.325 0.733\n336\n7%\n0.479 0.476\n0.429 0.427\n0.439\n0.443\n0.459\n0.465\n0.521\n0.496 1.107 0.809 0.891 0.738 1.323 0.744\n720\n13% 0.624 0.592\n0.440 0.453\n0.472\n0.490\n0.506\n0.507\n0.514\n0.512 1.181 0.865 0.963 0.782 1.339 0.756\nETTh2\n96\n20% 0.288 0.352\n0.277 0.338\n0.289\n0.353\n0.346\n0.388\n0.358\n0.397 3.755 1.525 0.645 0.597 0.432 0.422\n192\n20% 0.377 0.413\n0.344 0.381\n0.383\n0.418\n0.429\n0.439\n0.456\n0.452 5.602 1.931 0.788 0.683 0.534 0.473\n336\n26% 0.452 0.461\n0.357 0.400\n0.448\n0.465\n0.496\n0.487\n0.482\n0.486 4.721 1.835 0.907 0.747 0.591 0.508\n720\n14% 0.698 0.595\n0.394 0.436 0.605\n0.551\n0.463\n0.474\n0.515\n0.511 3.647 1.625 0.963 0.783 0.588 0.517\nETTm1\n96\n21% 0.308 0.352\n0.306 0.348\n0.299\n0.343\n0.379\n0.419\n0.505\n0.475 0.672 0.571 0.543 0.510 1.214 0.665\n192\n21% 0.340 0.369\n0.349 0.375\n0.335\n0.365\n0.426\n0.441\n0.553\n0.496 0.795 0.669 0.557 0.537 1.261 0.690\n336\n17% 0.376 0.393\n0.375 0.388 0.369\n0.386\n0.445\n0.459\n0.621\n0.537 1.212 0.871 0.754 0.655 1.283 0.707\n720\n22% 0.440 0.435\n0.433 0.422\n0.425\n0.421\n0.543\n0.490\n0.671\n0.561 1.166 0.823 0.908 0.724 1.319 0.729\nETTm2\n96\n18% 0.168 0.262\n0.167 0.255\n0.167\n0.260\n0.203\n0.287\n0.255\n0.339 0.365 0.453 0.435 0.507 0.266 0.328\n192\n18% 0.232 0.308\n0.221 0.293\n0.224\n0.303\n0.269\n0.328\n0.281\n0.340 0.533 0.563 0.730 0.673 0.340 0.371\n336\n16% 0.320 0.373\n0.274 0.327\n0.281\n0.342\n0.325\n0.366\n0.339\n0.372 1.363 0.887 1.201 0.845 0.412 0.410\n720\n13% 0.413 0.435\n0.368 0.384\n0.397 0.421\n0.421\n0.415\n0.433\n0.432 3.379 1.338 3.625 1.451 0.521 0.465\n- Methods* are implemented by us; Other results are from FEDformer (Zhou et al. 2022).\n"
+    },
+    {
+      "name": "figure3",
+      "source_numeric_tokens": 13,
+      "target_numeric_tokens": 13,
+      "numeric_sequence_exact": true,
+      "source_text": "0\n50\n100\n150\n200\n250\n300\n1.5\n1.0\n0.5\n0.0\n0.5\n1.0\nGrouthTruth\nAutoformer\nInformer\nFEDformer\nDLinear\n",
+      "target_text": "0\n50\n100\n150\n200\n250\n300\n1.5\n1.0\n0.5\n0.0\n0.5\n1.0\nGrouthTruth\nAutoformer\nInformer\nFEDformer\nDLinear\n"
+    },
+    {
+      "name": "table3",
+      "source_numeric_tokens": 8,
+      "target_numeric_tokens": 8,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods\nFEDformer\nAutoformer\nInput\nClose\nFar\nClose\nFar\nElectricity\n0.251\n0.265\n0.255\n0.287\nTraffic\n0.631\n0.645\n0.677\n0.675\n",
+      "target_text": "Methods\nFEDformer\nAutoformer\nInput\nClose\nFar\nClose\nFar\nElectricity\n0.251\n0.265\n0.255\n0.287\nTraffic\n0.631\n0.645\n0.677\n0.675\n"
+    },
+    {
+      "name": "figure4",
+      "source_numeric_tokens": 17,
+      "target_numeric_tokens": 17,
+      "numeric_sequence_exact": true,
+      "source_text": "24\n48\n72\n96\n120\n144\n168\n192\n336\n504\n672\n720\n0.20\n0.25\n0.30\n0.35\n0.40\nTransformer\nInformer\nAutoformer\nFEDformer\nPyraformer\nLinear\nNLinear\nDLinear\n",
+      "target_text": "24\n48\n72\n96\n120\n144\n168\n192\n336\n504\n672\n720\n0.20\n0.25\n0.30\n0.35\n0.40\nTransformer\nInformer\nAutoformer\nFEDformer\nPyraformer\nLinear\nNLinear\nDLinear\n"
+    },
+    {
+      "name": "table4",
+      "source_numeric_tokens": 40,
+      "target_numeric_tokens": 40,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods\nInformer\nAtt.-Linear\nEmbed + Linear\nLinear\nExchange\n96\n0.847\n1.003\n0.173\n0.084\n192\n1.204\n0.979\n0.443\n0.155\n336\n1.672\n1.498\n1.288\n0.301\n720\n2.478\n2.102\n2.026\n0.763\nETTh1\n96\n0.865\n0.613\n0.454\n0.400\n192\n1.008\n0.759\n0.686\n0.438\n336\n1.107\n0.921\n0.821\n0.479\n720\n1.181\n0.902\n1.051\n0.515\n",
+      "target_text": "Methods\nInformer\nAtt.-Linear\nEmbed + Linear\nLinear\nExchange\n96\n0.847\n1.003\n0.173\n0.084\n192\n1.204\n0.979\n0.443\n0.155\n336\n1.672\n1.498\n1.288\n0.301\n720\n2.478\n2.102\n2.026\n0.763\nETTh1\n96\n0.865\n0.613\n0.454\n0.400\n192\n1.008\n0.759\n0.686\n0.438\n336\n1.107\n0.921\n0.821\n0.479\n720\n1.181\n0.902\n1.051\n0.515\n"
+    },
+    {
+      "name": "table5",
+      "source_numeric_tokens": 120,
+      "target_numeric_tokens": 120,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods\nLinear\nFEDformer\nAutoformer\nInformer\nPredict Length\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nExchange\n96\n0.080\n0.133\n0.169\n0.161\n0.160\n0.162\n0.152\n0.158\n0.160\n0.952\n1.004\n0.959\n192\n0.162\n0.208\n0.243\n0.274\n0.275\n0.275\n0.278\n0.271\n0.277\n1.012\n1.023\n1.014\n336\n0.286\n0.320\n0.345\n0.439\n0.439\n0.439\n0.435\n0.430\n0.435\n1.177\n1.181\n1.177\n720\n0.806\n0.819\n0.836\n1.122\n1.122\n1.122\n1.113\n1.113\n1.113\n1.198\n1.210\n1.196\nAverage Drop\nN/A\n27.26%\n46.81%\nN/A\n-0.09%\n0.20%\nN/A\n0.09%\n1.12%\nN/A\n-0.12%\n-0.18%\nETTh1\n96\n0.395\n0.824\n0.431\n0.376\n0.753\n0.405\n0.455\n0.838\n0.458\n0.974\n0.971\n0.971\n192\n0.447\n0.824\n0.471\n0.419\n0.730\n0.436\n0.486\n0.774\n0.491\n1.233\n1.232\n1.231\n336\n0.490\n0.825\n0.505\n0.447\n0.736\n0.453\n0.496\n0.752\n0.497\n1.693\n1.693\n1.691\n720\n0.520\n0.846\n0.528\n0.468\n0.720\n0.470\n0.525\n0.696\n0.524\n2.720\n2.716\n2.715\nAverage Drop\nN/A\n81.06%\n4.78%\nN/A\n73.28%\n3.44%\nN/A\n56.91%\n0.46%\nN/A\n1.98%\n0.18%\n",
+      "target_text": "Methods\nLinear\nFEDformer\nAutoformer\nInformer\nPredict Length\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nOri.\nShuf.\nHalf-Ex.\nExchange\n96\n0.080\n0.133\n0.169\n0.161\n0.160\n0.162\n0.152\n0.158\n0.160\n0.952\n1.004\n0.959\n192\n0.162\n0.208\n0.243\n0.274\n0.275\n0.275\n0.278\n0.271\n0.277\n1.012\n1.023\n1.014\n336\n0.286\n0.320\n0.345\n0.439\n0.439\n0.439\n0.435\n0.430\n0.435\n1.177\n1.181\n1.177\n720\n0.806\n0.819\n0.836\n1.122\n1.122\n1.122\n1.113\n1.113\n1.113\n1.198\n1.210\n1.196\nAverage Drop\nN/A\n27.26%\n46.81%\nN/A\n-0.09%\n0.20%\nN/A\n0.09%\n1.12%\nN/A\n-0.12%\n-0.18%\nETTh1\n96\n0.395\n0.824\n0.431\n0.376\n0.753\n0.405\n0.455\n0.838\n0.458\n0.974\n0.971\n0.971\n192\n0.447\n0.824\n0.471\n0.419\n0.730\n0.436\n0.486\n0.774\n0.491\n1.233\n1.232\n1.231\n336\n0.490\n0.825\n0.505\n0.447\n0.736\n0.453\n0.496\n0.752\n0.497\n1.693\n1.693\n1.691\n720\n0.520\n0.846\n0.528\n0.468\n0.720\n0.470\n0.525\n0.696\n0.524\n2.720\n2.716\n2.715\nAverage Drop\nN/A\n81.06%\n4.78%\nN/A\n73.28%\n3.44%\nN/A\n56.91%\n0.46%\nN/A\n1.98%\n0.18%\n"
+    },
+    {
+      "name": "table6",
+      "source_numeric_tokens": 52,
+      "target_numeric_tokens": 52,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods\nEmbedding\nTraffic\n96\n192\n336\n720\nFEDformer\nAll\n0.597\n0.606\n0.627\n0.649\nwo/Pos.\n0.587\n0.604\n0.621\n0.626\nwo/Temp.\n0.613\n0.623\n0.650\n0.677\nwo/Pos.-Temp.\n0.613\n0.622\n0.648\n0.663\nAutoformer\nAll\n0.629\n0.647\n0.676\n0.638\nwo/Pos.\n0.613\n0.616\n0.622\n0.660\nwo/Temp.\n0.681\n0.665\n0.908\n0.769\nwo/Pos.-Temp.\n0.672\n0.811\n1.133\n1.300\nInformer\nAll\n0.719\n0.696\n0.777\n0.864\nwo/Pos.\n1.035\n1.186\n1.307\n1.472\nwo/Temp.\n0.754\n0.780\n0.903\n1.259\nwo/Pos.-Temp.\n1.038\n1.351\n1.491\n1.512\n",
+      "target_text": "Methods\nEmbedding\nTraffic\n96\n192\n336\n720\nFEDformer\nAll\n0.597\n0.606\n0.627\n0.649\nwo/Pos.\n0.587\n0.604\n0.621\n0.626\nwo/Temp.\n0.613\n0.623\n0.650\n0.677\nwo/Pos.-Temp.\n0.613\n0.622\n0.648\n0.663\nAutoformer\nAll\n0.629\n0.647\n0.676\n0.638\nwo/Pos.\n0.613\n0.616\n0.622\n0.660\nwo/Temp.\n0.681\n0.665\n0.908\n0.769\nwo/Pos.-Temp.\n0.672\n0.811\n1.133\n1.300\nInformer\nAll\n0.719\n0.696\n0.777\n0.864\nwo/Pos.\n1.035\n1.186\n1.307\n1.472\nwo/Temp.\n0.754\n0.780\n0.903\n1.259\nwo/Pos.-Temp.\n1.038\n1.351\n1.491\n1.512\n"
+    },
+    {
+      "name": "table7",
+      "source_numeric_tokens": 20,
+      "target_numeric_tokens": 20,
+      "numeric_sequence_exact": true,
+      "source_text": "Methods\nFEDformer\nAutoformer\nDataset\nOri.\nShort\nOri.\nShort\n96\n0.587\n0.568\n0.613\n0.594\n192\n0.604\n0.584\n0.616\n0.621\n336\n0.621\n0.601\n0.622\n0.621\n720\n0.626\n0.608\n0.660\n0.650\n",
+      "target_text": "Methods\nFEDformer\nAutoformer\nDataset\nOri.\nShort\nOri.\nShort\n96\n0.587\n0.568\n0.613\n0.594\n192\n0.604\n0.584\n0.616\n0.621\n336\n0.621\n0.601\n0.622\n0.621\n720\n0.626\n0.608\n0.660\n0.650\n"
+    },
+    {
+      "name": "table8",
+      "source_numeric_tokens": 24,
+      "target_numeric_tokens": 24,
+      "numeric_sequence_exact": true,
+      "source_text": "Method\nMACs\nParameter\nTime\nMemory\nDLinear\n0.04G\n139.7K\n0.4ms\n687MiB\nTransformer×\n4.03G\n13.61M\n26.8ms\n6091MiB\nInformer\n3.93G\n14.39M\n49.3ms\n3869MiB\nAutoformer\n4.41G\n14.91M\n164.1ms\n7607MiB\nPyraformer\n0.80G\n241.4M\n3.4ms\n7017MiB\nFEDformer\n4.41G\n20.68M\n40.5ms\n4143MiB\n× the same one-step decoder.\n",
+      "target_text": "Method\nMACs\nParameter\nTime\nMemory\nDLinear\n0.04G\n139.7K\n0.4ms\n687MiB\nTransformer×\n4.03G\n13.61M\n26.8ms\n6091MiB\nInformer\n3.93G\n14.39M\n49.3ms\n3869MiB\nAutoformer\n4.41G\n14.91M\n164.1ms\n7607MiB\nPyraformer\n0.80G\n241.4M\n3.4ms\n7017MiB\nFEDformer\n4.41G\n20.68M\n40.5ms\n4143MiB\n× the same one-step decoder.\n"
+    }
+  ]
+}

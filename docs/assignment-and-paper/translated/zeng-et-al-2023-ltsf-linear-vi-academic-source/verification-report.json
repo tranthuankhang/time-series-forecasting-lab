@@ -1,0 +1,129 @@
+{
+  "source_alignment": {
+    "chunk0001": {
+      "source_markers": 22,
+      "translation_markers": 23,
+      "all_source_markers_retained": true,
+      "source_images": [],
+      "translated_images": [],
+      "nfc": true
+    },
+    "chunk0002": {
+      "source_markers": 35,
+      "translation_markers": 36,
+      "all_source_markers_retained": true,
+      "source_images": [
+        "assets/figure1.png",
+        "assets/figure2.png",
+        "assets/table1.png",
+        "assets/table2.png",
+        "assets/figure3.png",
+        "assets/table3.png"
+      ],
+      "translated_images": [
+        "assets/figure1.png",
+        "assets/figure2.png",
+        "assets/table1.png",
+        "assets/table2.png",
+        "assets/figure3.png",
+        "assets/table3.png"
+      ],
+      "nfc": true
+    },
+    "chunk0003": {
+      "source_markers": 32,
+      "translation_markers": 33,
+      "all_source_markers_retained": true,
+      "source_images": [
+        "assets/figure4.png",
+        "assets/table4.png",
+        "assets/table5.png",
+        "assets/table6.png",
+        "assets/table7.png",
+        "assets/table8.png"
+      ],
+      "translated_images": [
+        "assets/figure4.png",
+        "assets/table4.png",
+        "assets/table5.png",
+        "assets/table6.png",
+        "assets/table7.png",
+        "assets/table8.png"
+      ],
+      "nfc": true
+    }
+  },
+  "vietnamese_editing": {
+    "validator": {
+      "files_checked": 3,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    "scoped_exceptions": [
+      "NUM001 and NUM003: original numerical formatting explicitly preserved by user request",
+      "LAW001: faithful translation of scientific claims and table rankings, not advertising"
+    ],
+    "review": "Separate source fidelity and Vietnamese editorial passes by each chunk translator, followed by parent comparison, terminology review, sentence joining and visual inspection."
+  },
+  "technical": {
+    "pages": 12,
+    "font_report": [
+      {
+        "name": "DCJFAA+Times New Roman Regular",
+        "embedded_bytes": 108568
+      },
+      {
+        "name": "RHUIAM+Times New Roman Bold",
+        "embedded_bytes": 73843
+      },
+      {
+        "name": "DOXEJA+Noto Sans Math Regular",
+        "embedded_bytes": 46868
+      },
+      {
+        "name": "VIVRNG+CIDFont+F1",
+        "embedded_bytes": 79252
+      },
+      {
+        "name": "XPEWFS+CIDFont+F2",
+        "embedded_bytes": 57167
+      },
+      {
+        "name": "WBDSTL+NimbusRomNo9L-Regu",
+        "embedded_bytes": 11655
+      },
+      {
+        "name": "CCNDBP+CMR10",
+        "embedded_bytes": 2285
+      },
+      {
+        "name": "FPQFZR+NimbusRomNo9L-ReguItal",
+        "embedded_bytes": 10060
+      },
+      {
+        "name": "OEDSUA+NimbusRomNo9L-Medi",
+        "embedded_bytes": 8064
+      },
+      {
+        "name": "FFLJXE+DejaVuSans",
+        "embedded_bytes": 46398
+      },
+      {
+        "name": "QWBIXO+CMSY10",
+        "embedded_bytes": 1494
+      },
+      {
+        "name": "RHUIAM+Times New Roman Bold",
+        "embedded_bytes": 73843
+      }
+    ],
+    "all_fonts_embedded": true,
+    "reference_entries_exact": true,
+    "asset_numeric_tokens_exact": 964,
+    "all_12_asset_numeric_sequences_exact": true,
+    "source_sha256": "365a43dc42b12b28ab9f30d16a5e6900f3970bd3640fab8cc1a2df96d6e6f2dc",
+    "final_pdf_sha256": "e69a04ab8872ab32afc841e37dfd34e73e2f3c256f381909e346dd6e0570340a",
+    "poppler_rendered_pages": 12
+  }
+}
